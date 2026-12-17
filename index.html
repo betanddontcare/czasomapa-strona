@@ -54,12 +54,14 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   </div>
 
   <style>
+  .odliczanie{text-align:center}
   .odl-tytul{margin:0 0 10px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tekst-3)}
-  .licznik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px}
+  .licznik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin-inline:auto}
   .pole{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;background:rgba(17,24,34,.78);border:1px solid var(--linia);border-radius:14px}
   .etykieta{font:600 11px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tekst-3)}
   .liczba{font:600 clamp(34px,10vw,52px)/1 var(--waski);font-variant-numeric:tabular-nums lining-nums;color:var(--tekst)}
   .termin{margin:12px 0 0;color:var(--tekst-2);font-size:14px}
+  @media (min-width:960px) and (min-aspect-ratio:1/1){.odliczanie{text-align:left}.licznik{margin-inline:0}}
   .termin button{margin-left:6px;padding:10px 16px;min-height:44px;border:0;border-radius:999px;background:var(--zloto);color:var(--ciemny);font:600 15px/1 var(--sans);cursor:pointer}
   .po-starcie .licznik{display:none}
   </style>
