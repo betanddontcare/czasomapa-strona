@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Czasomapa – film o historii Twojej miejscowości</title>
+<meta name="description" content="Animowana makieta 3D Twojej miejscowości przez wieki: zabudowa, drogi, lasy i wydarzenia ze źródeł. Zamówienia ruszają 1 stycznia 2027 r.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Czasomapa">
+<meta property="og:title" content="Czasomapa – start 1 stycznia 2027">
+<meta property="og:description" content="Film o historii Twojej miejscowości: makieta 3D przez wieki, wydarzenia ze źródeł. Zamówienia ruszają 1 stycznia 2027 r.">
+<meta property="og:url" content="https://czasomapa.pl/">
+<meta property="og:image" content="https://czasomapa.pl/obrazy/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0F14">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://czasomapa.pl/">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preload" href="czcionki/montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="czcionki/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url("czcionki/cinzel-700.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url("czcionki/montserrat-400.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url("czcionki/montserrat-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("czcionki/barlow-condensed-600.woff2") format("woff2")}
+:root{color-scheme:dark;--tlo:#0A0F14;--pow:#111822;--linia:#263142;--tekst:#F2EEE6;--tekst-2:#C9C3B8;--tekst-3:#A7A196;--zloto:#D6B579;--zloto-j:#E3C88E;--zloto-h:#F5E5B4;--ciemny:#14100A;--szeryf:"Cinzel",Georgia,"Times New Roman",serif;--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--waski:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--tlo)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(900px 600px at 78% 18%,rgba(214,181,121,.09),transparent 65%),var(--tlo);color:var(--tekst);font:16px/1.6 var(--sans);overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--zloto)}a:hover{color:var(--zloto-h)}
+:focus-visible{outline:2px solid var(--zloto-j);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.gora{width:100%;max-width:1240px;margin:0 auto;padding:18px 20px 0}
+.gora a{display:inline-block}
+.gora img{display:block;height:26px;width:auto}
+.strona{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 36px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"wstep" "odl" "film" "opis";align-content:start}
+.wstep{grid-area:wstep}.odliczanie{grid-area:odl}.film{grid-area:film}.opis{grid-area:opis}
+@media (min-width:960px) and (min-aspect-ratio:1/1){h1{font-size:clamp(34px,3.1vw,44px)}.strona{grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"wstep film" "odl film" "opis film";column-gap:52px;row-gap:26px;align-content:center;padding-block:28px 44px}.film{align-self:center}}
+.data-startu{margin:0 0 8px;color:var(--zloto);font-weight:600;font-size:15px}
+h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.01em;color:var(--tekst)}
+</style>
+<header class="gora"><a href="/" aria-label="Czasomapa – strona główna"><img src="logo.svg" alt="Czasomapa" width="191" height="26"></a></header>
+<main class="strona" id="tresc">
+  <div class="wstep">
+    <p class="data-startu" id="data-startu">Startujemy 1 stycznia 2027</p>
+    <h1>Film o historii Twojej miejscowości</h1>
+  </div>
+
+  <style>
+  .odl-tytul{margin:0 0 10px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tekst-3)}
+  .licznik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px}
+  .pole{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;background:rgba(17,24,34,.78);border:1px solid var(--linia);border-radius:14px}
+  .etykieta{font:600 11px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tekst-3)}
+  .liczba{font:600 clamp(34px,10vw,52px)/1 var(--waski);font-variant-numeric:tabular-nums lining-nums;color:var(--tekst)}
+  .termin{margin:12px 0 0;color:var(--tekst-2);font-size:14px}
+  .termin button{margin-left:6px;padding:10px 16px;min-height:44px;border:0;border-radius:999px;background:var(--zloto);color:var(--ciemny);font:600 15px/1 var(--sans);cursor:pointer}
+  .po-starcie .licznik{display:none}
+  </style>
+  <section class="odliczanie" aria-labelledby="odl-tytul">
+    <h2 class="odl-tytul" id="odl-tytul">Do startu portalu zostało</h2>
+    <div class="licznik" role="timer" aria-live="off">
+      <div class="pole"><span class="etykieta" id="e-dni">dni</span><span class="liczba" id="l-dni">–</span></div>
+      <div class="pole"><span class="etykieta">godz.</span><span class="liczba" id="l-godz">–</span></div>
+      <div class="pole"><span class="etykieta">min</span><span class="liczba" id="l-min">–</span></div>
+      <div class="pole"><span class="etykieta">sek</span><span class="liczba" id="l-sek">–</span></div>
+    </div>
+    <p class="termin" id="termin">1 stycznia 2027 r., godz. 0:00</p>
+  </section>
+
+  <style>
+  .film{margin:0}
+  .ramka{position:relative;aspect-ratio:16/9;border:1px solid var(--linia);border-radius:16px;overflow:hidden;background:#05080C;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .film.pion .ramka{aspect-ratio:9/16}
+  .film.pion .ramka,.film.pion figcaption{width:min(100%,calc(74vh*9/16));width:min(100%,calc(74svh*9/16));margin-inline:auto}
+  .ramka video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .film figcaption{margin-top:10px}
+  .sterowanie{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .podpis{display:block;margin-top:8px;color:var(--tekst-3);font-size:13px;line-height:1.4}
+  .przyciski{display:flex;gap:8px;flex:none}
+  .pigulka{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--linia);border-radius:999px;background:var(--pow);color:var(--tekst);font:600 14px/1 var(--sans);cursor:pointer}
+  .pigulka:hover{border-color:var(--zloto);color:var(--zloto-h)}
+  .pigulka[data-wl="1"]{border-color:var(--zloto);color:var(--zloto-j)}
+  .pigulka svg{width:18px;height:18px;flex:none}
+  .przyciski button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--linia);border-radius:50%;background:var(--pow);color:var(--tekst);cursor:pointer}
+  .przyciski button:hover{border-color:var(--zloto);color:var(--zloto-h)}
+  .przyciski svg{width:18px;height:18px}
+  </style>
+  <figure class="film" id="film">
+    <div class="ramka"><video id="wideo" muted loop playsinline preload="auto" aria-label="Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"></video></div>
+    <figcaption>
+      <div class="sterowanie">
+        <button type="button" class="pigulka" id="b-muzyka">Włącz muzykę</button>
+        <span class="przyciski">
+          <button type="button" id="b-pauza" aria-label="Zatrzymaj film"></button>
+          <button type="button" id="b-pelny" aria-label="Film na pełnym ekranie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </span>
+      </div>
+      <span class="podpis" id="podpis"></span>
+    </figcaption>
+    <audio id="muzyka" src="muzyka/fidlarowy_bieg.mp3" loop preload="none"></audio>
+  </figure>
+
+  <style>
+  .opis p{margin:0 0 12px;max-width:62ch;color:var(--tekst-2)}
+  .opis p:last-child{margin-bottom:0}
+  .opis strong{color:var(--tekst);font-weight:600}
+  </style>
+  <section class="opis">
+    <p><strong>Czasomapa</strong> to animowany film o historii Twojej miejscowości. Na makiecie 3D przez stulecia przybywa domów, dróg i lasów, a w kadrze ożywają wydarzenia opisane w źródłach – od lokacji, przez pożary i wojny, po dzisiejsze inwestycje.</p>
+    <p>Od 1 stycznia wpiszesz tu kod pocztowy i zamówisz film o swojej miejscowości – na telefon albo na duży ekran.</p>
+  </section>
+</main>
+
+<style>
+.stopka{border-top:1px solid #1E2734;background:#0E141C}
+.stopka div{width:100%;max-width:1240px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--tekst-3);font-size:13px}
+</style>
+<footer class="stopka">
+  <div>
+    <span>© 2026 Czasomapa</span>
+    <span>Mapy: <a href="https://www.openstreetmap.org/copyright">© autorzy OpenStreetMap</a> (ODbL), mapy WIG</span>
+  </div>
+</footer>
+
+<script>
+{
+  const START = Date.UTC(2026, 11, 31, 23, 0, 0);   // 1 I 2027, 0:00 czasu polskiego (UTC+1)
+  const $ = id => document.getElementById(id);
+  const dwie = n => String(n).padStart(2, "0");
+
+  function wystartowalo() {
+    document.body.classList.add("po-starcie");
+    $("data-startu").textContent = "Czasomapa już działa";
+    $("odl-tytul").textContent = "Portal wystartował 1 stycznia 2027";
+    const t = $("termin");
+    t.textContent = "Jeśli nadal widzisz tę stronę, odśwież ją za kilka minut.";
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "Odśwież";
+    b.addEventListener("click", () => location.reload());
+    t.append(b);
+  }
+
+  function tik() {
+    const reszta = START - Date.now();
+    if (reszta <= 0) { wystartowalo(); return; }
+    const s = Math.floor(reszta / 1000);
+    const d = Math.floor(s / 86400);
+    $("l-dni").textContent = d;
+    $("e-dni").textContent = d === 1 ? "dzień" : "dni";
+    $("l-godz").textContent = dwie(Math.floor(s % 86400 / 3600));
+    $("l-min").textContent = dwie(Math.floor(s % 3600 / 60));
+    $("l-sek").textContent = dwie(s % 60);
+    setTimeout(tik, 1000 - (Date.now() % 1000) + 20);
+  }
+  tik();
+
+  const WERSJE = {
+    pion: { src: "wideo/zwiastun_9x16.mp4", plakat: "wideo/plakat_9x16.jpg",
+            podpis: "W zwiastunie: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle i Frombork" },
+    poziom: { src: "wideo/zwiastun_16x9.mp4", plakat: "wideo/plakat_16x9.jpg", podpis: "W zwiastunie: Braniewo" }
+  };
+  const IKONA_PAUZA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const IKONA_GRAJ = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  const IKONA_CISZA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+  const IKONA_GLOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  const wideo = $("wideo"), film = $("film"), bPauza = $("b-pauza"), muzyka = $("muzyka"), bMuzyka = $("b-muzyka");
+  let muzykaWl = false;   // muzyka gra tylko po kliknięciu: przeglądarki nie pozwalają na dźwięk bez gestu
+  const pionowy = matchMedia("(max-aspect-ratio: 1/1)");
+  let wersja = "", zatrzymany = matchMedia("(prefers-reduced-motion: reduce)").matches, widoczny = true;
+  wideo.muted = true; wideo.defaultMuted = true;
+
+  function przyciskPauzy() {
+    const gra = !wideo.paused;
+    bPauza.innerHTML = gra ? IKONA_PAUZA : IKONA_GRAJ;
+    bPauza.setAttribute("aria-label", gra ? "Zatrzymaj film" : "Odtwórz film");
+  }
+  function graj() {
+    const p = wideo.play();
+    if (p && p.catch) p.catch(przyciskPauzy);
+  }
+  function przyciskMuzyki() {
+    bMuzyka.innerHTML = (muzykaWl ? IKONA_GLOS : IKONA_CISZA) + "<span>" + (muzykaWl ? "Wyłącz muzykę" : "Włącz muzykę") + "</span>";
+    bMuzyka.dataset.wl = muzykaWl ? "1" : "0";
+  }
+  function grajMuzyke() {
+    const p = muzyka.play();
+    if (p && p.catch) p.catch(() => { muzykaWl = false; przyciskMuzyki(); });
+  }
+  function ustawWersje() {
+    const w = pionowy.matches ? "pion" : "poziom";
+    if (w === wersja) return;
+    wersja = w;
+    film.className = "film " + w;
+    wideo.poster = WERSJE[w].plakat;
+    wideo.src = WERSJE[w].src;
+    $("podpis").textContent = WERSJE[w].podpis;
+    if (!zatrzymany && widoczny) graj(); else przyciskPauzy();
+  }
+  if (pionowy.addEventListener) pionowy.addEventListener("change", ustawWersje); else pionowy.addListener(ustawWersje);
+  wideo.addEventListener("play", przyciskPauzy);
+  wideo.addEventListener("pause", przyciskPauzy);
+  bPauza.addEventListener("click", () => {
+    if (wideo.paused) { zatrzymany = false; graj(); if (muzykaWl) grajMuzyke(); }
+    else { zatrzymany = true; wideo.pause(); muzyka.pause(); }
+  });
+  bMuzyka.addEventListener("click", () => {
+    muzykaWl = !muzykaWl;
+    if (muzykaWl) { grajMuzyke(); if (wideo.paused) { zatrzymany = false; graj(); } }
+    else muzyka.pause();
+    przyciskMuzyki();
+  });
+  $("b-pelny").addEventListener("click", () => {
+    try {
+      if (wideo.requestFullscreen) wideo.requestFullscreen().catch(() => {});
+      else if (wideo.webkitEnterFullscreen) wideo.webkitEnterFullscreen();
+      else if (wideo.webkitRequestFullscreen) wideo.webkitRequestFullscreen();
+    } catch (e) {}
+  });
+  if ("IntersectionObserver" in window) {
+    const obserwator = new IntersectionObserver(wpisy => {
+      widoczny = wpisy[0].isIntersecting;
+      if (!widoczny) { if (!wideo.paused) wideo.pause(); }
+      else if (!zatrzymany && wideo.paused) graj();
+    });
+    obserwator.observe(film);
+  }
+  ustawWersje();
+  przyciskPauzy();
+  przyciskMuzyki();
+}
+</script>
+</body>
+</html>
