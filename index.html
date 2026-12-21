@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Czasomapa – film o historii Twojej miejscowości</title>
-<meta name="description" content="Animowana makieta 3D Twojej miejscowości przez wieki: zabudowa, drogi, lasy i wydarzenia ze źródeł. Zamówienia ruszają 1 stycznia 2027 r.">
+<meta name="description" content="Animowana makieta 3D Twojej miejscowości przez wieki: zabudowa, drogi, lasy i wydarzenia ze źródeł. Także filmy o historii firm i instytucji oraz filmy-życiorysy. Zamówienia ruszają 1 stycznia 2027 r.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Czasomapa">
 <meta property="og:title" content="Czasomapa – start 1 stycznia 2027">
@@ -32,6 +32,7 @@ html{background:var(--tlo)}
 body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(900px 600px at 78% 18%,rgba(214,181,121,.09),transparent 65%),var(--tlo);color:var(--tekst);font:16px/1.6 var(--sans);overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:var(--zloto)}a:hover{color:var(--zloto-h)}
 :focus-visible{outline:2px solid var(--zloto-j);outline-offset:3px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -40,17 +41,34 @@ a{color:var(--zloto)}a:hover{color:var(--zloto-h)}
 .gora{width:100%;max-width:1240px;margin:0 auto;padding:18px 20px 0}
 .gora a{display:inline-block}
 .gora img{display:block;height:26px;width:auto}
+/* karty (od 21 XII 2026): te same adresy co w portalu (#/, #/biznes, #/zyciorys, #/o-projekcie) */
+.zakladki{width:100%;max-width:1240px;margin:8px auto 0;border-bottom:1px solid #1E2734}
+.zakladki-w{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.zakladki-w::-webkit-scrollbar{display:none}
+.zakladka{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;margin-bottom:-1px;border-bottom:2px solid transparent;font:600 13px/1.2 var(--sans);color:var(--tekst-3);text-decoration:none;white-space:nowrap}
+.zakladka:hover{color:var(--zloto-h)}
+.zakladka[aria-current="page"]{color:var(--zloto);border-bottom-color:var(--zloto)}
+@media (max-width:359px){.zakladka{padding:0 5px;font-size:12.5px}}
+@media (min-width:600px){.zakladki-w{padding:0 20px;gap:10px}.zakladka{flex:0 0 auto;padding:0 6px;font-size:14px}}
 .strona{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 36px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"wstep" "odl" "film" "opis";align-content:start}
 .wstep{grid-area:wstep}.odliczanie{grid-area:odl}.film{grid-area:film}.opis{grid-area:opis}
-@media (min-width:960px) and (min-aspect-ratio:1/1){h1{font-size:clamp(34px,3.1vw,44px)}.strona{grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"wstep film" "odl film" "opis film";column-gap:52px;row-gap:26px;align-content:center;padding-block:28px 44px}.film{align-self:center}}
+@media (min-width:960px) and (min-aspect-ratio:1/1){h1{font-size:clamp(34px,3.1vw,44px)}.strona{grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"wstep film" "odl film" "opis film";column-gap:52px;row-gap:26px;align-content:center;padding-block:28px 44px}.film{align-self:center}.karta-o-projekcie .film{align-self:start;position:sticky;top:24px}}
 .data-startu{margin:0 0 8px;color:var(--zloto);font-weight:600;font-size:15px}
 h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.01em;color:var(--tekst)}
 </style>
-<header class="gora"><a href="/" aria-label="Czasomapa – strona główna"><img src="logo.svg" alt="Czasomapa" width="191" height="26"></a></header>
-<main class="strona" id="tresc">
+<header class="gora"><a href="#/" aria-label="Czasomapa – strona główna"><img src="logo.svg" alt="Czasomapa" width="191" height="26"></a></header>
+<nav class="zakladki" aria-label="Części Czasomapy">
+  <div class="zakladki-w">
+    <a class="zakladka" href="#/" data-karta="miejscowosc">Miejscowość</a>
+    <a class="zakladka" href="#/biznes" data-karta="biznes">Biznes</a>
+    <a class="zakladka" href="#/zyciorys" data-karta="zyciorys">Życiorys</a>
+    <a class="zakladka" href="#/o-projekcie" data-karta="o-projekcie">O projekcie</a>
+  </div>
+</nav>
+<main class="strona karta-miejscowosc" id="tresc">
   <div class="wstep">
-    <p class="data-startu" id="data-startu">Startujemy 1 stycznia 2027</p>
-    <h1>Film o historii Twojej miejscowości</h1>
+    <p class="data-startu" id="etykieta">Startujemy 1 stycznia 2027</p>
+    <h1 id="tytul">Film o historii Twojej miejscowości</h1>
   </div>
 
   <style>
@@ -81,7 +99,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   .ramka{position:relative;aspect-ratio:16/9;border:1px solid var(--linia);border-radius:16px;overflow:hidden;background:#05080C;box-shadow:0 24px 60px rgba(0,0,0,.45)}
   .film.pion .ramka{aspect-ratio:9/16}
   .film.pion .ramka,.film.pion figcaption{width:min(100%,calc(74vh*9/16));width:min(100%,calc(74svh*9/16));margin-inline:auto}
-  .ramka video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ramka video,.ramka img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .film figcaption{margin-top:10px}
   .sterowanie{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .podpis{display:block;margin-top:8px;color:var(--tekst-3);font-size:13px;line-height:1.4}
@@ -95,11 +113,14 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   .przyciski svg{width:18px;height:18px}
   </style>
   <figure class="film" id="film">
-    <div class="ramka"><video id="wideo" muted loop playsinline preload="auto" aria-label="Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"></video></div>
+    <div class="ramka">
+      <video id="wideo" muted loop playsinline preload="auto" aria-label="Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"></video>
+      <img id="kadr" src="obrazy/zyciorys_przelot.jpg" width="600" height="1066" alt="Kadr z filmu-życiorysu: przelot na mapie z Krakowa do Chicago, lata 1971–1978, wiek 23–30" hidden>
+    </div>
     <figcaption>
       <div class="sterowanie">
         <button type="button" class="pigulka" id="b-muzyka">Włącz muzykę</button>
-        <span class="przyciski">
+        <span class="przyciski" id="przyciski">
           <button type="button" id="b-pauza" aria-label="Zatrzymaj film"></button>
           <button type="button" id="b-pelny" aria-label="Film na pełnym ekranie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         </span>
@@ -113,12 +134,84 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   .opis p{margin:0 0 12px;max-width:62ch;color:var(--tekst-2)}
   .opis p:last-child{margin-bottom:0}
   .opis strong{color:var(--tekst);font-weight:600}
+  .opis h2{margin:22px 0 10px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tekst-3)}
+  .opis ul,.opis ol{margin:0 0 12px;padding-left:20px;max-width:62ch;color:var(--tekst-2)}
+  .opis li{margin:0 0 8px}
+  .opis li::marker{color:var(--zloto)}
+  .wkrotce{display:block;margin-top:4px;padding:2px 0 2px 12px;border-left:2px solid var(--zloto);color:var(--zloto-j);font-weight:600;font-size:15px}
   </style>
-  <section class="opis">
+  <section class="opis" id="opis-miejscowosc" data-karta="miejscowosc">
     <p><strong>Czasomapa</strong> to animowany film o historii Twojej miejscowości. Na makiecie 3D przez stulecia przybywa domów, dróg i lasów, a w kadrze ożywają wydarzenia opisane w źródłach – od lokacji, przez pożary i wojny, po dzisiejsze inwestycje.</p>
     <p>Od 1 stycznia wpiszesz tu kod pocztowy i zamówisz film o swojej miejscowości – na telefon albo na duży ekran.</p>
   </section>
+  <section class="opis" id="opis-biznes" data-karta="biznes" hidden>
+    <p><strong>Czasomapa Biznes</strong> to film o historii firmy albo instytucji. Makieta 3D okolicy siedziby rośnie od dawnych lat do dziś, a na ekranie pojawiają się wydarzenia z jej historii – z Waszych materiałów i ze źródeł – oraz własny licznik: pracowników, studentów albo członków.</p>
+    <p>Dla zakładów pracy, szkół i uczelni, ochotniczych straży pożarnych, parafii, muzeów, klubów i stowarzyszeń – na jubileusz, stronę internetową albo wystawę.</p>
+    <p><span class="wkrotce">Zamówienia uruchomimy wkrótce</span></p>
+  </section>
+  <section class="opis" id="opis-zyciorys" data-karta="zyciorys" hidden>
+    <p><strong>Czasomapa Życiorys</strong> to film o życiu jednej osoby. Z życiorysu, pamiętnika albo wspomnień odczytamy miejsca i daty, a film pokaże je w kolejności lat: miejsca w Polsce na makiecie 3D z zabudową z tamtych lat, zagranicę na mapie świata i postać idącą wzdłuż linii życia.</p>
+    <p><span class="wkrotce">Zamówienia uruchomimy wkrótce</span></p>
+  </section>
+  <section class="opis" id="opis-o-projekcie" data-karta="o-projekcie" hidden>
+    <p><strong>Czasomapa</strong> zamienia historię miejsca w krótki film. Makieta 3D rośnie od dawnej osady do dzisiejszej zabudowy, a na ekranie pojawiają się wydarzenia, liczby mieszkańców i nazwy państw z kolejnych epok.</p>
+    <h2>Trzy rodzaje filmów</h2>
+    <ul>
+      <li><a href="#/">Czasomapa Miejscowość</a> – historia Twojej miejscowości, od pierwszej wzmianki do dziś.</li>
+      <li><a href="#/biznes">Czasomapa Biznes</a> – historia firmy albo instytucji na tle jej okolicy.</li>
+      <li><a href="#/zyciorys">Czasomapa Życiorys</a> – historia człowieka: miejsca z życia na mapie i w czasie.</li>
+    </ul>
+    <h2>Jak powstaje film</h2>
+    <ol>
+      <li><strong>Makieta</strong> – budynki, drogi, lasy i wody z OpenStreetMap. Kiedy pojawiły się w okolicy, odtwarzamy z dawnych map i ze źródeł.</li>
+      <li><strong>Dawne mapy</strong> – stan sprzed wojny według map Wojskowego Instytutu Geograficznego (WIG), dopasowanych do dzisiejszych dróg.</li>
+      <li><strong>Wydarzenia</strong> – wyszukuje je i streszcza narzędzie sztucznej inteligencji: w słownikach historycznych, archiwach, na stronach gmin i parafii i w spisach ludności.</li>
+      <li><strong>Źródła</strong> – każda liczba i data w filmie ma źródło na planszy końcowej. Czego źródła nie podają, oznaczamy jako rekonstrukcję.</li>
+    </ol>
+    <h2>Autor</h2>
+    <p>Czasomapę tworzy Igor Betkier.</p>
+    <h2>Dane i licencje</h2>
+    <ul>
+      <li>OpenStreetMap – © autorzy OpenStreetMap, licencja ODbL.</li>
+      <li>Mapy WIG – skany z bibliotek cyfrowych RCIN i Polona (Biblioteka Narodowa).</li>
+      <li>Wydarzenia – źródła wymienione na planszy końcowej każdego filmu.</li>
+    </ul>
+  </section>
 </main>
+
+<style>
+/* newsletter (od 21 XII 2026): formularz pokazuje się tylko tam, gdzie odpowiada API Czasomapy – na serwerze usługi
+   po przeniesieniu domeny; na GitHub Pages zostaje ukryty (strona statyczna nie zapisze adresu) */
+.newsletter{width:100%;max-width:1240px;margin:0 auto;padding:0 20px 36px}
+.nl-w{max-width:600px;padding:18px 16px;border:1px solid var(--linia);border-radius:14px;background:var(--pow)}
+.nl-w h2{margin:0 0 6px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tekst-3)}
+.nl-w p{margin:0 0 12px;color:var(--tekst-2);font-size:14px}
+.nl-w label{display:block;font-size:14px}
+.nl-pole{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:10px 14px;border:1px solid var(--linia);border-radius:12px;background:var(--tlo);color:var(--tekst);font:16px var(--sans)}
+.nl-zgoda{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;color:var(--tekst-2);font-size:13px;line-height:1.45}
+.nl-zgoda input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--zloto)}
+.nl-blad{margin:0 0 12px;color:#F2A48C;font-size:14px}
+.nl-przycisk{min-height:48px;padding:0 22px;border:1px solid var(--zloto);border-radius:999px;background:transparent;color:var(--zloto-j);font:600 15px/1 var(--sans);cursor:pointer}
+.nl-przycisk:hover{background:rgba(214,181,121,.1)}
+.nl-pulapka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.komunikat{margin:0 0 12px;padding:12px 14px;border:1px solid var(--zloto);border-radius:12px;color:var(--tekst)}
+.komunikat.uwaga{border-color:#F2A48C}
+</style>
+<section class="newsletter" id="newsletter" aria-labelledby="nl-tytul" hidden>
+  <div class="nl-w">
+    <h2 id="nl-tytul">Newsletter</h2>
+    <div id="nl-wynik"></div>
+    <form id="nl-form" novalidate>
+      <p>Raz na jakiś czas: nowe filmy, start kolejnych części Czasomapy i oferta. Wypisać się możesz jednym kliknięciem.</p>
+      <label for="nl-email">Adres e-mail</label>
+      <input class="nl-pole" id="nl-email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="adres@przyklad.pl" aria-describedby="nl-blad">
+      <div class="nl-zgoda"><input type="checkbox" id="nl-zgoda"><label for="nl-zgoda"><span id="nl-tresc-zgody"></span> Zasady: <a href="/podglad#/prywatnosc">polityka prywatności</a>.</label></div>
+      <input class="nl-pulapka" type="text" id="nl-strona" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="nl-blad" id="nl-blad" role="alert" hidden></p>
+      <button type="submit" class="nl-przycisk">Zapisz mnie</button>
+    </form>
+  </div>
+</section>
 
 <style>
 .stopka{border-top:1px solid #1E2734;background:#0E141C}
@@ -136,10 +229,42 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   const START = Date.UTC(2026, 11, 31, 23, 0, 0);   // 1 I 2027, 0:00 czasu polskiego (UTC+1)
   const $ = id => document.getElementById(id);
   const dwie = n => String(n).padStart(2, "0");
+  let poStarcie = false;
+
+  // ------------------------------------------------------------ karty (od 21 XII 2026)
+  // Adresy jak w portalu, który zastąpi tę stronę 1 I 2027: linki udostępnione teraz zadziałają też po starcie.
+  const MIEJSCOWOSC = {
+    pion: { src: "wideo/zwiastun_9x16.mp4", plakat: "wideo/plakat_9x16.jpg",
+            podpis: "W zwiastunie: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle i Frombork" },
+    poziom: { src: "wideo/zwiastun_16x9.mp4", plakat: "wideo/plakat_16x9.jpg", podpis: "W zwiastunie: Braniewo" },
+    opis: "Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"
+  };
+  const PODPIS_BIZNES = "W zwiastunie: Petrochemia Płock i Uniwersytet Mikołaja Kopernika – filmy pokazowe z publicznych źródeł, bez udziału ORLEN i UMK";
+  const KARTY = {
+    "miejscowosc": { etykieta: "Startujemy 1 stycznia 2027", tytul: "Film o historii Twojej miejscowości",
+                     strona: "Czasomapa – film o historii Twojej miejscowości", wideo: MIEJSCOWOSC },
+    "biznes": { etykieta: "Czasomapa Biznes", tytul: "Historia firmy albo instytucji na mapie",
+                strona: "Czasomapa Biznes – historia firmy albo instytucji na mapie",
+                wideo: { pion: { src: "wideo/zwiastun_biznes_9x16.mp4", plakat: "wideo/plakat_biznes_9x16.jpg", podpis: PODPIS_BIZNES },
+                         poziom: { src: "wideo/zwiastun_biznes_16x9.mp4", plakat: "wideo/plakat_biznes_16x9.jpg", podpis: PODPIS_BIZNES },
+                         opis: "Zwiastun: fragmenty pokazowych filmów o Petrochemii Płock i Uniwersytecie Mikołaja Kopernika" } },
+    // zwiastun życiorysu dojdzie, gdy powstanie film z nowymi scenami – do tego czasu kadr z filmu-życiorysu
+    "zyciorys": { etykieta: "Czasomapa Życiorys", tytul: "Historia człowieka na mapie i w czasie",
+                  strona: "Czasomapa Życiorys – historia człowieka na mapie i w czasie", wideo: null,
+                  podpis: "Kadr z filmu-życiorysu. Zwiastun pokażemy wkrótce." },
+    "o-projekcie": { etykieta: "O projekcie", tytul: "Historia miejsc w ruchu", strona: "O projekcie – Czasomapa", wideo: MIEJSCOWOSC }
+  };
+  function kartaZAdresu(hash) {
+    if (/^#\/biznes$/.test(hash)) return "biznes";
+    if (/^#\/zyciorys/.test(hash)) return "zyciorys";
+    if (/^#\/o-projekcie$/.test(hash)) return "o-projekcie";
+    return "miejscowosc";                     // także #/, pusty adres i adresy portalu, których tu jeszcze nie ma
+  }
 
   function wystartowalo() {
+    poStarcie = true;
     document.body.classList.add("po-starcie");
-    $("data-startu").textContent = "Czasomapa już działa";
+    if (karta === "miejscowosc") $("etykieta").textContent = "Czasomapa już działa";
     $("odl-tytul").textContent = "Portal wystartował 1 stycznia 2027";
     const t = $("termin");
     t.textContent = "Jeśli nadal widzisz tę stronę, odśwież ją za kilka minut.";
@@ -161,21 +286,15 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
     $("l-sek").textContent = dwie(s % 60);
     setTimeout(tik, 1000 - (Date.now() % 1000) + 20);
   }
-  tik();
 
-  const WERSJE = {
-    pion: { src: "wideo/zwiastun_9x16.mp4", plakat: "wideo/plakat_9x16.jpg",
-            podpis: "W zwiastunie: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle i Frombork" },
-    poziom: { src: "wideo/zwiastun_16x9.mp4", plakat: "wideo/plakat_16x9.jpg", podpis: "W zwiastunie: Braniewo" }
-  };
   const IKONA_PAUZA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   const IKONA_GRAJ = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   const IKONA_CISZA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
   const IKONA_GLOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-  const wideo = $("wideo"), film = $("film"), bPauza = $("b-pauza"), muzyka = $("muzyka"), bMuzyka = $("b-muzyka");
+  const wideo = $("wideo"), kadr = $("kadr"), film = $("film"), bPauza = $("b-pauza"), muzyka = $("muzyka"), bMuzyka = $("b-muzyka");
   let muzykaWl = false;   // muzyka gra tylko po kliknięciu: przeglądarki nie pozwalają na dźwięk bez gestu
   const pionowy = matchMedia("(max-aspect-ratio: 1/1)");
-  let wersja = "", zatrzymany = matchMedia("(prefers-reduced-motion: reduce)").matches, widoczny = true;
+  let karta = "", zrodlo = "", zatrzymany = matchMedia("(prefers-reduced-motion: reduce)").matches, widoczny = true;
   wideo.muted = true; wideo.defaultMuted = true;
 
   function przyciskPauzy() {
@@ -195,16 +314,43 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
     const p = muzyka.play();
     if (p && p.catch) p.catch(() => { muzykaWl = false; przyciskMuzyki(); });
   }
+  // film bieżącej karty w wersji dla ekranu (pion 9:16 na ekranach pionowych, poziom 16:9 na poziomych)
   function ustawWersje() {
-    const w = pionowy.matches ? "pion" : "poziom";
-    if (w === wersja) return;
-    wersja = w;
-    film.className = "film " + w;
-    wideo.poster = WERSJE[w].plakat;
-    wideo.src = WERSJE[w].src;
-    $("podpis").textContent = WERSJE[w].podpis;
+    const k = KARTY[karta], w = k.wideo;
+    if (!w) {                                 // karta bez zwiastuna: kadr w pionie
+      if (zrodlo) { wideo.pause(); wideo.removeAttribute("src"); wideo.load(); zrodlo = ""; }
+      film.className = "film pion";
+      wideo.hidden = true; kadr.hidden = false; $("przyciski").hidden = true;
+      $("podpis").textContent = k.podpis;
+      return;
+    }
+    const v = w[pionowy.matches ? "pion" : "poziom"];
+    film.className = "film " + (pionowy.matches ? "pion" : "poziom");
+    wideo.hidden = false; kadr.hidden = true; $("przyciski").hidden = false;
+    $("podpis").textContent = v.podpis;
+    wideo.setAttribute("aria-label", w.opis);
+    if (v.src === zrodlo) return;
+    zrodlo = v.src;
+    wideo.poster = v.plakat;
+    wideo.src = v.src;
     if (!zatrzymany && widoczny) graj(); else przyciskPauzy();
   }
+  function pokazKarte() {
+    const nowa = kartaZAdresu(location.hash);
+    if (nowa === karta) return;
+    karta = nowa;
+    const k = KARTY[karta];
+    document.querySelectorAll(".zakladka").forEach(a => {
+      if (a.dataset.karta === karta) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".opis").forEach(s => { s.hidden = s.dataset.karta !== karta; });
+    $("tresc").className = "strona karta-" + karta;
+    $("etykieta").textContent = karta === "miejscowosc" && poStarcie ? "Czasomapa już działa" : k.etykieta;
+    $("tytul").textContent = k.tytul;
+    document.title = k.strona;
+    ustawWersje();
+  }
+
   if (pionowy.addEventListener) pionowy.addEventListener("change", ustawWersje); else pionowy.addListener(ustawWersje);
   wideo.addEventListener("play", przyciskPauzy);
   wideo.addEventListener("pause", przyciskPauzy);
@@ -214,7 +360,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   });
   bMuzyka.addEventListener("click", () => {
     muzykaWl = !muzykaWl;
-    if (muzykaWl) { grajMuzyke(); if (wideo.paused) { zatrzymany = false; graj(); } }
+    if (muzykaWl) { grajMuzyke(); if (wideo.paused && !wideo.hidden) { zatrzymany = false; graj(); } }
     else muzyka.pause();
     przyciskMuzyki();
   });
@@ -229,13 +375,84 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
     const obserwator = new IntersectionObserver(wpisy => {
       widoczny = wpisy[0].isIntersecting;
       if (!widoczny) { if (!wideo.paused) wideo.pause(); }
-      else if (!zatrzymany && wideo.paused) graj();
+      else if (!zatrzymany && wideo.paused && !wideo.hidden) graj();
     });
     obserwator.observe(film);
   }
-  ustawWersje();
+  window.addEventListener("hashchange", () => { pokazKarte(); newsletterZLinku(); });
+  pokazKarte();
+  tik();
   przyciskPauzy();
   przyciskMuzyki();
+
+  // ------------------------------------------------------------ newsletter (od 21 XII 2026)
+  // Tylko na serwerze usługi (po przeniesieniu domeny): /api/konfiguracja odpowiada i newsletter jest włączony.
+  // Linki z e-maili (#/newsletter/potwierdz|wypisz/<token>) przed startem otwierają tę stronę – obsługuje je ona.
+  const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  async function api(sciezka, cialo) {
+    const r = await fetch(sciezka, { method: cialo ? "POST" : "GET", cache: "no-store",
+      headers: cialo ? { "Content-Type": "application/json" } : {}, body: cialo ? JSON.stringify(cialo) : undefined });
+    let dane = null;
+    try { dane = await r.json(); } catch (e) {}
+    if (!r.ok) {
+      const d = dane && dane.detail;
+      const tekst = d && d.bledy ? d.bledy.join("; ") : (typeof d === "string" ? d : "");
+      throw new Error(r.status === 429 ? "Za dużo prób – spróbuj za kilka minut."
+        : (tekst ? tekst.charAt(0).toUpperCase() + tekst.slice(1) + "." : "Nie udało się – spróbuj później."));
+    }
+    return dane;
+  }
+  function wynikNl(tekst, uwaga) {
+    const p = document.createElement("p");
+    p.className = "komunikat" + (uwaga ? " uwaga" : "");
+    p.setAttribute("role", "status");
+    p.textContent = tekst;
+    $("nl-wynik").replaceChildren(p);
+  }
+  async function newsletterZLinku() {
+    const m = location.hash.match(/^#\/newsletter\/(potwierdz|wypisz)\/([0-9a-f]{32})$/);
+    if (!m) return;
+    $("newsletter").hidden = false;
+    try {
+      await api("/api/newsletter/" + m[1], { token: m[2] });
+      wynikNl(m[1] === "potwierdz" ? "Zapis potwierdzony – dziękujemy! Wypisać się możesz w każdej chwili linkiem z każdej wiadomości."
+        : "Wypisaliśmy Twój adres – nie dostaniesz już newslettera.");
+      $("nl-form").hidden = true;
+    } catch (e) {
+      wynikNl(e.message, true);
+    }
+    $("newsletter").scrollIntoView({ block: "start" });
+  }
+  async function newsletter() {
+    let k = null;
+    try { k = await api("/api/konfiguracja"); } catch (e) { k = null; }
+    const n = k && k.newsletter;
+    if (!n || !n.wlaczony || !n.zgoda) { if (/^#\/newsletter\//.test(location.hash)) newsletterZLinku(); return; }
+    $("nl-tresc-zgody").textContent = n.zgoda;
+    $("newsletter").hidden = false;
+    const form = $("nl-form"), pole = $("nl-email"), zgoda = $("nl-zgoda"), blad = $("nl-blad");
+    const pokazBlad = (t, el) => { blad.textContent = t; blad.hidden = false; if (el) el.focus(); };
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      blad.hidden = true;
+      pole.removeAttribute("aria-invalid");
+      const adres = pole.value.trim();
+      if (!EMAIL.test(adres)) { pole.setAttribute("aria-invalid", "true"); pokazBlad("Podaj poprawny adres e-mail.", pole); return; }
+      if (!zgoda.checked) { pokazBlad("Zaznacz zgodę na newsletter.", zgoda); return; }
+      const przycisk = form.querySelector("button[type=submit]");
+      przycisk.disabled = true;
+      try {
+        await api("/api/newsletter", { email: adres, zgoda: true, zrodlo: karta, strona: $("nl-strona").value || null });
+        form.hidden = true;
+        wynikNl("Dziękujemy! Wyślemy na ten adres e-mail z linkiem – zapis potwierdzisz jednym kliknięciem. Bez potwierdzenia nie dodamy adresu do listy.");
+      } catch (err) {
+        przycisk.disabled = false;
+        pokazBlad(err.message);
+      }
+    });
+    newsletterZLinku();
+  }
+  newsletter();
 }
 </script>
 </body>
