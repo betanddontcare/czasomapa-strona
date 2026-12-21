@@ -1,10 +1,10 @@
 # czasomapa.pl – strona startowa
 
-Strona-wizytówka Czasomapy do startu portalu: odliczanie do 1 stycznia 2027, 0:00 czasu polskiego, zwiastuny
+Strona-wizytówka Czasomapy do startu portalu: odliczanie do 1 lutego 2027, 0:00 czasu polskiego, zwiastuny
 (16:9 na ekranach poziomych, 9:16 na pionowych) i utwór „Fidlarowy Bieg” w pętli – po kliknięciu „Włącz muzykę”,
 bo przeglądarki nie odtwarzają dźwięku bez gestu. Po zerze zegar zmienia się w „Czasomapa już działa”.
 
-Od 21 XII 2026 strona ma cztery karty, pod tymi samymi adresami co w portalu, który zastąpi ją 1 I 2027 (linki
+Od 21 XII 2026 strona ma cztery karty, pod tymi samymi adresami co w portalu, który zastąpi ją 1 II 2027 (linki
 udostępnione teraz zadziałają też po starcie). Odliczanie jest w każdej karcie.
 
 | adres | karta | film |

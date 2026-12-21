@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Czasomapa – film o historii Twojej miejscowości</title>
-<meta name="description" content="Animowana makieta 3D Twojej miejscowości przez wieki: zabudowa, drogi, lasy i wydarzenia ze źródeł. Także filmy o historii firm i instytucji oraz filmy-życiorysy. Zamówienia ruszają 1 stycznia 2027 r.">
+<meta name="description" content="Animowana makieta 3D Twojej miejscowości przez wieki: zabudowa, drogi, lasy i wydarzenia ze źródeł. Także filmy o historii firm i instytucji oraz filmy-życiorysy. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Czasomapa">
-<meta property="og:title" content="Czasomapa – start 1 stycznia 2027">
-<meta property="og:description" content="Film o historii Twojej miejscowości: makieta 3D przez wieki, wydarzenia ze źródeł. Zamówienia ruszają 1 stycznia 2027 r.">
+<meta property="og:title" content="Czasomapa – start 1 lutego 2027">
+<meta property="og:description" content="Film o historii Twojej miejscowości: makieta 3D przez wieki, wydarzenia ze źródeł. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:url" content="https://czasomapa.pl/">
 <meta property="og:image" content="https://czasomapa.pl/obrazy/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -67,7 +67,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
 </nav>
 <main class="strona karta-miejscowosc" id="tresc">
   <div class="wstep">
-    <p class="data-startu" id="etykieta">Startujemy 1 stycznia 2027</p>
+    <p class="data-startu" id="etykieta">Startujemy 1 lutego 2027</p>
     <h1 id="tytul">Film o historii Twojej miejscowości</h1>
   </div>
 
@@ -91,7 +91,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
       <div class="pole"><span class="etykieta">min</span><span class="liczba" id="l-min">–</span></div>
       <div class="pole"><span class="etykieta">sek</span><span class="liczba" id="l-sek">–</span></div>
     </div>
-    <p class="termin" id="termin">1 stycznia 2027 r., godz. 0:00</p>
+    <p class="termin" id="termin">1 lutego 2027 r., godz. 0:00</p>
   </section>
 
   <style>
@@ -142,7 +142,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   </style>
   <section class="opis" id="opis-miejscowosc" data-karta="miejscowosc">
     <p><strong>Czasomapa</strong> to animowany film o historii Twojej miejscowości. Na makiecie 3D przez stulecia przybywa domów, dróg i lasów, a w kadrze ożywają wydarzenia opisane w źródłach – od lokacji, przez pożary i wojny, po dzisiejsze inwestycje.</p>
-    <p>Od 1 stycznia wpiszesz tu kod pocztowy i zamówisz film o swojej miejscowości – na telefon albo na duży ekran.</p>
+    <p>Od 1 lutego wpiszesz tu kod pocztowy i zamówisz film o swojej miejscowości – na telefon albo na duży ekran.</p>
   </section>
   <section class="opis" id="opis-biznes" data-karta="biznes" hidden>
     <p><strong>Czasomapa Biznes</strong> to film o historii firmy albo instytucji. Makieta 3D okolicy siedziby rośnie od dawnych lat do dziś, a na ekranie pojawiają się wydarzenia z jej historii – z Waszych materiałów i ze źródeł – oraz własny licznik: pracowników, studentów albo członków.</p>
@@ -226,13 +226,13 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
 
 <script>
 {
-  const START = Date.UTC(2026, 11, 31, 23, 0, 0);   // 1 I 2027, 0:00 czasu polskiego (UTC+1)
+  const START = Date.UTC(2027, 0, 31, 23, 0, 0);    // 1 II 2027, 0:00 czasu polskiego (UTC+1); termin od 21 XII 2026
   const $ = id => document.getElementById(id);
   const dwie = n => String(n).padStart(2, "0");
   let poStarcie = false;
 
   // ------------------------------------------------------------ karty (od 21 XII 2026)
-  // Adresy jak w portalu, który zastąpi tę stronę 1 I 2027: linki udostępnione teraz zadziałają też po starcie.
+  // Adresy jak w portalu, który zastąpi tę stronę 1 II 2027: linki udostępnione teraz zadziałają też po starcie.
   const MIEJSCOWOSC = {
     pion: { src: "wideo/zwiastun_9x16.mp4", plakat: "wideo/plakat_9x16.jpg",
             podpis: "W zwiastunie: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle i Frombork" },
@@ -242,7 +242,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   const PODPIS_ZYCIORYS = "W zwiastunie: próbny film-życiorys o fikcyjnej postaci – Stanisław Wierzbicki, 1948–2021";
   const PODPIS_BIZNES = "W zwiastunie: Petrochemia Płock i Uniwersytet Mikołaja Kopernika – filmy pokazowe z publicznych źródeł, bez udziału ORLEN i UMK";
   const KARTY = {
-    "miejscowosc": { etykieta: "Startujemy 1 stycznia 2027", tytul: "Film o historii Twojej miejscowości",
+    "miejscowosc": { etykieta: "Startujemy 1 lutego 2027", tytul: "Film o historii Twojej miejscowości",
                      strona: "Czasomapa – film o historii Twojej miejscowości", wideo: MIEJSCOWOSC },
     "biznes": { etykieta: "Czasomapa Biznes", tytul: "Historia firmy albo instytucji na mapie",
                 strona: "Czasomapa Biznes – historia firmy albo instytucji na mapie",
@@ -268,7 +268,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
     poStarcie = true;
     document.body.classList.add("po-starcie");
     if (karta === "miejscowosc") $("etykieta").textContent = "Czasomapa już działa";
-    $("odl-tytul").textContent = "Portal wystartował 1 stycznia 2027";
+    $("odl-tytul").textContent = "Portal wystartował 1 lutego 2027";
     const t = $("termin");
     t.textContent = "Jeśli nadal widzisz tę stronę, odśwież ją za kilka minut.";
     const b = document.createElement("button");
