@@ -11,12 +11,12 @@ udostępnione teraz zadziałają też po starcie). Odliczanie jest w każdej kar
 |---|---|---|
 | `#/` | Miejscowość | zwiastun filmów miejscowości |
 | `#/biznes` | Biznes – historia firmy albo instytucji | zwiastun z pokazowych filmów o Petrochemii Płock i UMK (z publicznych źródeł, bez udziału ORLEN i UMK) |
-| `#/zyciorys` | Życiorys – historia człowieka | na razie kadr z filmu-życiorysu (`obrazy/zyciorys_przelot.jpg`); zwiastun dojdzie, gdy powstanie film z nowymi scenami życiorysu |
+| `#/zyciorys` | Życiorys – historia człowieka | zwiastun z próbnego filmu-życiorysu o fikcyjnej postaci (tylko pion 9:16 – także na komputerze; plansza tytułowa z portretem) |
 | `#/o-projekcie` | O projekcie: trzy rodzaje filmów, jak powstaje film, autor, dane i licencje | zwiastun filmów miejscowości |
 
 Nieznany adres (np. adres portalu) pokazuje kartę Miejscowość. Zwiastun karty dodaje się wpisem w `KARTY`
 (skrypt na końcu `index.html`): pliki w `wideo/` – `zwiastun_<karta>_9x16.mp4` i `_16x9.mp4` (H.264, 30 kl./s,
-bez dźwięku, `+faststart`) oraz plakaty.
+bez dźwięku, `+faststart`) oraz plakaty; `tylkoPion: true` – film tylko w pionie.
 
 **Newsletter.** Formularz pokazuje się tylko tam, gdzie odpowiada API Czasomapy (`/api/konfiguracja` z włączonym
 newsletterem) – czyli na serwerze usługi po przeniesieniu domeny z GitHub Pages (strona startowa leży wtedy

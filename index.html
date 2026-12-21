@@ -115,7 +115,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
   <figure class="film" id="film">
     <div class="ramka">
       <video id="wideo" muted loop playsinline preload="auto" aria-label="Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"></video>
-      <img id="kadr" src="obrazy/zyciorys_przelot.jpg" width="600" height="1066" alt="Kadr z filmu-życiorysu: przelot na mapie z Krakowa do Chicago, lata 1971–1978, wiek 23–30" hidden>
+      <img id="kadr" src="obrazy/zyciorys_przelot.jpg" loading="lazy" width="600" height="1066" alt="Kadr z filmu-życiorysu: przelot na mapie z Krakowa do Chicago, lata 1971–1978, wiek 23–30" hidden>
     </div>
     <figcaption>
       <div class="sterowanie">
@@ -239,6 +239,7 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
     poziom: { src: "wideo/zwiastun_16x9.mp4", plakat: "wideo/plakat_16x9.jpg", podpis: "W zwiastunie: Braniewo" },
     opis: "Zwiastun: fragmenty filmów Czasomapy – makiety miejscowości w kolejnych stuleciach"
   };
+  const PODPIS_ZYCIORYS = "W zwiastunie: próbny film-życiorys o fikcyjnej postaci – Stanisław Wierzbicki, 1948–2021";
   const PODPIS_BIZNES = "W zwiastunie: Petrochemia Płock i Uniwersytet Mikołaja Kopernika – filmy pokazowe z publicznych źródeł, bez udziału ORLEN i UMK";
   const KARTY = {
     "miejscowosc": { etykieta: "Startujemy 1 stycznia 2027", tytul: "Film o historii Twojej miejscowości",
@@ -248,10 +249,12 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
                 wideo: { pion: { src: "wideo/zwiastun_biznes_9x16.mp4", plakat: "wideo/plakat_biznes_9x16.jpg", podpis: PODPIS_BIZNES },
                          poziom: { src: "wideo/zwiastun_biznes_16x9.mp4", plakat: "wideo/plakat_biznes_16x9.jpg", podpis: PODPIS_BIZNES },
                          opis: "Zwiastun: fragmenty pokazowych filmów o Petrochemii Płock i Uniwersytecie Mikołaja Kopernika" } },
-    // zwiastun życiorysu dojdzie, gdy powstanie film z nowymi scenami – do tego czasu kadr z filmu-życiorysu
+    // zwiastun życiorysu (od 21 XII 2026) z filmu próbnego o fikcyjnej postaci; tylko w pionie – także na komputerze
     "zyciorys": { etykieta: "Czasomapa Życiorys", tytul: "Historia człowieka na mapie i w czasie",
-                  strona: "Czasomapa Życiorys – historia człowieka na mapie i w czasie", wideo: null,
-                  podpis: "Kadr z filmu-życiorysu. Zwiastun pokażemy wkrótce." },
+                  strona: "Czasomapa Życiorys – historia człowieka na mapie i w czasie",
+                  wideo: { tylkoPion: true, opis: "Zwiastun: fragmenty próbnego filmu-życiorysu o fikcyjnej postaci",
+                           pion: { src: "wideo/zwiastun_zyciorys_9x16.mp4", plakat: "wideo/plakat_zyciorys_9x16.jpg",
+                                   podpis: PODPIS_ZYCIORYS } } },
     "o-projekcie": { etykieta: "O projekcie", tytul: "Historia miejsc w ruchu", strona: "O projekcie – Czasomapa", wideo: MIEJSCOWOSC }
   };
   function kartaZAdresu(hash) {
@@ -324,8 +327,9 @@ h1{margin:0;font:700 clamp(28px,6.6vw,48px)/1.08 var(--szeryf);letter-spacing:.0
       $("podpis").textContent = k.podpis;
       return;
     }
-    const v = w[pionowy.matches ? "pion" : "poziom"];
-    film.className = "film " + (pionowy.matches ? "pion" : "poziom");
+    const wersja = w.tylkoPion || pionowy.matches ? "pion" : "poziom";
+    const v = w[wersja];
+    film.className = "film " + wersja;
     wideo.hidden = false; kadr.hidden = true; $("przyciski").hidden = false;
     $("podpis").textContent = v.podpis;
     wideo.setAttribute("aria-label", w.opis);
