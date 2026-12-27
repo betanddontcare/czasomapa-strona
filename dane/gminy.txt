@@ -1,0 +1,2338 @@
+nazwa;powiat;region
+Błonie;warszawski zachodni;9
+Brwinów;pruszkowski;9
+Celestynów;otwocki;9
+Czosnów;nowodworski;9
+Góra Kalwaria;piaseczyński;9
+Grodzisk Mazowiecki;grodziski;9
+Halinów;miński;9
+Jabłonna;legionowski;9
+Kampinos;warszawski zachodni;9
+Karczew;otwocki;9
+Konstancin-Jeziorna;piaseczyński;9
+Leoncin;nowodworski;9
+Leszno;warszawski zachodni;9
+Lesznowola;piaseczyński;9
+Łomianki;warszawski zachodni;9
+Michałowice;pruszkowski;9
+Nadarzyn;pruszkowski;9
+Nieporęt;legionowski;9
+Wieliszew;legionowski;9
+Ożarów Mazowiecki;warszawski zachodni;9
+Piaseczno;piaseczyński;9
+Pomiechówek;nowodworski;9
+Prażmów;piaseczyński;9
+Radzymin;wołomiński;9
+Raszyn;pruszkowski;9
+Serock;legionowski;9
+Nowy Dwór Mazowiecki;nowodworski;9
+Stare Babice;warszawski zachodni;9
+Izabelin;warszawski zachodni;9
+Tarczyn;piaseczyński;9
+Brochów;sochaczewski;9
+Wiązowna;otwocki;9
+Wołomin;wołomiński;9
+Zielonka;wołomiński;9
+Zakroczym;nowodworski;9
+Biała Podlaska;bialski;12
+Czemierniki;radzyński;12
+Dębowa Kłoda;parczewski;12
+Drelów;bialski;12
+Hanna;włodawski;12
+Huszlew;łosicki;9
+Jabłoń;parczewski;12
+Janów Podlaski;bialski;12
+Kąkolewnica;radzyński;12
+Kodeń;bialski;12
+Komarówka Podlaska;radzyński;12
+Konstantynów;bialski;12
+Leśna Podlaska;bialski;12
+Łomazy;bialski;12
+Łosice;łosicki;9
+Międzyrzec Podlaski;bialski;12
+Milanów;parczewski;12
+Olszanka;łosicki;9
+Parczew;parczewski;12
+Piszczac;bialski;12
+Platerów;łosicki;9
+Podedwórze;parczewski;12
+Radzyń Podlaski;radzyński;12
+Rokitno;bialski;12
+Rossosz;bialski;12
+Sarnaki;łosicki;9
+Siemień;parczewski;12
+Sławatycze;bialski;12
+Sosnówka;bialski;12
+Stara Kornica;łosicki;9
+Terespol;bialski;12
+Tuczna;bialski;12
+Ulan-Majorat;radzyński;12
+Wisznice;bialski;12
+Wohyń;radzyński;12
+Zalesie;bialski;12
+Białowieża;hajnowski;11
+Bielsk Podlaski;bielski;11
+Boćki;bielski;11
+Brańsk;bielski;11
+Rudka;bielski;11
+Choroszcz;białostocki;11
+Czarna Białostocka;białostocki;11
+Czeremcha;hajnowski;11
+Czyże;hajnowski;11
+Dąbrowa Białostocka;sokólski;11
+Dobrzyniewo Duże;białostocki;11
+Białystok;Białystok;11
+Drohiczyn;siemiatycki;11
+Dubicze Cerkiewne;hajnowski;11
+Dziadkowice;siemiatycki;11
+Grodzisk;siemiatycki;11
+Gródek;białostocki;11
+Hajnówka;hajnowski;11
+Janów;sokólski;11
+Jasionówka;moniecki;11
+Jaświły;moniecki;11
+Juchnowiec Kościelny;białostocki;11
+Kleszczele;hajnowski;11
+Knyszyn;moniecki;11
+Korycin;sokólski;11
+Krynki;sokólski;11
+Krypno;moniecki;11
+Kuźnica;sokólski;11
+Łapy;białostocki;11
+Michałowo;białostocki;11
+Mielnik;siemiatycki;11
+Milejczyce;siemiatycki;11
+Mońki;moniecki;11
+Narew;hajnowski;11
+Narewka;hajnowski;11
+Nowy Dwór;sokólski;11
+Nurzec-Stacja;siemiatycki;11
+Orla;bielski;11
+Poświętne;białostocki;11
+Sidra;sokólski;11
+Siemiatycze;siemiatycki;11
+Sokółka;sokólski;11
+Suchowola;sokólski;11
+Supraśl;białostocki;11
+Grabówka;białostocki;11
+Suraż;białostocki;11
+Szudziałowo;sokólski;11
+Turośń Kościelna;białostocki;11
+Tykocin;białostocki;11
+Wasilków;białostocki;11
+Wyszki;bielski;11
+Zabłudów;białostocki;11
+Andrychów;wadowicki;15
+Brenna;cieszyński;7
+Brzeźnica;wadowicki;15
+Spytkowice;wadowicki;15
+Buczkowice;bielski;7
+Budzów;suski;15
+Chełmek;oświęcimski;15
+Chybie;cieszyński;7
+Czernichów;żywiecki;7
+Dębowiec;cieszyński;7
+Gilowice;żywiecki;7
+Goleszów;cieszyński;7
+Hażlach;cieszyński;7
+Istebna;cieszyński;7
+Jasienica;bielski;7
+Jaworze;bielski;7
+Jeleśnia;żywiecki;7
+Kalwaria Zebrzydowska;wadowicki;15
+Kęty;oświęcimski;15
+Koszarawa;żywiecki;7
+Kozy;bielski;7
+Lanckorona;wadowicki;15
+Lipowa;żywiecki;7
+Łękawica;żywiecki;7
+Łodygowice;żywiecki;7
+Żywiec;żywiecki;7
+Maków Podhalański;suski;15
+Milówka;żywiecki;7
+Mucharz;wadowicki;15
+Osiek;oświęcimski;15
+Oświęcim;oświęcimski;15
+Polanka Wielka;oświęcimski;15
+Porąbka;bielski;7
+Przeciszów;oświęcimski;15
+Radziechowy-Wieprz;żywiecki;7
+Rajcza;żywiecki;7
+Skoczów;cieszyński;7
+Strumień;cieszyński;7
+Stryszawa;suski;15
+Stryszów;wadowicki;15
+Ślemień;żywiecki;7
+Świnna;żywiecki;7
+Tomice;wadowicki;15
+Ujsoły;żywiecki;7
+Wadowice;wadowicki;15
+Węgierska Górka;żywiecki;7
+Wieprz;wadowicki;15
+Wilamowice;bielski;7
+Wilkowice;bielski;7
+Bielsko-Biała;Bielsko-Biała;7
+Zator;oświęcimski;15
+Zawoja;suski;15
+Zembrzyce;suski;15
+Barcin;żniński;6
+Białe Błota;bydgoski;6
+Brusy;chojnicki;1
+Bukowiec;świecki;6
+Cekcyn;tucholski;6
+Lniano;świecki;6
+Chojnice;chojnicki;1
+Czersk;chojnicki;1
+Dąbrowa;mogileński;6
+Dąbrowa Biskupia;inowrocławski;6
+Dąbrowa Chełmińska;bydgoski;6
+Dobrcz;bydgoski;6
+Dragacz;świecki;6
+Drzycim;świecki;6
+Gąsawa;żniński;6
+Gniewkowo;inowrocławski;6
+Gostycyn;tucholski;6
+Inowrocław;inowrocławski;6
+Janikowo;inowrocławski;6
+Janowiec Wielkopolski;żniński;6
+Jeziora Wielkie;mogileński;6
+Jeżewo;świecki;6
+Kamień Krajeński;sępoleński;6
+Kcynia;nakielski;6
+Szubin;nakielski;6
+Kęsowo;tucholski;6
+Koronowo;bydgoski;6
+Kruszwica;inowrocławski;6
+Lubiewo;tucholski;6
+Łabiszyn;żniński;6
+Mogilno;mogileński;6
+Mrocza;nakielski;6
+Nakło nad Notecią;nakielski;6
+Nowa Wieś Wielka;bydgoski;6
+Nowe;świecki;6
+Osie;świecki;6
+Osielsko;bydgoski;6
+Bydgoszcz;Bydgoszcz;6
+Pakość;inowrocławski;6
+Pruszcz;świecki;6
+Rogowo;żniński;6
+Rojewo;inowrocławski;6
+Sadki;nakielski;6
+Sępólno Krajeńskie;sępoleński;6
+Sicienko;bydgoski;6
+Solec Kujawski;bydgoski;6
+Wielka Nieszawka;toruński;6
+Sośno;sępoleński;6
+Strzelno;mogileński;6
+Śliwice;tucholski;6
+Świecie;świecki;6
+Świekatowo;świecki;6
+Trzemeszno;gnieźnieński;5
+Tuchola;tucholski;6
+Warlubie;świecki;6
+Więcbork;sępoleński;6
+Złotniki Kujawskie;inowrocławski;6
+Żnin;żniński;6
+Białopole;chełmski;12
+Chełm;chełmski;12
+Cyców;łęczyński;12
+Dorohusk;chełmski;12
+Dubienka;chełmski;12
+Hańsk;włodawski;12
+Kamień;chełmski;12
+Krasnystaw;krasnostawski;12
+Kraśniczyn;krasnostawski;12
+Leśniowice;chełmski;12
+Łopiennik Górny;krasnostawski;12
+Rejowiec;chełmski;12
+Rejowiec Fabryczny;chełmski;12
+Ruda-Huta;chełmski;12
+Sawin;chełmski;12
+Siedliszcze;chełmski;12
+Siennica Różana;krasnostawski;12
+Sosnowica;parczewski;12
+Stary Brus;włodawski;12
+Urszulin;włodawski;12
+Wierzbica;chełmski;12
+Włodawa;włodawski;12
+Wojsławice;chełmski;12
+Wola Uhruska;włodawski;12
+Wyryki;włodawski;12
+Żmudź;chełmski;12
+Baboszewo;płoński;9
+Bieżuń;żuromiński;9
+Ciechanów;ciechanowski;9
+Czernice Borowe;przasnyski;9
+Działdowo;działdowski;0
+Dzierzążnia;płoński;9
+Dzierzgowo;mławski;9
+Glinojeck;ciechanowski;9
+Gołymin-Ośrodek;ciechanowski;9
+Grudusk;ciechanowski;9
+Gzy;pułtuski;9
+Iłowo-Osada;działdowski;0
+Mława;mławski;9
+Joniec;płoński;9
+Karniewo;makowski;9
+Krasne;przasnyski;9
+Kuczbork-Osada;żuromiński;9
+Lidzbark;działdowski;0
+Lipowiec Kościelny;mławski;9
+Lubowidz;żuromiński;9
+Lutocin;żuromiński;9
+Naruszewo;płoński;9
+Nasielsk;nowodworski;9
+Nowe Miasto;płoński;9
+Ojrzeń;ciechanowski;9
+Opinogóra Górna;ciechanowski;9
+Płońsk;płoński;9
+Płośnica;działdowski;0
+Pokrzywnica;pułtuski;9
+Pułtusk;pułtuski;9
+Raciąż;płoński;9
+Radzanów;mławski;9
+Regimin;ciechanowski;9
+Rybno;działdowski;0
+Siemiątkowo;żuromiński;9
+Sochocin;płoński;9
+Sońsk;ciechanowski;9
+Strzegowo;mławski;9
+Stupsk;mławski;9
+Szreńsk;mławski;9
+Szydłowo;mławski;9
+Świercze;pułtuski;9
+Wieczfnia Kościelna;mławski;9
+Winnica;pułtuski;9
+Wiśniewo;mławski;9
+Załuski;płoński;9
+Żuromin;żuromiński;9
+Blachownia;częstochowski;7
+Ciasna;lubliniecki;7
+Dąbrowa Zielona;częstochowski;7
+Dobrodzień;oleski;14
+Gidle;radomszczański;8
+Gorzów Śląski;oleski;14
+Boronów;lubliniecki;7
+Herby;lubliniecki;7
+Irządze;zawierciański;7
+Janów;częstochowski;7
+Kamienica Polska;częstochowski;7
+Kłobuck;kłobucki;7
+Kłomnice;częstochowski;7
+Kochanowice;lubliniecki;7
+Koniecpol;częstochowski;7
+Konopiska;częstochowski;7
+Koszęcin;lubliniecki;7
+Koziegłowy;myszkowski;7
+Kroczyce;zawierciański;7
+Kruszyna;częstochowski;7
+Krzepice;kłobucki;7
+Lelów;częstochowski;7
+Lipie;kłobucki;7
+Miedźno;kłobucki;7
+Moskorzew;włoszczowski;10
+Mstów;częstochowski;7
+Mykanów;częstochowski;7
+Niegowa;myszkowski;7
+Nowa Brzeźnica;pajęczański;8
+Olesno;oleski;14
+Olsztyn;częstochowski;7
+Opatów;kłobucki;7
+Pajęczno;pajęczański;8
+Panki;kłobucki;7
+Pawonków;lubliniecki;7
+Poczesna;częstochowski;7
+Popów;kłobucki;7
+Poraj;myszkowski;7
+Myszków;myszkowski;7
+Praszka;oleski;14
+Przyrów;częstochowski;7
+Przystajń;kłobucki;7
+Radków;włoszczowski;10
+Radłów;oleski;14
+Rędziny;częstochowski;7
+Rudniki;oleski;14
+Secemin;włoszczowski;10
+Starcza;częstochowski;7
+Strzelce Wielkie;pajęczański;8
+Szczekociny;zawierciański;7
+Włodowice;zawierciański;7
+Woźniki;lubliniecki;7
+Wręczyca Wielka;kłobucki;7
+Żarki;myszkowski;7
+Żytno;radomszczański;8
+Braniewo;braniewski;0
+Dzierzgoń;sztumski;1
+Elbląg;elbląski;0
+Elbląg;Elbląg;0
+Frombork;braniewski;0
+Gardeja;kwidzyński;1
+Godkowo;elbląski;0
+Gronowo Elbląskie;elbląski;0
+Kisielice;iławski;0
+Kwidzyn;kwidzyński;1
+Lelkowo;braniewski;0
+Lichnowy;malborski;1
+Malbork;malborski;1
+Markusy;elbląski;0
+Mikołajki Pomorskie;sztumski;1
+Milejewo;elbląski;0
+Miłoradz;malborski;1
+Młynary;elbląski;0
+Nowy Dwór Gdański;nowodworski;1
+Nowy Staw;malborski;1
+Orneta;lidzbarski;0
+Ostaszewo;nowodworski;1
+Pasłęk;elbląski;0
+Pieniężno;braniewski;0
+Płoskinia;braniewski;0
+Prabuty;kwidzyński;1
+Rychliki;elbląski;0
+Ryjewo;kwidzyński;1
+Sadlinki;kwidzyński;1
+Stare Pole;malborski;1
+Stary Dzierzgoń;sztumski;1
+Stary Targ;sztumski;1
+Stegna;nowodworski;1
+Susz;iławski;0
+Sztum;sztumski;1
+Sztutowo;nowodworski;1
+Tolkmicko;elbląski;0
+Wilczęta;braniewski;0
+Bobowo;starogardzki;1
+Cedry Wielkie;gdański;1
+Chmielno;kartuski;1
+Choczewo;wejherowski;1
+Dziemiany;kościerski;1
+Gniew;tczewski;1
+Gniewino;wejherowski;1
+Kaliska;starogardzki;1
+Czarna Woda;starogardzki;1
+Karsin;kościerski;1
+Kartuzy;kartuski;1
+Kolbudy;gdański;1
+Kosakowo;pucki;1
+Kościerzyna;kościerski;1
+Krokowa;pucki;1
+Puck;pucki;1
+Linia;wejherowski;1
+Liniewo;kościerski;1
+Lipusz;kościerski;1
+Lubichowo;starogardzki;1
+Luzino;wejherowski;1
+Łęczyce;wejherowski;1
+Morzeszczyn;tczewski;1
+Nowa Karczma;kościerski;1
+Osieczna;starogardzki;1
+Osiek;starogardzki;1
+Pelplin;tczewski;1
+Pruszcz Gdański;gdański;1
+Przodkowo;kartuski;1
+Przywidz;gdański;1
+Pszczółki;gdański;1
+Reda;wejherowski;1
+Sierakowice;kartuski;1
+Skarszewy;starogardzki;1
+Skórcz;starogardzki;1
+Smętowo Graniczne;starogardzki;1
+Somonino;kartuski;1
+Stara Kiszewa;kościerski;1
+Starogard Gdański;starogardzki;1
+Stężyca;kartuski;1
+Subkowy;tczewski;1
+Suchy Dąb;gdański;1
+Sulęczyno;kartuski;1
+Szemud;wejherowski;1
+Tczew;tczewski;1
+Trąbki Wielkie;gdański;1
+Wejherowo;wejherowski;1
+Zblewo;starogardzki;1
+Żukowo;kartuski;1
+Barlinek;myśliborski;3
+Bierzwnik;choszczeński;3
+Bledzew;międzyrzecki;4
+Bogdaniec;gorzowski;4
+Boleszkowice;myśliborski;3
+Kostrzyn nad Odrą;gorzowski;4
+Choszczno;choszczeński;3
+Deszczno;gorzowski;4
+Dębno;myśliborski;3
+Dobiegniew;strzelecko-drezdenecki;4
+Drawno;choszczeński;3
+Drezdenko;strzelecko-drezdenecki;4
+Górzyca;słubicki;4
+Kłodawa;gorzowski;4
+Krzeszyce;sulęciński;4
+Krzęcin;choszczeński;3
+Lubiszyn;gorzowski;4
+Lubniewice;sulęciński;4
+Miedzichowo;nowotomyski;5
+Międzychód;międzychodzki;5
+Międzyrzecz;międzyrzecki;4
+Myślibórz;myśliborski;3
+Nowogródek Pomorski;myśliborski;3
+Ośno Lubuskie;słubicki;4
+Pełczyce;choszczeński;3
+Przytoczna;międzyrzecki;4
+Pszczew;międzyrzecki;4
+Recz;choszczeński;3
+Rzepin;słubicki;4
+Santok;gorzowski;4
+Skwierzyna;międzyrzecki;4
+Słońsk;sulęciński;4
+Słubice;słubicki;4
+Stare Kurowo;strzelecko-drezdenecki;4
+Strzelce Krajeńskie;strzelecko-drezdenecki;4
+Sulęcin;sulęciński;4
+Trzciel;międzyrzecki;4
+Witnica;gorzowski;4
+Zwierzyn;strzelecko-drezdenecki;4
+Bogatynia;zgorzelecki;2
+Bolesławiec;bolesławiecki;2
+Bolków;jaworski;2
+Gryfów Śląski;lwówecki;2
+Janowice Wielkie;karkonoski;2
+Jeżów Sudecki;karkonoski;2
+Kamienna Góra;kamiennogórski;2
+Leśna;lubański;2
+Lubań;lubański;2
+Lubawka;kamiennogórski;2
+Lubomierz;lwówecki;2
+Lwówek Śląski;lwówecki;2
+Marciszów;kamiennogórski;2
+Mirsk;lwówecki;2
+Mysłakowice;karkonoski;2
+Nowogrodziec;bolesławiecki;2
+Olszyna;lubański;2
+Osiecznica;bolesławiecki;2
+Pieńsk;zgorzelecki;2
+Platerówka;lubański;2
+Podgórzyn;karkonoski;2
+Siekierczyn;lubański;2
+Stara Kamienica;karkonoski;2
+Sulików;zgorzelecki;2
+Świerzawa;złotoryjski;2
+Węgliniec;zgorzelecki;2
+Gozdnica;żagański;4
+Wleń;lwówecki;2
+Zgorzelec;zgorzelecki;2
+Baranów;kępiński;5
+Blizanów;kaliski;5
+Bolesławiec;wieruszowski;8
+Bralin;kępiński;5
+Brzeziny;kaliski;5
+Ceków-Kolonia;kaliski;5
+Chocz;pleszewski;5
+Czajków;ostrzeszowski;5
+Czastary;wieruszowski;8
+Czermin;pleszewski;5
+Dobrzyca;pleszewski;5
+Doruchów;ostrzeszowski;5
+Dziadowa Kłoda;oleśnicki;2
+Galewice;wieruszowski;8
+Gizałki;pleszewski;5
+Godziesze Wielkie;kaliski;5
+Gołuchów;pleszewski;5
+Grabów nad Prosną;ostrzeszowski;5
+Jaraczewo;jarociński;5
+Jarocin;jarociński;5
+Kępno;kępiński;5
+Kobyla Góra;ostrzeszowski;5
+Kotlin;jarociński;5
+Koźmin Wielkopolski;krotoszyński;5
+Koźminek;kaliski;5
+Kraszewice;ostrzeszowski;5
+Krotoszyn;krotoszyński;5
+Lisków;kaliski;5
+Łęka Opatowska;kępiński;5
+Łubnice;wieruszowski;8
+Międzybórz;oleśnicki;2
+Mikstat;ostrzeszowski;5
+Mycielin;kaliski;5
+Nowe Skalmierzyce;ostrowski;5
+Kalisz;Kalisz;5
+Odolanów;ostrowski;5
+Opatówek;kaliski;5
+Ostrów Wielkopolski;ostrowski;5
+Ostrzeszów;ostrzeszowski;5
+Perzów;kępiński;5
+Pleszew;pleszewski;5
+Przygodzice;ostrowski;5
+Raszków;ostrowski;5
+Rozdrażew;krotoszyński;5
+Rychtal;kępiński;5
+Sieroszewice;ostrowski;5
+Sokolniki;wieruszowski;8
+Sośnie;ostrowski;5
+Stawiszyn;kaliski;5
+Syców;oleśnicki;2
+Szczytniki;kaliski;5
+Trzcinica;kępiński;5
+Wieruszów;wieruszowski;8
+Zduny;krotoszyński;5
+Żelazków;kaliski;5
+Żerków;jarociński;5
+Babice;chrzanowski;15
+Bestwina;bielski;7
+Bobrowniki;będziński;7
+Bojszowy;bieruńsko-lędziński;7
+Bolesław;olkuski;15
+Brzeszcze;oświęcimski;15
+Chrzanów;chrzanowski;15
+Czechowice-Dziedzice;bielski;7
+Czerwionka-Leszczyny;rybnicki;7
+Gaszowice;rybnicki;7
+Jejkowice;rybnicki;7
+Mikołów;mikołowski;7
+Gierałtowice;gliwicki;7
+Goczałkowice-Zdrój;pszczyński;7
+Godów;wodzisławski;7
+Gorzyce;wodzisławski;7
+Klucze;olkuski;15
+Kobiór;pszczyński;7
+Krupski Młyn;tarnogórski;7
+Krzanowice;raciborski;7
+Krzyżanowice;raciborski;7
+Kuźnia Raciborska;raciborski;7
+Libiąż;chrzanowski;15
+Lubomia;wodzisławski;7
+Lyski;rybnicki;7
+Kornowac;raciborski;7
+Łazy;zawierciański;7
+Miedźna;pszczyński;7
+Mierzęcice;będziński;7
+Mszana;wodzisławski;7
+Nędza;raciborski;7
+Ogrodzieniec;zawierciański;7
+Olkusz;olkuski;15
+Ornontowice;mikołowski;7
+Pawłowice;pszczyński;7
+Pietrowice Wielkie;raciborski;7
+Pilchowice;gliwicki;7
+Rybnik;Rybnik;7
+Pilica;zawierciański;7
+Psary;będziński;7
+Pszczyna;pszczyński;7
+Rudnik;raciborski;7
+Rudziniec;gliwicki;7
+Siewierz;będziński;7
+Dąbrowa Górnicza;Dąbrowa Górnicza;7
+Sośnicowice;gliwicki;7
+Suszec;pszczyński;7
+Świerklaniec;tarnogórski;7
+Świerklany;rybnicki;7
+Ożarowice;tarnogórski;7
+Toszek;gliwicki;7
+Trzebinia;chrzanowski;15
+Tworóg;tarnogórski;7
+Wielowieś;gliwicki;7
+Wolbrom;olkuski;15
+Wyry;mikołowski;7
+Zbrosławice;tarnogórski;7
+Zebrzydowice;cieszyński;7
+Żarnowiec;zawierciański;7
+Bałtów;ostrowiecki;10
+Bejsce;kazimierski;10
+Koszyce;proszowicki;15
+Bieliny;kielecki;10
+Bliżyn;skarżyski;10
+Bodzechów;ostrowiecki;10
+Bodzentyn;kielecki;10
+Brody;starachowicki;10
+Busko-Zdrój;buski;10
+Stopnica;buski;10
+Charsznica;miechowski;15
+Nowiny;kielecki;10
+Chęciny;kielecki;10
+Chmielnik;kielecki;10
+Pierzchnica;kielecki;10
+Morawica;kielecki;10
+Czarnocin;kazimierski;10
+Daleszyce;kielecki;10
+Działoszyce;pińczowski;10
+Gnojno;buski;10
+Górno;kielecki;10
+Imielno;jędrzejowski;10
+Jędrzejów;jędrzejowski;10
+Kazimierza Wielka;kazimierski;10
+Kije;pińczowski;10
+Końskie;konecki;10
+Kozłów;miechowski;15
+Krasocin;włoszczowski;10
+Książ Wielki;miechowski;15
+Kunów;ostrowiecki;10
+Łagów;kielecki;10
+Łopuszno;kielecki;10
+Małogoszcz;jędrzejowski;10
+Masłów;kielecki;10
+Michałów;pińczowski;10
+Miechów;miechowski;15
+Miedziana Góra;kielecki;10
+Mirzec;starachowicki;10
+Skarżysko Kościelne;skarżyski;10
+Mniów;kielecki;10
+Smyków;konecki;10
+Nagłowice;jędrzejowski;10
+Nowa Słupia;kielecki;10
+Nowy Korczyn;buski;10
+Oksa;jędrzejowski;10
+Oleśnica;staszowski;10
+Pacanów;buski;10
+Opatowiec;kazimierski;10
+Pałecznica;proszowicki;15
+Pawłów;starachowicki;10
+Piekoszów;kielecki;10
+Pińczów;pińczowski;10
+Racławice;miechowski;15
+Radoszyce;konecki;10
+Raków;kielecki;10
+Ruda Maleniecka;konecki;10
+Sędziszów;jędrzejowski;10
+Skalbmierz;kazimierski;10
+Słaboszów;miechowski;15
+Słupia (Jędrzejowska);jędrzejowski;10
+Słupia Konecka;konecki;10
+Sobków;jędrzejowski;10
+Solec-Zdrój;buski;10
+Stąporków;konecki;10
+Strawczyn;kielecki;10
+Łączna;skarżyski;10
+Suchedniów;skarżyski;10
+Szydłów;staszowski;10
+Tuczępy;buski;10
+Waśniów;ostrowiecki;10
+Wąchock;starachowicki;10
+Wiślica;buski;10
+Włoszczowa;włoszczowski;10
+Wodzisław;jędrzejowski;10
+Zagnańsk;kielecki;10
+Złota;pińczowski;10
+Babiak;kolski;5
+Brudzew;turecki;5
+Chodów;kolski;5
+Dąbie;kolski;5
+Dobra;turecki;5
+Golina;koniński;5
+Grabów;łęczycki;8
+Grodziec;koniński;5
+Grzegorzew;kolski;5
+Kawęczyn;turecki;5
+Kazimierz Biskupi;koniński;5
+Kleczew;koniński;5
+Kłodawa;kolski;5
+Koło;kolski;5
+Kościelec;kolski;5
+Kramsk;koniński;5
+Krzymów;koniński;5
+Lądek;słupecki;5
+Malanów;turecki;5
+Olszówka;kolski;5
+Orchowo;słupecki;5
+Osiek Mały;kolski;5
+Ostrowite;słupecki;5
+Przedecz;kolski;5
+Przykona;turecki;5
+Pyzdry;wrzesiński;5
+Rychwał;koniński;5
+Rzgów;koniński;5
+Skulsk;koniński;5
+Słupca;słupecki;5
+Sompolno;koniński;5
+Stare Miasto;koniński;5
+Strzałkowo;słupecki;5
+Ślesin;koniński;5
+Świnice Warckie;łęczycki;8
+Tuliszków;turecki;5
+Turek;turecki;5
+Uniejów;poddębicki;8
+Wierzbinek;koniński;5
+Wilczyn;koniński;5
+Powidz;słupecki;5
+Witkowo;gnieźnieński;5
+Władysławów;turecki;5
+Zagórów;słupecki;5
+Barwice;szczecinecki;3
+Będzino;koszaliński;3
+Koszalin;Koszalin;3
+Białogard;białogardzki;3
+Biały Bór;szczecinecki;3
+Biesiekierz;koszaliński;3
+Bobolice;koszaliński;3
+Brzeżno;świdwiński;3
+Czaplinek;drawski;3
+Darłowo;sławieński;3
+Drawsko Pomorskie;drawski;3
+Dygowo;kołobrzeski;3
+Gościno;kołobrzeski;3
+Grzmiąca;szczecinecki;3
+Kalisz Pomorski;drawski;3
+Karlino;białogardzki;3
+Kołobrzeg;kołobrzeski;3
+Malechowo;sławieński;3
+Manowo;koszaliński;3
+Mielno;koszaliński;3
+Sianów;koszaliński;3
+Złocieniec;drawski;3
+Polanów;koszaliński;3
+Połczyn-Zdrój;świdwiński;3
+Rąbino;świdwiński;3
+Rymań;kołobrzeski;3
+Siemyśl;kołobrzeski;3
+Borne Sulinowo;szczecinecki;3
+Sławoborze;świdwiński;3
+Szczecinek;szczecinecki;3
+Świdwin;świdwiński;3
+Świeszyno;koszaliński;3
+Tychowo;białogardzki;3
+Ustronie Morskie;kołobrzeski;3
+Wierzchowo;drawski;3
+Alwernia;chrzanowski;15
+Biskupice;wielicki;15
+Czernichów;krakowski;15
+Dobczyce;myślenicki;15
+Drwinia;bocheński;15
+Gdów;wielicki;15
+Gołcza;miechowski;15
+Igołomia-Wawrzeńczyce;krakowski;15
+Iwanowice;krakowski;15
+Jerzmanowice-Przeginia;krakowski;15
+Kłaj;wielicki;15
+Bochnia;bocheński;15
+Kocmyrzów-Luborzyca;krakowski;15
+Koniusza;proszowicki;15
+Krzeszowice;krakowski;15
+Liszki;krakowski;15
+Michałowice;krakowski;15
+Mogilany;krakowski;15
+Myślenice;myślenicki;15
+Niepołomice;wielicki;15
+Nowe Brzesko;proszowicki;15
+Pcim;myślenicki;15
+Proszowice;proszowicki;15
+Raciechowice;myślenicki;15
+Radziemice;proszowicki;15
+Siepraw;myślenicki;15
+Skała;krakowski;15
+Skawina;krakowski;15
+Słomniki;krakowski;15
+Sułkowice;myślenicki;15
+Sułoszowa;krakowski;15
+Świątniki Górne;krakowski;15
+Tokarnia;myślenicki;15
+Trzyciąż;olkuski;15
+Wieliczka;wielicki;15
+Wielka Wieś;krakowski;15
+Wiśniowa;myślenicki;15
+Zabierzów;krakowski;15
+Zielonki;krakowski;15
+Baligród;leski;13
+Besko;sanocki;13
+Biecz;gorlicki;15
+Brzozów;brzozowski;13
+Brzyska;jasielski;13
+Bukowsko;sanocki;13
+Chorkówka;krośnieński;13
+Cisna;leski;13
+Czarna;bieszczadzki;13
+Dębowiec;jasielski;13
+Domaradz;brzozowski;13
+Dukla;krośnieński;13
+Jaśliska;krośnieński;13
+Dydnia;brzozowski;13
+Haczów;brzozowski;13
+Iwonicz-Zdrój;krośnieński;13
+Jasienica Rosielna;brzozowski;13
+Jasło;jasielski;13
+Jedlicze;krośnieński;13
+Kołaczyce;jasielski;13
+Komańcza;sanocki;13
+Korczyna;krośnieński;13
+Krościenko Wyżne;krośnieński;13
+Krempna;jasielski;13
+Lesko;leski;13
+Lipinki;gorlicki;15
+Lutowiska;bieszczadzki;13
+Miejsce Piastowe;krośnieński;13
+Nowy Żmigród;jasielski;13
+Nozdrzec;brzozowski;13
+Ustrzyki Dolne;bieszczadzki;13
+Olszanica;leski;13
+Osiek Jasielski;jasielski;13
+Rymanów;krośnieński;13
+Sanok;sanocki;13
+Skołyszyn;jasielski;13
+Solina;leski;13
+Tarnowiec;jasielski;13
+Tyrawa Wołoska;sanocki;13
+Wojaszówka;krośnieński;13
+Zagórz;sanocki;13
+Zarszyn;sanocki;13
+Chocianów;polkowicki;2
+Polkowice;polkowicki;2
+Chojnów;legnicki;2
+Gaworzyce;polkowicki;2
+Głogów;głogowski;2
+Grębocice;polkowicki;2
+Gromadka;bolesławiecki;2
+Jerzmanowa;głogowski;2
+Kotla;głogowski;2
+Krotoszyce;legnicki;2
+Kunice;legnicki;2
+Legnickie Pole;legnicki;2
+Lubin;lubiński;2
+Męcinka;jaworski;2
+Miłkowice;legnicki;2
+Mściwojów;jaworski;2
+Paszowice;jaworski;2
+Pęcław;głogowski;2
+Pielgrzymka;złotoryjski;2
+Prochowice;legnicki;2
+Przemków;polkowicki;2
+Radwanice;polkowicki;2
+Rudna;lubiński;2
+Ruja;legnicki;2
+Ścinawa;lubiński;2
+Udanin;średzki;2
+Warta Bolesławiecka;bolesławiecki;2
+Wądroże Wielkie;jaworski;2
+Zagrodno;złotoryjski;2
+Złotoryja;złotoryjski;2
+Żukowice;głogowski;2
+Bojanowo;rawicki;5
+Borek Wielkopolski;gostyński;5
+Gostyń;gostyński;5
+Góra;górowski;2
+Jemielno;górowski;2
+Jutrosin;rawicki;5
+Kobylin;krotoszyński;5
+Kościan;kościański;5
+Krobia;gostyński;5
+Krzemieniewo;leszczyński;5
+Krzywiń;kościański;5
+Lipno;leszczyński;5
+Miejska Górka;rawicki;5
+Niechlów;górowski;2
+Osieczna;leszczyński;5
+Pakosław;rawicki;5
+Pępowo;gostyński;5
+Piaski;gostyński;5
+Pogorzela;gostyński;5
+Poniec;gostyński;5
+Przemęt;wolsztyński;5
+Włoszakowice;leszczyński;5
+Rawicz;rawicki;5
+Rydzyna;leszczyński;5
+Szlichtyngowa;wschowski;4
+Śmigiel;kościański;5
+Święciechowa;leszczyński;5
+Wąsosz;górowski;2
+Wijewo;leszczyński;5
+Wschowa;wschowski;4
+Abramów;lubartowski;12
+Baranów;puławski;12
+Bełżyce;lubelski;12
+Borki;radzyński;12
+Borzechów;lubelski;12
+Bychawa;lubelski;12
+Chodel;opolski;12
+Dzierzkowice;kraśnicki;12
+Fajsławice;krasnostawski;12
+Firlej;lubartowski;12
+Garbów;lubelski;12
+Głusk;lubelski;12
+Jabłonna;lubelski;12
+Janowiec;puławski;12
+Jastków;lubelski;12
+Jeziorzany;lubartowski;12
+Józefów nad Wisłą;opolski;12
+Kamionka;lubartowski;12
+Karczmiska;opolski;12
+Kazimierz Dolny;puławski;12
+Kock;lubartowski;12
+Konopnica;lubelski;12
+Końskowola;puławski;12
+Kraśnik;kraśnicki;12
+Krzczonów;lubelski;12
+Kurów;puławski;12
+Lubartów;lubartowski;12
+Ludwin;łęczyński;12
+Łaziska;opolski;12
+Łęczna;łęczyński;12
+Markuszów;puławski;12
+Mełgiew;świdnicki;12
+Michów;lubartowski;12
+Milejów;łęczyński;12
+Nałęczów;puławski;12
+Niedrzwica Duża;lubelski;12
+Niedźwiada;lubartowski;12
+Niemce;lubelski;12
+Nowodwór;rycki;12
+Opole Lubelskie;opolski;12
+Ostrówek;lubartowski;12
+Ostrów Lubelski;lubartowski;12
+Piaski;świdnicki;12
+Poniatowa;opolski;12
+Puchaczów;łęczyński;12
+Puławy;puławski;12
+Rybczewice;świdnicki;12
+Ryki;rycki;12
+Serniki;lubartowski;12
+Spiczyn;łęczyński;12
+Stężyca;rycki;12
+Dęblin;rycki;12
+Strzyżewice;lubelski;12
+Trawniki;świdnicki;12
+Ułęż;rycki;12
+Urzędów;kraśnicki;12
+Uścimów;lubartowski;12
+Wąwolnica;puławski;12
+Wilkołaz;kraśnicki;12
+Wilków;opolski;12
+Wojciechów;lubelski;12
+Wólka;lubelski;12
+Zakrzówek;kraśnicki;12
+Żyrzyn;puławski;12
+Andrzejewo;ostrowski;9
+Boguty-Pianki;ostrowski;9
+Ciechanowiec;wysokomazowiecki;11
+Czyżew;wysokomazowiecki;11
+Goniądz;moniecki;11
+Grabowo;kolneński;11
+Grajewo;grajewski;11
+Jedwabne;łomżyński;11
+Klukowo;wysokomazowiecki;11
+Kobylin-Borzymy;wysokomazowiecki;11
+Kolno;kolneński;11
+Kołaki Kościelne;zambrowski;11
+Kulesze Kościelne;wysokomazowiecki;11
+Łomża;łomżyński;11
+Mały Płock;kolneński;11
+Miastkowo;łomżyński;11
+Nowe Piekuty;wysokomazowiecki;11
+Nowogród;łomżyński;11
+Nur;ostrowski;9
+Perlejewo;siemiatycki;11
+Piątnica;łomżyński;11
+Przytuły;łomżyński;11
+Radziłów;grajewski;11
+Rajgród;grajewski;11
+Rutki;zambrowski;11
+Sokoły;wysokomazowiecki;11
+Stawiski;kolneński;11
+Szczuczyn;grajewski;11
+Wysokie Mazowieckie;wysokomazowiecki;11
+Szepietowo;wysokomazowiecki;11
+Szulborze Wielkie;ostrowski;9
+Szumowo;zambrowski;11
+Śniadowo;łomżyński;11
+Trzcianne;moniecki;11
+Turośl;kolneński;11
+Wąsosz;grajewski;11
+Wizna;łomżyński;11
+Zambrów;zambrowski;11
+Zaręby Kościelne;ostrowski;9
+Zawady;białostocki;11
+Zbójna;łomżyński;11
+Aleksandrów Łódzki;zgierski;8
+Andrespol;łódzki wschodni;8
+Brójce;łódzki wschodni;8
+Głowno;zgierski;8
+Nowosolna;łódzki wschodni;8
+Ozorków;zgierski;8
+Pabianice;pabianicki;8
+Ksawerów;pabianicki;8
+Parzęczew;zgierski;8
+Rzgów;łódzki wschodni;8
+Stryków;zgierski;8
+Zgierz;zgierski;8
+Biały Dunajec;tatrzański;15
+Bobowa;gorlicki;15
+Bukowina Tatrzańska;tatrzański;15
+Bystra-Sidzina;suski;15
+Chełmiec;nowosądecki;15
+Czarny Dunajec;nowotarski;15
+Czorsztyn;nowotarski;15
+Dobra;limanowski;15
+Gorlice;gorlicki;15
+Gródek nad Dunajcem;nowosądecki;15
+Grybów;nowosądecki;15
+Jabłonka;nowotarski;15
+Jodłownik;limanowski;15
+Jordanów;suski;15
+Kamienica;limanowski;15
+Szczawa;limanowski;15
+Kamionka Wielka;nowosądecki;15
+Korzenna;nowosądecki;15
+Krościenko nad Dunajcem;nowotarski;15
+Krynica-Zdrój;nowosądecki;15
+Laskowa;limanowski;15
+Limanowa;limanowski;15
+Lipnica Wielka;nowotarski;15
+Lubień;myślenicki;15
+Łabowa;nowosądecki;15
+Łapsze Niżne;nowotarski;15
+Łącko;nowosądecki;15
+Łososina Dolna;nowosądecki;15
+Łukowica;limanowski;15
+Łużna;gorlicki;15
+Moszczenica;gorlicki;15
+Mszana Dolna;limanowski;15
+Muszyna;nowosądecki;15
+Nawojowa;nowosądecki;15
+Niedźwiedź;limanowski;15
+Nowy Targ;nowotarski;15
+Ochotnica Dolna;nowotarski;15
+Piwniczna-Zdrój;nowosądecki;15
+Rytro;nowosądecki;15
+Podegrodzie;nowosądecki;15
+Raba Wyżna;nowotarski;15
+Spytkowice;nowotarski;15
+Rabka-Zdrój;nowotarski;15
+Ropa;gorlicki;15
+Sękowa;gorlicki;15
+Stary Sącz;nowosądecki;15
+Szaflary;nowotarski;15
+Tymbark;limanowski;15
+Słopnice;limanowski;15
+Uście Gorlickie;gorlicki;15
+Poronin;tatrzański;15
+Kościelisko;tatrzański;15
+Zakopane;tatrzański;15
+Barciany;kętrzyński;0
+Barczewo;olsztyński;0
+Bartoszyce;bartoszycki;0
+Biskupiec;olsztyński;0
+Bisztynek;bartoszycki;0
+Dąbrówno;ostródzki;0
+Dobre Miasto;olsztyński;0
+Dywity;olsztyński;0
+Dźwierzuty;szczycieński;0
+Gietrzwałd;olsztyński;0
+Górowo Iławeckie;bartoszycki;0
+Grunwald;ostródzki;0
+Iława;iławski;0
+Janowiec Kościelny;nidzicki;0
+Janowo;nidzicki;0
+Jedwabno;szczycieński;0
+Jeziorany;olsztyński;0
+Jonkowo;olsztyński;0
+Kętrzyn;kętrzyński;0
+Kiwity;lidzbarski;0
+Kolno;olsztyński;0
+Korsze;kętrzyński;0
+Kozłowo;nidzicki;0
+Lidzbark Warmiński;lidzbarski;0
+Lubawa;iławski;0
+Lubomino;lidzbarski;0
+Łukta;ostródzki;0
+Morąg;ostródzki;0
+Małdyty;ostródzki;0
+Miłakowo;ostródzki;0
+Miłomłyn;ostródzki;0
+Mrągowo;mrągowski;0
+Nidzica;nidzicki;0
+Olsztynek;olsztyński;0
+Ostróda;ostródzki;0
+Pasym;szczycieński;0
+Piecki;mrągowski;0
+Purda;olsztyński;0
+Reszel;kętrzyński;0
+Sępopol;bartoszycki;0
+Sorkwity;mrągowski;0
+Srokowo;kętrzyński;0
+Stawiguda;olsztyński;0
+Szczytno;szczycieński;0
+Świątki;olsztyński;0
+Świętajno;szczycieński;0
+Wielbark;szczycieński;0
+Zalewo;iławski;0
+Baborów;głubczycki;14
+Biała;prudnicki;14
+Bierawa;kędzierzyńsko-kozielski;14
+Branice;głubczycki;14
+Skarbimierz;brzeski;14
+Byczyna;kluczborski;14
+Chrząstowice;opolski;14
+Cisek;kędzierzyńsko-kozielski;14
+Dąbrowa;opolski;14
+Opole;Opole;14
+Dobrzeń Wielki;opolski;14
+Domaszowice;namysłowski;14
+Głogówek;prudnicki;14
+Głubczyce;głubczycki;14
+Głuchołazy;nyski;14
+Gogolin;krapkowicki;14
+Grodków;brzeski;14
+Izbicko;strzelecki;14
+Jemielnica;strzelecki;14
+Kamiennik;nyski;14
+Kietrz;głubczycki;14
+Kluczbork;kluczborski;14
+Kolonowskie;strzelecki;14
+Komprachcice;opolski;14
+Korfantów;nyski;14
+Krapkowice;krapkowicki;14
+Lasowice Wielkie;kluczborski;14
+Leśnica;strzelecki;14
+Lewin Brzeski;brzeski;14
+Lubrza;prudnicki;14
+Lubsza;brzeski;14
+Łambinowice;nyski;14
+Łubniany;opolski;14
+Murów;opolski;14
+Namysłów;namysłowski;14
+Niemodlin;opolski;14
+Nysa;nyski;14
+Olszanka;brzeski;14
+Otmuchów;nyski;14
+Ozimek;opolski;14
+Paczków;nyski;14
+Pakosławice;nyski;14
+Pawłowiczki;kędzierzyńsko-kozielski;14
+Pokój;namysłowski;14
+Polska Cerekiew;kędzierzyńsko-kozielski;14
+Popielów;opolski;14
+Prószków;opolski;14
+Prudnik;prudnicki;14
+Reńska Wieś;kędzierzyńsko-kozielski;14
+Skoroszyce;nyski;14
+Strzelce Opolskie;strzelecki;14
+Strzeleczki;krapkowicki;14
+Świerczów;namysłowski;14
+Tarnów Opolski;opolski;14
+Tułowice;opolski;14
+Turawa;opolski;14
+Ujazd;strzelecki;14
+Walce;krapkowicki;14
+Wilków;namysłowski;14
+Wołczyn;kluczborski;14
+Zawadzkie;strzelecki;14
+Zdzieszowice;krapkowicki;14
+Zębowice;oleski;14
+Baranowo;ostrołęcki;9
+Brańszczyk;wyszkowski;9
+Brok;ostrowski;9
+Chorzele;przasnyski;9
+Czarnia;ostrołęcki;9
+Czerwin;ostrołęcki;9
+Czerwonka;makowski;9
+Różan;makowski;9
+Dąbrówka;wołomiński;9
+Długosiodło;wyszkowski;9
+Goworowo;ostrołęcki;9
+Jednorożec;przasnyski;9
+Kadzidło;ostrołęcki;9
+Klembów;wołomiński;9
+Krasnosielc;makowski;9
+Krzynowłoga Mała;przasnyski;9
+Lelis;ostrołęcki;9
+Łyse;ostrołęcki;9
+Małkinia Górna;ostrowski;9
+Młynarze;makowski;9
+Myszyniec;ostrołęcki;9
+Obryte;pułtuski;9
+Olszewo-Borki;ostrołęcki;9
+Ostrów Mazowiecka;ostrowski;9
+Płoniawy-Bramura;makowski;9
+Przasnysz;przasnyski;9
+Rozogi;szczycieński;0
+Rząśnik;wyszkowski;9
+Rzekuń;ostrołęcki;9
+Ostrołęka;Ostrołęka;9
+Rzewnie;makowski;9
+Somianka;wyszkowski;9
+Stary Lubotyń;ostrowski;9
+Sypniewo;makowski;9
+Szelków;makowski;9
+Tłuszcz;wołomiński;9
+Troszyn;ostrołęcki;9
+Wąsewo;ostrowski;9
+Wyszków;wyszkowski;9
+Zabrodzie;wyszkowski;9
+Zatory;pułtuski;9
+Białośliwie;pilski;5
+Budzyń;chodzieski;5
+Chodzież;chodzieski;5
+Czarnków;czarnkowsko-trzcianecki;5
+Człopa;wałecki;3
+Damasławek;wągrowiecki;5
+Drawsko;czarnkowsko-trzcianecki;5
+Gołańcz;wągrowiecki;5
+Jastrowie;złotowski;5
+Kaczory;pilski;5
+Krajenka;złotowski;5
+Krzyż Wielkopolski;czarnkowsko-trzcianecki;5
+Lipka;złotowski;5
+Lubasz;czarnkowsko-trzcianecki;5
+Wieleń;czarnkowsko-trzcianecki;5
+Łobżenica;pilski;5
+Margonin;chodzieski;5
+Miasteczko Krajeńskie;pilski;5
+Mirosławiec;wałecki;3
+Okonek;złotowski;5
+Połajewo;czarnkowsko-trzcianecki;5
+Rogoźno;obornicki;5
+Ryczywół;obornicki;5
+Szamocin;chodzieski;5
+Szydłowo;pilski;5
+Tarnówka;złotowski;5
+Trzcianka;czarnkowsko-trzcianecki;5
+Tuczno;wałecki;3
+Ujście;pilski;5
+Wałcz;wałecki;3
+Wapno;wągrowiecki;5
+Wągrowiec;wągrowiecki;5
+Wronki;szamotulski;5
+Wyrzysk;pilski;5
+Wysoka;pilski;5
+Zakrzewo;złotowski;5
+Złotów;złotowski;5
+Aleksandrów;piotrkowski;8
+Bełchatów;bełchatowski;8
+Będków;tomaszowski;8
+Białaczów;opoczyński;8
+Budziszewice;tomaszowski;8
+Czarnocin;piotrkowski;8
+Czerniewice;tomaszowski;8
+Dłutów;pabianicki;8
+Dobryszyce;radomszczański;8
+Drużbice;bełchatowski;8
+Fałków;konecki;10
+Gomunice;radomszczański;8
+Gorzkowice;piotrkowski;8
+Grabica;piotrkowski;8
+Inowłódz;tomaszowski;8
+Kamieńsk;radomszczański;8
+Kleszczów;bełchatowski;8
+Kluczewsko;włoszczowski;10
+Kluki;bełchatowski;8
+Kobiele Wielkie;radomszczański;8
+Kodrąb;radomszczański;8
+Koluszki;łódzki wschodni;8
+Lgota Wielka;radomszczański;8
+Lubochnia;tomaszowski;8
+Ładzice;radomszczański;8
+Łęki Szlacheckie;piotrkowski;8
+Masłowice;radomszczański;8
+Mniszków;opoczyński;8
+Moszczenica;piotrkowski;8
+Opoczno;opoczyński;8
+Paradyż;opoczyński;8
+Poświętne;opoczyński;8
+Przedbórz;radomszczański;8
+Radomsko;radomszczański;8
+Ręczno;piotrkowski;8
+Rokiciny;tomaszowski;8
+Rozprza;piotrkowski;8
+Rząśnia;pajęczański;8
+Rzeczyca;tomaszowski;8
+Sławno;opoczyński;8
+Sulejów;piotrkowski;8
+Sulmierzyce;pajęczański;8
+Szczerców;bełchatowski;8
+Tomaszów Mazowiecki;tomaszowski;8
+Tuszyn;łódzki wschodni;8
+Ujazd;tomaszowski;8
+Wielgomłyny;radomszczański;8
+Wola Krzysztoporska;piotrkowski;8
+Wolbórz;piotrkowski;8
+Zelów;bełchatowski;8
+Żarnów;opoczyński;8
+Żelechlinek;tomaszowski;8
+Bedlno;kutnowski;8
+Bielsk;płocki;9
+Bodzanów;płocki;9
+Brudzeń Duży;płocki;9
+Bulkowo;płocki;9
+Czerwińsk nad Wisłą;płoński;9
+Daszyna;łęczycki;8
+Dąbrowice;kutnowski;8
+Drobin;płocki;9
+Gąbin;płocki;9
+Płock;Płock;9
+Gostynin;gostyniński;9
+Gozdowo;sierpecki;9
+Góra Świętej Małgorzaty;łęczycki;8
+Iłów;sochaczewski;9
+Kiernozia;łowicki;8
+Krośniewice;kutnowski;8
+Krzyżanów;kutnowski;8
+Kutno;kutnowski;8
+Łanięta;kutnowski;8
+Łąck;płocki;9
+Łęczyca;łęczycki;8
+Mała Wieś;płocki;9
+Mochowo;sierpecki;9
+Nowe Ostrowy;kutnowski;8
+Nowy Duninów;płocki;9
+Oporów;kutnowski;8
+Pacyna;gostyniński;9
+Piątek;łęczycki;8
+Radzanowo;płocki;9
+Rościszewo;sierpecki;9
+Sanniki;gostyniński;9
+Sierpc;sierpecki;9
+Słubice;płocki;9
+Słupno;płocki;9
+Stara Biała;płocki;9
+Staroźreby;płocki;9
+Strzelce;kutnowski;8
+Szczawin Kościelny;gostyniński;9
+Szczutowo;sierpecki;9
+Witonia;łęczycki;8
+Wyszogród;płocki;9
+Zawidz;sierpecki;9
+Żychlin;kutnowski;8
+Brodnica;śremski;5
+Buk;poznański;5
+Chrzypsko Wielkie;międzychodzki;5
+Czempiń;kościański;5
+Czerniejewo;gnieźnieński;5
+Czerwonak;poznański;5
+Dolsk;śremski;5
+Dominowo;średzki;5
+Dopiewo;poznański;5
+Duszniki;szamotulski;5
+Gniezno;gnieźnieński;5
+Granowo;grodziski;5
+Grodzisk Wielkopolski;grodziski;5
+Kamieniec;grodziski;5
+Kaźmierz;szamotulski;5
+Kiszkowo;gnieźnieński;5
+Kleszczewo;poznański;5
+Kłecko;gnieźnieński;5
+Kołaczkowo;wrzesiński;5
+Komorniki;poznański;5
+Kostrzyn;poznański;5
+Kórnik;poznański;5
+Krzykosy;średzki;5
+Książ Wielkopolski;śremski;5
+Kuślin;nowotomyski;5
+Kwilcz;międzychodzki;5
+Lwówek;nowotomyski;5
+Łubowo;gnieźnieński;5
+Mieleszyn;gnieźnieński;5
+Mieścisko;wągrowiecki;5
+Miłosław;wrzesiński;5
+Mosina;poznański;5
+Murowana Goślina;poznański;5
+Nekla;wrzesiński;5
+Niechanowo;gnieźnieński;5
+Nowe Miasto nad Wartą;średzki;5
+Nowy Tomyśl;nowotomyski;5
+Oborniki;obornicki;5
+Obrzycko;szamotulski;5
+Opalenica;nowotomyski;5
+Ostroróg;szamotulski;5
+Pniewy;szamotulski;5
+Pobiedziska;poznański;5
+Rakoniewice;grodziski;5
+Rokietnica;poznański;5
+Sieraków;międzychodzki;5
+Skoki;wągrowiecki;5
+Stęszew;poznański;5
+Suchy Las;poznański;5
+Swarzędz;poznański;5
+Szamotuły;szamotulski;5
+Śrem;śremski;5
+Środa Wielkopolska;średzki;5
+Tarnowo Podgórne;poznański;5
+Wielichowo;grodziski;5
+Września;wrzesiński;5
+Zaniemyśl;średzki;5
+Adamówka;przeworski;13
+Bircza;przemyski;13
+Chłopice;jarosławski;13
+Cieszanów;lubaczowski;13
+Dubiecko;przemyski;13
+Dynów;rzeszowski;13
+Fredropol;przemyski;13
+Gać;przeworski;13
+Horyniec-Zdrój;lubaczowski;13
+Jarosław;jarosławski;13
+Jawornik Polski;przeworski;13
+Kańczuga;przeworski;13
+Krasiczyn;przemyski;13
+Przemyśl;Przemyśl;13
+Krzywcza;przemyski;13
+Laszki;jarosławski;13
+Lubaczów;lubaczowski;13
+Medyka;przemyski;13
+Narol;lubaczowski;13
+Oleszyce;lubaczowski;13
+Orły;przemyski;13
+Pawłosiów;jarosławski;13
+Pruchnik;jarosławski;13
+Przemyśl;przemyski;13
+Przeworsk;przeworski;13
+Radymno;jarosławski;13
+Rokietnica;jarosławski;13
+Roźwienica;jarosławski;13
+Sieniawa;przeworski;13
+Stary Dzików;lubaczowski;13
+Stubno;przemyski;13
+Tryńcza;przeworski;13
+Wiązownica;jarosławski;13
+Wielkie Oczy;lubaczowski;13
+Zarzecze;przeworski;13
+Żurawica;przemyski;13
+Belsk Duży;grójecki;9
+Białobrzegi;białobrzeski;9
+Błędów;grójecki;9
+Borkowice;przysuski;9
+Chlewiska;szydłowiecki;9
+Chotcza;lipski;9
+Chynów;grójecki;9
+Ciepielów;lipski;9
+Drzewica;opoczyński;8
+Garbatka-Letnisko;kozienicki;9
+Gielniów;przysuski;9
+Głowaczów;kozienicki;9
+Gniewoszów;kozienicki;9
+Goszczyn;grójecki;9
+Gowarczów;konecki;10
+Gózd;radomski;9
+Grabów nad Pilicą;kozienicki;9
+Grójec;grójecki;9
+Iłża;radomski;9
+Jasieniec;grójecki;9
+Jastrząb;szydłowiecki;9
+Jastrzębia;radomski;9
+Jedlińsk;radomski;9
+Jedlnia-Letnisko;radomski;9
+Kazanów;zwoleński;9
+Klwów;przysuski;9
+Odrzywół;przysuski;9
+Kowala;radomski;9
+Kozienice;kozienicki;9
+Lipsko;lipski;9
+Magnuszew;kozienicki;9
+Mirów;szydłowiecki;9
+Mogielnica;grójecki;9
+Nowe Miasto nad Pilicą;grójecki;9
+Orońsko;szydłowiecki;9
+Pionki;radomski;9
+Pniewy;grójecki;9
+Policzna;zwoleński;9
+Przysucha;przysuski;9
+Potworów;przysuski;9
+Promna;białobrzeski;9
+Przyłęk;zwoleński;9
+Przytyk;radomski;9
+Radzanów;białobrzeski;9
+Rusinów;przysuski;9
+Rzeczniów;lipski;9
+Sieciechów;kozienicki;9
+Sienno;lipski;9
+Skaryszew;radomski;9
+Solec nad Wisłą;lipski;9
+Stara Błotnica;białobrzeski;9
+Stromiec;białobrzeski;9
+Szydłowiec;szydłowiecki;9
+Skarżysko-Kamienna;skarżyski;10
+Tczów;zwoleński;9
+Warka;grójecki;9
+Wieniawa;przysuski;9
+Wierzbica;radomski;9
+Wolanów;radomski;9
+Wyśmierzyce;białobrzeski;9
+Zakrzew;radomski;9
+Zwoleń;zwoleński;9
+Białobrzegi;łańcucki;13
+Błażowa;rzeszowski;13
+Boguchwała;rzeszowski;13
+Rzeszów;Rzeszów;13
+Borowa;mielecki;13
+Gawłuszowice;mielecki;13
+Chmielnik;rzeszowski;13
+Cmolas;kolbuszowski;13
+Czarna;łańcucki;13
+Czermin;mielecki;13
+Czudec;strzyżowski;13
+Frysztak;strzyżowski;13
+Głogów Małopolski;rzeszowski;13
+Grodzisko Dolne;leżajski;13
+Hyżne;rzeszowski;13
+Iwierzyce;ropczycko-sędziszowski;13
+Kamień;rzeszowski;13
+Kolbuszowa;kolbuszowski;13
+Krasne;rzeszowski;13
+Kuryłówka;leżajski;13
+Leżajsk;leżajski;13
+Lubenia;rzeszowski;13
+Łańcut;łańcucki;13
+Markowa;łańcucki;13
+Mielec;mielecki;13
+Niebylec;strzyżowski;13
+Niwiska;kolbuszowski;13
+Nowa Sarzyna;leżajski;13
+Ostrów;ropczycko-sędziszowski;13
+Przecław;mielecki;13
+Rakszawa;łańcucki;13
+Raniżów;kolbuszowski;13
+Ropczyce;ropczycko-sędziszowski;13
+Sędziszów Małopolski;ropczycko-sędziszowski;13
+Sokołów Małopolski;rzeszowski;13
+Dzikowiec;kolbuszowski;13
+Strzyżów;strzyżowski;13
+Świlcza;rzeszowski;13
+Trzebownisko;rzeszowski;13
+Tuszów Narodowy;mielecki;13
+Tyczyn;rzeszowski;13
+Wielopole Skrzyńskie;ropczycko-sędziszowski;13
+Wiśniowa;strzyżowski;13
+Żołynia;łańcucki;13
+Adamów;łukowski;12
+Bielany;sokołowski;9
+Borowie;garwoliński;9
+Cegłów;miński;9
+Ceranów;sokołowski;9
+Dębe Wielkie;miński;9
+Dobre;miński;9
+Domanice;siedlecki;9
+Garwolin;garwoliński;9
+Górzno;garwoliński;9
+Grębków;węgrowski;9
+Jabłonna Lacka;sokołowski;9
+Jadów;wołomiński;9
+Jakubów;miński;9
+Kałuszyn;miński;9
+Kłoczew;rycki;12
+Kołbiel;otwocki;9
+Korczew;siedlecki;9
+Korytnica;węgrowski;9
+Kosów Lacki;sokołowski;9
+Kotuń;siedlecki;9
+Krzywda;łukowski;12
+Latowicz;miński;9
+Liw;węgrowski;9
+Łaskarzew;garwoliński;9
+Łochów;węgrowski;9
+Łuków;łukowski;12
+Maciejowice;garwoliński;9
+Miastków Kościelny;garwoliński;9
+Miedzna;węgrowski;9
+Mińsk Mazowiecki;miński;9
+Mokobody;siedlecki;9
+Mordy;siedlecki;9
+Siedlce;siedlecki;9
+Mrozy;miński;9
+Osieck;otwocki;9
+Paprotnia;siedlecki;9
+Parysów;garwoliński;9
+Pilawa;garwoliński;9
+Poświętne;wołomiński;9
+Przesmyki;siedlecki;9
+Repki;sokołowski;9
+Sabnie;sokołowski;9
+Sadowne;węgrowski;9
+Serokomla;łukowski;12
+Siennica;miński;9
+Skórzec;siedlecki;9
+Sobienie-Jeziory;otwocki;9
+Sobolew;garwoliński;9
+Sokołów Podlaski;sokołowski;9
+Stanin;łukowski;12
+Stanisławów;miński;9
+Sterdyń;sokołowski;9
+Stoczek;węgrowski;9
+Stoczek Łukowski;łukowski;12
+Strachówka;wołomiński;9
+Suchożebry;siedlecki;9
+Trojanów;garwoliński;9
+Trzebieszów;łukowski;12
+Wierzbno;węgrowski;9
+Wilga;garwoliński;9
+Wiśniew;siedlecki;9
+Wodynie;siedlecki;9
+Wojcieszków;łukowski;12
+Wola Mysłowska;łukowski;12
+Zbuczyn;siedlecki;9
+Żelechów;garwoliński;9
+Biała;wieluński;8
+Błaszki;sieradzki;8
+Brąszewice;sieradzki;8
+Brzeźnio;sieradzki;8
+Buczek;łaski;8
+Burzenin;sieradzki;8
+Czarnożyły;wieluński;8
+Dalików;poddębicki;8
+Dobroń;pabianicki;8
+Działoszyn;pajęczański;8
+Goszczanów;sieradzki;8
+Kiełczygłów;pajęczański;8
+Klonowa;sieradzki;8
+Konopnica;wieluński;8
+Lutomiersk;pabianicki;8
+Lututów;wieruszowski;8
+Łask;łaski;8
+Mokrsko;wieluński;8
+Osjaków;wieluński;8
+Ostrówek;wieluński;8
+Pątnów;wieluński;8
+Pęczniew;poddębicki;8
+Poddębice;poddębicki;8
+Rusiec;bełchatowski;8
+Sędziejowice;łaski;8
+Siemkowice;pajęczański;8
+Sieradz;sieradzki;8
+Skomlin;wieluński;8
+Szadek;zduńskowolski;8
+Warta;sieradzki;8
+Wartkowice;poddębicki;8
+Widawa;łaski;8
+Wieluń;wieluński;8
+Wierzchlas;wieluński;8
+Wodzierady;łaski;8
+Wróblew;sieradzki;8
+Zadzim;poddębicki;8
+Zapolice;zduńskowolski;8
+Zduńska Wola;zduńskowolski;8
+Złoczew;sieradzki;8
+Baranów;grodziski;9
+Biała Rawska;rawski;8
+Bielawy;łowicki;8
+Bolimów;skierniewicki;8
+Brzeziny;brzeziński;8
+Chąśno;łowicki;8
+Regnów;rawski;8
+Cielądz;rawski;8
+Dmosin;brzeziński;8
+Domaniewice;łowicki;8
+Głuchów;skierniewicki;8
+Godzianów;skierniewicki;8
+Jaktorów;grodziski;9
+Jeżów;brzeziński;8
+Kocierzew Południowy;łowicki;8
+Kowiesy;skierniewicki;8
+Lipce Reymontowskie;skierniewicki;8
+Łowicz;łowicki;8
+Łyszkowice;łowicki;8
+Maków;skierniewicki;8
+Młodzieszyn;sochaczewski;9
+Mszczonów;żyrardowski;9
+Nieborów;łowicki;8
+Nowa Sucha;sochaczewski;9
+Sochaczew;sochaczewski;9
+Nowy Kawęczyn;skierniewicki;8
+Puszcza Mariańska;żyrardowski;9
+Skierniewice;skierniewicki;8
+Radziejowice;żyrardowski;9
+Rawa Mazowiecka;rawski;8
+Rogów;brzeziński;8
+Rybno;sochaczewski;9
+Sadkowice;rawski;8
+Słupia;skierniewicki;8
+Teresin;sochaczewski;9
+Wiskitki;żyrardowski;9
+Zduny;łowicki;8
+Żabia Wola;grodziski;9
+Borzytuchom;bytowski;1
+Bytów;bytowski;1
+Cewice;lęborski;1
+Czarna Dąbrówka;bytowski;1
+Dębnica Kaszubska;słupski;1
+Czarne;człuchowski;1
+Człuchów;człuchowski;1
+Damnica;słupski;1
+Debrzno;człuchowski;1
+Główczyce;słupski;1
+Kępice;słupski;1
+Słupsk;Słupsk;1
+Kobylnica;słupski;1
+Koczała;człuchowski;1
+Kołczygłowy;bytowski;1
+Tuchomie;bytowski;1
+Konarzyny;chojnicki;1
+Lipnica;bytowski;1
+Miastko;bytowski;1
+Nowa Wieś Lęborska;lęborski;1
+Parchowo;bytowski;1
+Postomino;sławieński;3
+Potęgowo;słupski;1
+Przechlewo;człuchowski;1
+Rzeczenica;człuchowski;1
+Sławno;sławieński;3
+Redzikowo;słupski;1
+Smołdzino;słupski;1
+Studzienice;bytowski;1
+Trzebielino;bytowski;1
+Ustka;słupski;1
+Wicko;lęborski;1
+Augustów;augustowski;11
+Bakałarzewo;suwalski;11
+Banie Mazurskie;gołdapski;0
+Bargłów Kościelny;augustowski;11
+Biała Piska;piski;0
+Budry;węgorzewski;0
+Dubeninki;gołdapski;0
+Ełk;ełcki;0
+Filipów;suwalski;11
+Giby;sejneński;11
+Giżycko;giżycki;0
+Gołdap;gołdapski;0
+Jeleniewo;suwalski;11
+Kalinowo;ełcki;0
+Kowale Oleckie;olecki;0
+Krasnopol;sejneński;11
+Kruklanki;giżycki;0
+Lipsk;augustowski;11
+Mikołajki;mrągowski;0
+Miłki;giżycki;0
+Nowinka;augustowski;11
+Olecko;olecki;0
+Orzysz;piski;0
+Pisz;piski;0
+Ruciane-Nida;piski;0
+Płaska;augustowski;11
+Pozezdrze;węgorzewski;0
+Prostki;ełcki;0
+Przerośl;suwalski;11
+Puńsk;sejneński;11
+Raczki;suwalski;11
+Rutka-Tartak;suwalski;11
+Ryn;giżycki;0
+Sejny;sejneński;11
+Stare Juchy;ełcki;0
+Suwałki;suwalski;11
+Sztabin;augustowski;11
+Szypliszki;suwalski;11
+Świętajno;olecki;0
+Węgorzewo;węgorzewski;0
+Wieliczki;olecki;0
+Wiżajny;suwalski;11
+Wydminy;giżycki;0
+Banie;gryfiński;3
+Bielice;pyrzycki;3
+Brojce;gryficki;3
+Cedynia;gryfiński;3
+Chociwel;stargardzki;3
+Chojna;gryfiński;3
+Dobra;łobeski;3
+Dobra (Szczecińska);policki;3
+Dobrzany;stargardzki;3
+Ińsko;stargardzki;3
+Dolice;stargardzki;3
+Dziwnów;kamieński;3
+Golczewo;kamieński;3
+Goleniów;goleniowski;3
+Gryfice;gryficki;3
+Gryfino;gryfiński;3
+Kamień Pomorski;kamieński;3
+Karnice;gryficki;3
+Kobylanka;stargardzki;3
+Kołbaskowo;policki;3
+Kozielice;pyrzycki;3
+Lipiany;pyrzycki;3
+Łobez;łobeski;3
+Marianowo;stargardzki;3
+Maszewo;goleniowski;3
+Mieszkowice;gryfiński;3
+Międzyzdroje;kamieński;3
+Moryń;gryfiński;3
+Nowe Warpno;policki;3
+Nowogard;goleniowski;3
+Osina;goleniowski;3
+Płoty;gryficki;3
+Police;policki;3
+Przelewice;pyrzycki;3
+Przybiernów;goleniowski;3
+Pyrzyce;pyrzycki;3
+Radowo Małe;łobeski;3
+Resko;łobeski;3
+Rewal;gryficki;3
+Stara Dąbrowa;stargardzki;3
+Stare Czarnowo;gryfiński;3
+Stargard;stargardzki;3
+Stepnica;goleniowski;3
+Suchań;stargardzki;3
+Świerzno;kamieński;3
+Trzcińsko-Zdrój;gryfiński;3
+Trzebiatów;gryficki;3
+Warnice;pyrzycki;3
+Węgorzyno;łobeski;3
+Widuchowa;gryfiński;3
+Wolin;kamieński;3
+Annopol;kraśnicki;12
+Gościeradów;kraśnicki;12
+Baćkowice;opatowski;10
+Baranów Sandomierski;tarnobrzeski;13
+Batorz;janowski;12
+Bogoria;staszowski;10
+Bojanów;stalowowolski;13
+Chrzanów;janowski;12
+Ćmielów;ostrowiecki;10
+Dwikozy;sandomierski;10
+Obrazów;sandomierski;10
+Dzwola;janowski;12
+Godziszów;janowski;12
+Gorzyce;tarnobrzeski;13
+Grębów;tarnobrzeski;13
+Harasiuki;niżański;13
+Iwaniska;opatowski;10
+Janów Lubelski;janowski;12
+Jarocin;niżański;13
+Jeżowe;niżański;13
+Klimontów;sandomierski;10
+Lipnik;opatowski;10
+Koprzywnica;sandomierski;10
+Krzeszów;niżański;13
+Łoniów;sandomierski;10
+Łubnice;staszowski;10
+Majdan Królewski;kolbuszowski;13
+Modliborzyce;janowski;12
+Nisko;niżański;13
+Nowa Dęba;tarnobrzeski;13
+Opatów;opatowski;10
+Osiek;staszowski;10
+Ożarów;opatowski;10
+Padew Narodowa;mielecki;13
+Połaniec;staszowski;10
+Potok Wielki;janowski;12
+Pysznica;stalowowolski;13
+Radomyśl nad Sanem;stalowowolski;13
+Rudnik nad Sanem;niżański;13
+Rytwiany;staszowski;10
+Staszów;staszowski;10
+Sadowie;opatowski;10
+Samborzec;sandomierski;10
+Szastarka;kraśnicki;12
+Tarłów;opatowski;10
+Trzydnik Duży;kraśnicki;12
+Ulanów;niżański;13
+Wilczyce;sandomierski;10
+Wojciechowice;opatowski;10
+Zaklików;stalowowolski;13
+Zaleszany;stalowowolski;13
+Zawichost;sandomierski;10
+Bolesław;dąbrowski;15
+Borzęcin;brzeski;15
+Brzesko;brzeski;15
+Brzostek;dębicki;13
+Ciężkowice;tarnowski;15
+Czarna;dębicki;13
+Czchów;brzeski;15
+Dąbrowa Tarnowska;dąbrowski;15
+Dębica;dębicki;13
+Dębno;brzeski;15
+Gnojnik;brzeski;15
+Gręboszów;dąbrowski;15
+Gromnik;tarnowski;15
+Iwkowa;brzeski;15
+Jodłowa;dębicki;13
+Lipnica Murowana;bocheński;15
+Lisia Góra;tarnowski;15
+Łapanów;bocheński;15
+Mędrzechów;dąbrowski;15
+Nowy Wiśnicz;bocheński;15
+Olesno;dąbrowski;15
+Pilzno;dębicki;13
+Pleśna;tarnowski;15
+Radgoszcz;dąbrowski;15
+Radłów;tarnowski;15
+Radomyśl Wielki;mielecki;13
+Ryglice;tarnowski;15
+Rzepiennik Strzyżewski;tarnowski;15
+Rzezawa;bocheński;15
+Skrzyszów;tarnowski;15
+Szczucin;dąbrowski;15
+Szczurowa;brzeski;15
+Szerzyny;tarnowski;15
+Tarnów;tarnowski;15
+Tuchów;tarnowski;15
+Wadowice Górne;mielecki;13
+Wierzchosławice;tarnowski;15
+Wietrzychowice;tarnowski;15
+Wojnicz;tarnowski;15
+Zakliczyn;tarnowski;15
+Żabno;tarnowski;15
+Żegocina;bocheński;15
+Trzciana;bocheński;15
+Żyraków;dębicki;13
+Biskupiec;nowomiejski;0
+Bobrowo;brodnicki;6
+Brodnica;brodnicki;6
+Brzozie;brodnicki;6
+Chełmno;chełmiński;6
+Chełmża;toruński;6
+Ciechocin;golubsko-dobrzyński;6
+Dębowa Łąka;wąbrzeski;6
+Golub-Dobrzyń;golubsko-dobrzyński;6
+Górzno;brodnicki;6
+Bartniczka;brodnicki;6
+Grodziczno;nowomiejski;0
+Grudziądz;grudziądzki;6
+Gruta;grudziądzki;6
+Jabłonowo Pomorskie;brodnicki;6
+Kijewo Królewskie;chełmiński;6
+Kowalewo Pomorskie;golubsko-dobrzyński;6
+Książki;wąbrzeski;6
+Kurzętnik;nowomiejski;0
+Lisewo;chełmiński;6
+Lubicz;toruński;6
+Łasin;grudziądzki;6
+Łubianka;toruński;6
+Łysomice;toruński;6
+Bratian;nowomiejski;0
+Obrowo;toruński;6
+Osiek;brodnicki;6
+Papowo Biskupie;chełmiński;6
+Płużnica;wąbrzeski;6
+Radomin;golubsko-dobrzyński;6
+Radzyń Chełmiński;grudziądzki;6
+Rogóźno;grudziądzki;6
+Stolno;chełmiński;6
+Świecie nad Osą;grudziądzki;6
+Świedziebnia;brodnicki;6
+Unisław;chełmiński;6
+Ryńsk;wąbrzeski;6
+Wąpielsk;rypiński;6
+Zbiczno;brodnicki;6
+Zławieś Wielka;toruński;6
+Bardo;ząbkowicki;2
+Bystrzyca Kłodzka;kłodzki;2
+Ciepłowody;ząbkowicki;2
+Czarny Bór;wałbrzyski;2
+Dobromierz;świdnicki;2
+Dzierżoniów;dzierżoniowski;2
+Głuszyca;wałbrzyski;2
+Jaworzyna Śląska;świdnicki;2
+Kamieniec Ząbkowicki;ząbkowicki;2
+Kłodzko;kłodzki;2
+Lądek-Zdrój;kłodzki;2
+Lewin Kłodzki;kłodzki;2
+Marcinowice;świdnicki;2
+Mieroszów;wałbrzyski;2
+Międzylesie;kłodzki;2
+Niemcza;dzierżoniowski;2
+Nowa Ruda;kłodzki;2
+Przeworno;strzeliński;2
+Radków;kłodzki;2
+Stare Bogaczowice;wałbrzyski;2
+Stoszowice;ząbkowicki;2
+Stronie Śląskie;kłodzki;2
+Strzegom;świdnicki;2
+Szczytna;kłodzki;2
+Świdnica;świdnicki;2
+Walim;wałbrzyski;2
+Ząbkowice Śląskie;ząbkowicki;2
+Ziębice;ząbkowicki;2
+Złoty Stok;ząbkowicki;2
+Żarów;świdnicki;2
+Aleksandrów Kujawski;aleksandrowski;6
+Baruchowo;włocławski;6
+Bądkowo;aleksandrowski;6
+Bobrowniki;lipnowski;6
+Boniewo;włocławski;6
+Brześć Kujawski;włocławski;6
+Brzuze;rypiński;6
+Bytoń;radziejowski;6
+Choceń;włocławski;6
+Chodecz;włocławski;6
+Chrostkowo;lipnowski;6
+Czernikowo;toruński;6
+Dobre;radziejowski;6
+Dobrzyń nad Wisłą;lipnowski;6
+Fabianki;włocławski;6
+Izbica Kujawska;włocławski;6
+Kikół;lipnowski;6
+Koneck;aleksandrowski;6
+Kowal;włocławski;6
+Lipno;lipnowski;6
+Lubanie;włocławski;6
+Lubień Kujawski;włocławski;6
+Lubraniec;włocławski;6
+Osięciny;radziejowski;6
+Piotrków Kujawski;radziejowski;6
+Raciążek;aleksandrowski;6
+Radziejów;radziejowski;6
+Rogowo;rypiński;6
+Rypin;rypiński;6
+Skępe;lipnowski;6
+Skrwilno;rypiński;6
+Tłuchowo;lipnowski;6
+Topólka;radziejowski;6
+Waganiec;aleksandrowski;6
+Wielgie;lipnowski;6
+Włocławek;włocławski;6
+Zakrzewo;aleksandrowski;6
+Zbójno;golubsko-dobrzyński;6
+Bierutów;oleśnicki;2
+Borów;strzeliński;2
+Brzeg Dolny;wołowski;2
+Cieszków;milicki;2
+Czernica;wrocławski;2
+Długołęka;wrocławski;2
+Dobroszyce;oleśnicki;2
+Domaniów;oławski;2
+Jelcz-Laskowice;oławski;2
+Jordanów Śląski;wrocławski;2
+Kąty Wrocławskie;wrocławski;2
+Kobierzyce;wrocławski;2
+Kondratowice;strzeliński;2
+Kostomłoty;średzki;2
+Krośnice;milicki;2
+Łagiewniki;dzierżoniowski;2
+Malczyce;średzki;2
+Mietków;wrocławski;2
+Miękinia;średzki;2
+Milicz;milicki;2
+Oborniki Śląskie;trzebnicki;2
+Oleśnica;oleśnicki;2
+Oława;oławski;2
+Prusice;trzebnicki;2
+Sobótka;wrocławski;2
+Strzelin;strzeliński;2
+Środa Śląska;średzki;2
+Siechnice;wrocławski;2
+Trzebnica;trzebnicki;2
+Twardogóra;oleśnicki;2
+Wiązów;strzeliński;2
+Wińsko;wołowski;2
+Wisznia Mała;trzebnicki;2
+Wołów;wołowski;2
+Zawonia;trzebnicki;2
+Żmigród;trzebnicki;2
+Żórawina;wrocławski;2
+Adamów;zamojski;12
+Aleksandrów;biłgorajski;12
+Bełżec;tomaszowski;12
+Biłgoraj;biłgorajski;12
+Biszcza;biłgorajski;12
+Dołhobyczów;hrubieszowski;12
+Frampol;biłgorajski;12
+Goraj;biłgorajski;12
+Gorzków;krasnostawski;12
+Grabowiec;zamojski;12
+Horodło;hrubieszowski;12
+Hrubieszów;hrubieszowski;12
+Izbica;krasnostawski;12
+Jarczów;tomaszowski;12
+Tomaszów Lubelski;tomaszowski;12
+Józefów;biłgorajski;12
+Komarów-Osada;zamojski;12
+Krasnobród;zamojski;12
+Krynice;tomaszowski;12
+Księżpol;biłgorajski;12
+Lubycza Królewska;tomaszowski;12
+Łabunie;zamojski;12
+Łaszczów;tomaszowski;12
+Łukowa;biłgorajski;12
+Miączyn;zamojski;12
+Mircze;hrubieszowski;12
+Nielisz;zamojski;12
+Obsza;biłgorajski;12
+Potok Górny;biłgorajski;12
+Rachanie;tomaszowski;12
+Radecznica;zamojski;12
+Rudnik;krasnostawski;12
+Sitno;zamojski;12
+Skierbieszów;zamojski;12
+Stary Zamość;zamojski;12
+Sułów;zamojski;12
+Susiec;tomaszowski;12
+Szczebrzeszyn;zamojski;12
+Tarnawatka;tomaszowski;12
+Tarnogród;biłgorajski;12
+Telatyn;tomaszowski;12
+Tereszpol;biłgorajski;12
+Trzeszczany;hrubieszowski;12
+Turobin;biłgorajski;12
+Tyszowce;tomaszowski;12
+Uchanie;hrubieszowski;12
+Ulhówek;tomaszowski;12
+Werbkowice;hrubieszowski;12
+Wysokie;lubelski;12
+Zakrzew;lubelski;12
+Zamość;zamojski;12
+Zwierzyniec;zamojski;12
+Żółkiewka;krasnostawski;12
+Babimost;zielonogórski;4
+Bobrowice;krośnieński;4
+Bojadła;zielonogórski;4
+Brody;żarski;4
+Brzeźnica;żagański;4
+Bytnica;krośnieński;4
+Bytom Odrzański;nowosolski;4
+Cybinka;słubicki;4
+Czerwieńsk;zielonogórski;4
+Dąbie;krośnieński;4
+Gubin;krośnieński;4
+Iłowa;żagański;4
+Jasień;żarski;4
+Kargowa;zielonogórski;4
+Kolsko;nowosolski;4
+Kożuchów;nowosolski;4
+Krosno Odrzańskie;krośnieński;4
+Lipinki Łużyckie;żarski;4
+Lubrza;świebodziński;4
+Lubsko;żarski;4
+Łagów;świebodziński;4
+Małomice;żagański;4
+Maszewo;krośnieński;4
+Niegosławice;żagański;4
+Nowa Sól;nowosolski;4
+Nowe Miasteczko;nowosolski;4
+Nowogród Bobrzański;zielonogórski;4
+Otyń;nowosolski;4
+Przewóz;żarski;4
+Siedlec;wolsztyński;5
+Siedlisko;nowosolski;4
+Skąpe;świebodziński;4
+Sława;wschowski;4
+Sulechów;zielonogórski;4
+Szczaniec;świebodziński;4
+Szprotawa;żagański;4
+Świdnica;zielonogórski;4
+Świebodzin;świebodziński;4
+Torzym;sulęciński;4
+Trzebiechów;zielonogórski;4
+Trzebiel;żarski;4
+Tuplice;żarski;4
+Wolsztyn;wolsztyński;5
+Wymiarki;żagański;4
+Zabór;zielonogórski;4
+Zbąszynek;świebodziński;4
+Zbąszyń;nowotomyski;5
+Zielona Góra;Zielona Góra;4
+Żagań;żagański;4
+Żary;żarski;4
+Warszawa;Warszawa;9
+Józefów;otwocki;9
+Kobyłka;wołomiński;9
+Legionowo;legionowski;9
+Marki;wołomiński;9
+Milanówek;grodziski;9
+Otwock;otwocki;9
+Piastów;pruszkowski;9
+Podkowa Leśna;grodziski;9
+Pruszków;pruszkowski;9
+Sulejówek;miński;9
+Ząbki;wołomiński;9
+Biała Podlaska;Biała Podlaska;12
+Cieszyn;cieszyński;7
+Sucha Beskidzka;suski;15
+Szczyrk;bielski;7
+Ustroń;cieszyński;7
+Wisła;cieszyński;7
+Chełm;Chełm;12
+Częstochowa;Częstochowa;7
+Kalety;tarnogórski;7
+Lubliniec;lubliniecki;7
+Krynica Morska;nowodworski;1
+Gdańsk;Gdańsk;1
+Gdynia;Gdynia;1
+Hel;pucki;1
+Jastarnia;pucki;1
+Rumia;wejherowski;1
+Sopot;Sopot;1
+Władysławowo;pucki;1
+Gorzów Wielkopolski;Gorzów Wielkopolski;4
+Jelenia Góra;Jelenia Góra;2
+Karpacz;karkonoski;2
+Kowary;karkonoski;2
+Piechowice;karkonoski;2
+Szklarska Poręba;karkonoski;2
+Świeradów-Zdrój;lubański;2
+Wojcieszów;złotoryjski;2
+Zawidów;zgorzelecki;2
+Sulmierzyce;krotoszyński;5
+Katowice;Katowice;7
+Będzin;będziński;7
+Wojkowice;będziński;7
+Bieruń;bieruńsko-lędziński;7
+Bukowno;olkuski;15
+Bytom;Bytom;7
+Radzionków;tarnogórski;7
+Chorzów;Chorzów;7
+Czeladź;będziński;7
+Gliwice;Gliwice;7
+Jastrzębie-Zdrój;Jastrzębie-Zdrój;7
+Jaworzno;Jaworzno;7
+Knurów;gliwicki;7
+Lędziny;bieruńsko-lędziński;7
+Łaziska Górne;mikołowski;7
+Mysłowice;Mysłowice;7
+Chełm Śląski;bieruńsko-lędziński;7
+Imielin;bieruńsko-lędziński;7
+Orzesze;mikołowski;7
+Piekary Śląskie;Piekary Śląskie;7
+Poręba;zawierciański;7
+Pyskowice;gliwicki;7
+Racibórz;raciborski;7
+Ruda Śląska;Ruda Śląska;7
+Rydułtowy;wodzisławski;7
+Siemianowice Śląskie;Siemianowice Śląskie;7
+Sławków;będziński;7
+Sosnowiec;Sosnowiec;7
+Świętochłowice;Świętochłowice;7
+Tarnowskie Góry;tarnogórski;7
+Miasteczko Śląskie;tarnogórski;7
+Tychy;Tychy;7
+Wodzisław Śląski;wodzisławski;7
+Radlin;wodzisławski;7
+Pszów;wodzisławski;7
+Zabrze;Zabrze;7
+Zawiercie;zawierciański;7
+Żory;Żory;7
+Kielce;Kielce;10
+Ostrowiec Świętokrzyski;ostrowiecki;10
+Starachowice;starachowicki;10
+Konin;Konin;5
+Kraków;Kraków;15
+Krosno;Krosno;13
+Legnica;Legnica;2
+Jawor;jaworski;2
+Leszno;Leszno;5
+Lublin;Lublin;12
+Świdnik;świdnicki;12
+Łomża;Łomża;11
+Łódź;Łódź;8
+Konstantynów Łódzki;pabianicki;8
+Nowy Sącz;Nowy Sącz;15
+Szczawnica;nowotarski;15
+Olsztyn;Olsztyn;0
+Brzeg;brzeski;14
+Kędzierzyn-Koźle;kędzierzyńsko-kozielski;14
+Maków Mazowiecki;makowski;9
+Piła;pilski;5
+Piotrków Trybunalski;Piotrków Trybunalski;8
+Poznań;Poznań;5
+Luboń;poznański;5
+Puszczykowo;poznański;5
+Radom;Radom;9
+Siedlce;Siedlce;9
+Węgrów;węgrowski;9
+Skierniewice;Skierniewice;8
+Żyrardów;żyrardowski;9
+Lębork;lęborski;1
+Łeba;lęborski;1
+Suwałki;Suwałki;11
+Szczecin;Szczecin;3
+Świnoujście;Świnoujście;3
+Tarnobrzeg;Tarnobrzeg;13
+Sandomierz;sandomierski;10
+Stalowa Wola;stalowowolski;13
+Tarnów;Tarnów;15
+Toruń;Toruń;6
+Grudziądz;Grudziądz;6
+Nowe Miasto Lubawskie;nowomiejski;0
+Wąbrzeźno;wąbrzeski;6
+Wałbrzych;Wałbrzych;2
+Bielawa;dzierżoniowski;2
+Boguszów-Gorce;wałbrzyski;2
+Duszniki-Zdrój;kłodzki;2
+Jedlina-Zdrój;wałbrzyski;2
+Kudowa-Zdrój;kłodzki;2
+Pieszyce;dzierżoniowski;2
+Piława Górna;dzierżoniowski;2
+Polanica-Zdrój;kłodzki;2
+Szczawno-Zdrój;wałbrzyski;2
+Świebodzice;świdnicki;2
+Włocławek;Włocławek;6
+Ciechocinek;aleksandrowski;6
+Nieszawa;aleksandrowski;6
+Wrocław;Wrocław;2
+Zamość;Zamość;12
+Łęknica;żarski;4
+Marklowice;wodzisławski;7
