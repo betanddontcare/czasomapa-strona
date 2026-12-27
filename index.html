@@ -57,6 +57,9 @@ h2:focus{outline:none}
 .jezyki{display:flex;border:1px solid var(--linia);border-radius:22px;background:rgba(10,15,20,.75)}
 .jezyki button{min-width:44px;min-height:42px;border:0;border-radius:21px;background:none;font-weight:600;font-size:14px;color:var(--tekst2)}
 .jezyki button[aria-pressed=true]{background:var(--zloto);color:var(--ciemny)}
+.jezyki,.prawa{flex:none}
+@media (max-width:389px){.jezyki button{min-width:38px;font-size:13px}.prawa{gap:8px}.menu{font-size:13px;padding:0 2px}}
+@media (max-width:349px){.marka img{height:22px;width:auto}.marka .de{font-size:15px}.marka .de img{height:22px}.jezyki button{min-width:34px}.menu{font-size:12.5px;padding:0}}
 .wstep{margin-top:8px;max-width:520px}
 .wstep h1{font-size:clamp(25px,7.2vw,38px);line-height:1.08}
 .wstep p{margin:7px 0 0;color:var(--tekst2);font-size:15.500px;line-height:1.4}
@@ -189,7 +192,7 @@ dialog::backdrop{background:rgba(5,8,12,.95)}
 <script>
 {
 // strona startowa Czasomapy (od 27 XII 2026): mapa → rodzaj filmu → miejsce; budowana z jednego źródła dla czasomapa.pl i wersji niemieckiej
-const JEZYKI=['pl'],INNY=null,DANE='dane/',START=Date.UTC(2027,0,31,23,0,0);      // 1 II 2027, 0:00 czasu polskiego (UTC+1)
+const JEZYKI=['pl'],INNY={de:'https://ortszeitreise.de/'},DANE='dane/',START=Date.UTC(2027,0,31,23,0,0);      // 1 II 2027, 0:00 czasu polskiego (UTC+1)
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),dwie=n=>String(n).padStart(2,'0'),spokoj=matchMedia('(prefers-reduced-motion:reduce)');
 const T={
 pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:'Czasomapa',start:'Czasomapa – strona główna',stopka:'',strona:'Czasomapa – film o\u00a0historii Twojej miejscowości',menu:'O\u00a0projekcie',h1:'Wskaż miejsce, a\u00a0cofniemy czas',pod:'Film 3D o\u00a0miejscowości, budynku, gminie albo jednej osobie.',
