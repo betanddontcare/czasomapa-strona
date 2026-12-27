@@ -51,7 +51,7 @@ h2:focus{outline:none}
 .marka img{height:22px;width:auto;display:block}
 .marka .de{display:flex;align-items:center;gap:9px;font:700 17px/1 var(--tyt);letter-spacing:.04em}
 .marka .de img{height:26px}
-.menu{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--tekst2);text-decoration:none}
+.menu{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:14px;color:var(--tekst2);text-decoration:none;white-space:nowrap}
 .menu:hover{color:var(--zloto-j)}
 .prawa{display:flex;align-items:center;gap:12px}
 .jezyki{display:flex;border:1px solid var(--linia);border-radius:22px;background:rgba(10,15,20,.75)}
@@ -165,6 +165,12 @@ dialog::backdrop{background:rgba(5,8,12,.95)}
 .arkusz h2{font-size:26px;line-height:1.15}
 .arkusz h3{margin:22px 0 8px;font:600 17px/1.3 var(--sans);color:var(--zloto-j)}
 .arkusz p,.arkusz li{color:var(--tekst2)}.arkusz p{margin:8px 0 0}.arkusz ul,.arkusz ol{margin:8px 0 0;padding-left:20px}.arkusz li{margin:0 0 7px}.arkusz li::marker{color:var(--zloto)}.arkusz strong{color:var(--tekst);font-weight:600}
+/* kto za tym stoi: portret w pętli i dwa pytania obok, pod nimi tekst */
+.autor{display:grid;grid-template-columns:clamp(112px,34vw,190px) 1fr;gap:18px;align-items:center;margin-top:10px}
+.autor video{display:block;width:100%;height:auto;aspect-ratio:480/634;object-fit:cover;border:1px solid var(--linia);border-radius:16px;background:#0A0F14}
+.autor .pytania{margin:0;font:700 clamp(18px,5vw,25px)/1.25 var(--tyt);color:var(--tekst);text-wrap:balance}
+.arkusz .autor+p{margin-top:16px}
+.arkusz .podpisany{padding-left:14px;border-left:2px solid var(--zloto);margin-top:16px}
 @media (max-width:700px){.arkusz{width:100vw;height:100svh;border:0;border-radius:0;padding-top:calc(18px + env(safe-area-inset-top))}}
 .zgoda{display:flex;gap:10px;align-items:flex-start;margin-top:12px;color:var(--tekst2);font-size:13px;line-height:1.45}
 .zgoda input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--zloto)}
@@ -183,8 +189,8 @@ dialog::backdrop{background:rgba(5,8,12,.95)}
 <script>
 {
 // strona startowa Czasomapy (od 27 XII 2026): mapa → rodzaj filmu → miejsce; budowana z jednego źródła dla czasomapa.pl i wersji niemieckiej
-const JEZYKI=['pl'],DANE='dane/',START=Date.UTC(2027,0,31,23,0,0);      // 1 II 2027, 0:00 czasu polskiego (UTC+1)
-const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),dwie=n=>String(n).padStart(2,'0');
+const JEZYKI=['pl'],INNY=null,DANE='dane/',START=Date.UTC(2027,0,31,23,0,0);      // 1 II 2027, 0:00 czasu polskiego (UTC+1)
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),dwie=n=>String(n).padStart(2,'0'),spokoj=matchMedia('(prefers-reduced-motion:reduce)');
 const T={
 pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:'Czasomapa',start:'Czasomapa – strona główna',stopka:'',strona:'Czasomapa – film o\u00a0historii Twojej miejscowości',menu:'O\u00a0projekcie',h1:'Wskaż miejsce, a\u00a0cofniemy czas',pod:'Film 3D o\u00a0miejscowości, budynku, gminie albo jednej osobie.',
  pl:'Polska',de:'Niemcy',ile:n=>n.toLocaleString('pl-PL')+' miejscowości',wkrotce:'wkrótce',szukaj:'Miejscowość, dzielnica albo gmina',lista:'Wybierz województwo z\u00a0listy',zwiastun:'Obejrzyj zwiastun',zwKrotko:'Zwiastun',
@@ -199,12 +205,15 @@ pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:
  dni:n=>n===1?'dzień':'dni',j:['godz.','min','sek.'],mapy:'Mapy: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>',
  muzWl:'Włącz muzykę',muzWyl:'Wyłącz muzykę',stop:'Zatrzymaj film',graj:'Odtwórz film',pelny:'Film na pełnym ekranie',zamknij:'Zamknij',powiadom:'Powiadom mnie o\u00a0starcie',
  podpisy:{miejscowosc:{pion:'W\u00a0zwiastunie: Lanckorona, Chałupy, Rowy, Wetlina, Murzasichle i\u00a0Frombork',poziom:'W\u00a0zwiastunie: Braniewo'},biznes:'W\u00a0zwiastunie: Petrochemia Płock i\u00a0Uniwersytet Mikołaja Kopernika – filmy pokazowe z\u00a0publicznych źródeł, bez udziału ORLEN i\u00a0UMK',zyciorys:'W\u00a0zwiastunie: próbny film-życiorys o\u00a0fikcyjnej postaci – Halina Brzozowska, ur.\u00a01934'},
- projekt:['Historia miejsc w\u00a0ruchu',`<p><strong>Czasomapa</strong> zamienia historię miejsca w\u00a0krótki film. Makieta 3D rośnie od\u00a0dawnej osady do\u00a0dzisiejszej zabudowy, a\u00a0na ekranie pojawiają się wydarzenia, liczby mieszkańców i\u00a0nazwy państw z\u00a0kolejnych epok.</p>
+ projekt:['O\u00a0projekcie',`<div class="autor"><video src="klipy/autor.mp4" poster="klipy/autor.jpg" muted loop playsinline ${spokoj.matches?'':'autoplay'} preload="auto" width="480" height="634" aria-label="Igor Betkier, animowany portret"></video><p class="pytania">Ile lat ma droga, którą codziennie jeździsz? Co było w\u00a0miejscu Twojego domu, zanim ktoś go zbudował?</p></div>
+<p>Drogami zajmuję się od początku kariery, a\u00a0pierwsze zawodowe kroki stawiałem jako oficer w\u00a0Wojskowej Komendzie Transportu. Potem obroniłem rozprawę doktorską na Politechnice Warszawskiej, a\u00a0jej tematyka dotyczyła wytyczania tras dla ciężkich pojazdów, ale również takich, które nie mieszczą się na zwykłej drodze. Dziś w\u00a0Wojskowej Akademii Technicznej zajmuję się szeroko pojętym transportem, od rowerów miejskich po autonomiczne bezzałogowe statki powietrzne.</p>
+<p>W\u00a0ramach Czasomapy biorę przedwojenną mapę wojskową, dopasowuję ją do dzisiejszych dróg i\u00a0cofam zegar, aż zostają las, rzeka i\u00a0polana. Potem puszczam czas do przodu. W\u00a01361\u00a0r. Kazimierz Wielki pozwala założyć miasto pod zamkiem w\u00a0Lanckoronie. W\u00a01922\u00a0r. do Chałup dociera kolej. Każda miejscowość ma taki rok, Twoja też.</p>
+<p class="podpisany"><strong>dr inż. Igor Betkier</strong><br>adiunkt na Wydziale Inżynierii Lądowej i\u00a0Geodezji WAT, stypendysta ministra dla wybitnych młodych naukowców</p>
+<h3>Czym jest Czasomapa</h3><p><strong>Czasomapa</strong> zamienia historię miejsca w\u00a0krótki film. Makieta 3D rośnie od\u00a0dawnej osady do\u00a0dzisiejszej zabudowy, a\u00a0na ekranie pojawiają się wydarzenia, liczby mieszkańców i\u00a0nazwy państw z\u00a0kolejnych epok.</p>
 <h3>Jak powstaje film</h3><ol><li><strong>Makieta</strong>: budynki, drogi, lasy i\u00a0wody z\u00a0OpenStreetMap. Kiedy pojawiły się w\u00a0okolicy, odtwarzamy z\u00a0dawnych map i\u00a0ze źródeł.</li><li><strong>Dawne mapy</strong>: stan sprzed wojny według map Wojskowego Instytutu Geograficznego (WIG), dopasowanych do\u00a0dzisiejszych dróg.</li><li><strong>Wydarzenia</strong>: wyszukuje je i\u00a0streszcza narzędzie sztucznej inteligencji: w\u00a0słownikach historycznych, archiwach, na stronach gmin i\u00a0parafii i\u00a0w\u00a0spisach ludności.</li><li><strong>Źródła</strong>: każda liczba i\u00a0data w\u00a0filmie ma źródło na planszy końcowej. Czego źródła nie podają, oznaczamy jako rekonstrukcję.</li></ol>
-<h3>Autor</h3><p>Czasomapę tworzy Igor Betkier.</p>
 <h3>Dane i\u00a0licencje</h3><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z\u00a0bibliotek cyfrowych RCIN i\u00a0Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i\u00a0Państwowy Rejestr Nazw Geograficznych (GUGiK).</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul><p class="drobne">©\u00a02026 Czasomapa</p>`]},
 };
-const FILMY=['miejscowosc','budynek','gmina','zyciorys'],spokoj=matchMedia('(prefers-reduced-motion:reduce)'),waski=matchMedia('(max-width:859px)');
+const FILMY=['miejscowosc','budynek','gmina','zyciorys'],waski=matchMedia('(max-width:859px)');
 const S0={lang:JEZYKI[0],kraj:'pl',region:null,film:null,odm:'budynek',miejsce:null,q:'',extra:'',krok:1,gl:0};
 let S={...S0};
 let M=null,G=null,N=null,X=null,Y=null,R=null,GI=null,K=null,PR=null,ND=null,DX=null,DY=null;
@@ -298,7 +307,7 @@ function odswiez(nowyKrok){document.body.classList.remove('pisze');naglowek();pa
 function naglowek(){
  const q=t();document.documentElement.lang=S.lang;$('marka').innerHTML=q.marka;$('marka').setAttribute('aria-label',q.start);$('menu').textContent=q.menu;$('h1').textContent=q.h1;$('pod').textContent=q.pod;$('wstep').hidden=S.krok!==1;document.body.className='krok'+S.krok;
  document.title=S.krok>=3?q.f[S.film].replace(/\u00a0/g,' ')+' – '+q.firma_:q.strona;
- $('zegar').hidden=S.lang!=='pl';$('jezyki').hidden=JEZYKI.length<2;for(const l of['pl','de'])$('j-'+l).setAttribute('aria-pressed',S.lang===l);tik(true);
+ $('zegar').hidden=S.lang!=='pl';$('jezyki').hidden=JEZYKI.length<2&&!INNY;for(const l of['pl','de'])$('j-'+l).setAttribute('aria-pressed',S.lang===l);tik(true);
  $('panel').style.setProperty('--pod',Math.round($('gora').getBoundingClientRect().bottom+22)+'px')}
 function panel(){
  const q=t(),p=$('panel');if(!M){p.innerHTML='';return}
@@ -320,16 +329,17 @@ function panel(){
   p.innerHTML=`<div class="glowka">${wst}<div><h2>${E(S.extra?S.extra:m.n)}</h2><p>${S.extra?E(m.n)+', ':''}${G?gdzie(m,S.film==='gmina'):''}</p></div></div>
   <p>${q.film}<b>${ty}</b></p>${S.film==='miejscowosc'?licznik():`<p class="wkrotce">${q.pozniej}</p>`}${powiad()}${zwiastunFilmu()?`<div class="rzad">${pokaz(zwiastunFilmu(),1)}<button class="drugi" id="zmien">${q.zmien}</button></div>`:`<button class="drugi" id="zmien">${q.zmien}</button>`}`}
  p.scrollTop=0;tik(true)}
-function gdzie(m,gmina){const g=G[m.g];return(m.pl?t().heute+E(m.pl)+', ':'')+(gmina?'':t().gm+E(g[0])+', ')+t().pw+E(g[1])}
+function gdzie(m,gmina){const g=G[m.g];return(m.pl?t().heute+E(m.pl)+', ':'')+(gmina?'':t().gm+E(g[0])+', ')+t().pw+E(pwt(g[1]))}
+const pwt=n=>S.lang==='de'?n.charAt(0).toUpperCase()+n.slice(1):n;
 
 // ---------------------------------------------------------------- szukanie w rejestrze miejscowości
 function szukaj(w){
  const f=fold(w.trim()),out=[];if(!N||f.length<2)return out;const reg=S.region;
- if(S.film==='gmina'){G.forEach((g,i)=>{if((reg==null||+g[2]===reg)&&fold(g[0]).startsWith(f))out.push({gmina:i,w:fold(g[0])===f?0:1,n:g[0],o:t().pw+g[1]})});return out.sort((a,b)=>a.w-b.w||a.n.localeCompare(b.n,'pl')).slice(0,5)}
+ if(S.film==='gmina'){G.forEach((g,i)=>{if((reg==null||+g[2]===reg)&&fold(g[0]).startsWith(f))out.push({gmina:i,w:fold(g[0])===f?0:1,n:g[0],o:t().pw+pwt(g[1])})});return out.sort((a,b)=>a.w-b.w||a.n.localeCompare(b.n,'pl')).slice(0,5)}
  const nd=S.lang==='de'&&ND&&ND.length?ND:null;
  for(let i=0;i<N.length;i++)if(reg==null||R[i]===reg){if(PR[i].startsWith(f))out.push([i,PR[i]===f?0:1,null]);else if(nd&&nd[i]){const a=nd[i].find(z=>z[1].startsWith(f));if(a)out.push([i,a[1]===f?0:1,a[0]])}}
  out.sort((a,b)=>a[1]-b[1]||K[b[0]]%2-K[a[0]]%2&&0||(K[b[0]]===2)-(K[a[0]]===2)||(a[2]||N[a[0]]).localeCompare(b[2]||N[b[0]],S.lang));
- return out.slice(0,5).map(([i,,a])=>({i,n:a||N[i],pl:a?N[i]:null,o:(a?t().heute+N[i]+', ':'')+(K[i]===1?t().dz:a?'':t().gm)+(a?'':G[GI[i]][0]+', ')+t().pw+G[GI[i]][1]}))}
+ return out.slice(0,5).map(([i,,a])=>({i,n:a||N[i],pl:a?N[i]:null,o:(a?t().heute+N[i]+', ':'')+(K[i]===1?t().dz:a?'':t().gm)+(a?'':G[GI[i]][0]+', ')+t().pw+pwt(G[GI[i]][1])}))}
 function podpowiedzi(){const u=$('podp'),p=$('szukaj');if(!u||!p)return;const l=szukaj(p.value);
  u.hidden=!(p.value.trim().length>1&&N);u.innerHTML=l.length?l.map((a,j)=>`<li><button data-w="${j}"><b>${E(a.n)}</b><span>${E(a.o)}</span></button></li>`).join(''):`<li><button disabled><span style="max-width:none">${t().brak}</span></button></li>`;
  u.onpointerdown=e=>e.preventDefault();                       // pole zostaje aktywne, więc układ nie skacze przed dotknięciem
@@ -406,7 +416,7 @@ $('panel').addEventListener('focusin',e=>{if(e.target.id==='szukaj'){if(waski.ma
 $('panel').addEventListener('focusout',e=>{if(e.target.id==='szukaj')setTimeout(()=>{if(document.activeElement?.id!=='szukaj'&&document.body.classList.contains('pisze')){document.body.classList.remove('pisze');lec()}},180)});
 $('panel').addEventListener('change',e=>{if(e.target.id==='lista'&&e.target.value!==''){const i=+e.target.value;ustaw({region:i,kraj:M.regiony[i].kraj,krok:2,miejsce:null,q:''})}});
 $('j-pl').addEventListener('click',()=>jezyk('pl'));$('j-de').addEventListener('click',()=>jezyk('de'));
-function jezyk(l){const r=S.region!=null&&M?M.regiony[S.region]:null;ustaw({lang:l,...(l==='pl'&&(S.kraj==='de'||r&&r.kraj==='de')?{...S0,lang:l}:{})},'replace');nazwyNiem()}
+function jezyk(l){if(!JEZYKI.includes(l)){if(INNY&&INNY[l])location.href=INNY[l];return}if(l===S.lang)return;const r=S.region!=null&&M?M.regiony[S.region]:null;ustaw({lang:l,...(l==='pl'&&(S.kraj==='de'||r&&r.kraj==='de')?{...S0,lang:l}:{})},'replace');nazwyNiem()}
 pkt.addEventListener('click',e=>{if(document.body.classList.contains('pisze')){document.activeElement?.blur();return}if(!M||S.krok>2)return;const i=trafiony(e);if(i<0){if(S.krok===2)ustaw({...S0,lang:S.lang});return}
  const r=M.regiony[i];if(S.lang==='pl'&&r.kraj==='de')return;nad=-1;ustaw({region:i,kraj:r.kraj,krok:2,film:null,miejsce:S.miejsce&&S.miejsce.r===i?S.miejsce:null,q:''})});
 pkt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!M||cel)return;const i=S.krok===1?trafiony(e):-1;if(i!==nad){nad=i;rys()}});
