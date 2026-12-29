@@ -18,11 +18,12 @@ otwiera początek strony. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
 `+faststart`) z plakatami `plakat_…`. Lista jest w skrypcie w `ZW`, podpisy w `podpisy`. Muzyka („Fidlarowy Bieg”) gra
 dopiero po kliknięciu, bo przeglądarki nie odtwarzają dźwięku bez gestu.
 
-**Newsletter.** Przycisk „Powiadom mnie o starcie” pokazuje się tylko tam, gdzie odpowiada API Czasomapy
-(`/api/konfiguracja` z włączonym newsletterem), czyli na serwerze usługi. Na GitHub Pages jest ukryty: strona statyczna
-nie zapisze adresu. Linki z e-maili (`#/newsletter/potwierdz|wypisz/<token>`) obsługuje ta strona.
+**Newsletter.** Pole „Twój e-mail” pod filarami i przycisk w ostatnim kroku otwierają formularz ze zgodą. Gdy na tej samej domenie odpowiada API
+Czasomapy, zapis idzie do niego. Na GitHub Pages przeglądarka wrzuca zapis do prywatnego magazynu w Scaleway, a zadanie „Newsletter” w repozytorium
+usługi co pół godziny przenosi go na listę i wysyła prośbę o potwierdzenie. Formularz z magazynu pobiera się dopiero po otwarciu okna.
+Linki z e-maili (`#/newsletter/potwierdz|wypisz/<token>`) obsługuje ta strona.
 
-Statyczna strona bez ciasteczek i zewnętrznych zasobów, publikowana przez GitHub Pages z gałęzi `main` (domena w pliku
+Statyczna strona bez ciasteczek i bez zewnętrznych zasobów (wyjątek: formularz newslettera, po otwarciu okna), publikowana przez GitHub Pages z gałęzi `main` (domena w pliku
 `CNAME`). Plik `index.html` powstaje ze wspólnego źródła w prywatnym repozytorium usługi – większe zmiany trzeba robić tam.
 
 - `index.html` – strona (style i skrypt w środku),
