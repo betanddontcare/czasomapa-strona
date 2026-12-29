@@ -1,7 +1,7 @@
 # czasomapa.pl – strona startowa
 
 Strona Czasomapy do startu portalu 1 lutego 2027, 0:00 czasu polskiego. Od 29 XII 2026 zaczyna się od pytania
-„Jaką historię chcesz zobaczyć?” i czterech filarów z ruchomymi podglądami: Twój budynek, Twoja miejscowość,
+„Jaką historię chcesz zobaczyć?” i czterech filarów z ruchomymi podglądami: Twój adres, Twoja miejscowość,
 Twoja firma / Twoja instytucja, Twoja gmina. Zamówień jeszcze nie przyjmuje: ostatni krok pokazuje, kiedy ruszą.
 
 | krok | co widać |
@@ -11,7 +11,7 @@ Twoja firma / Twoja instytucja, Twoja gmina. Zamówień jeszcze nie przyjmuje: o
 | 3 | formularz zależny od filaru: miejscowość i adres, miejscowość, nazwa i siedziba firmy, gmina |
 | 4 | miejsce na mapie, wybór wydarzeń w skrócie, termin startu zamówień |
 
-Adresy: `#/budynek`, `#/miejscowosc`, `#/biznes` (firma i instytucja), `#/gmina`, `#/zyciorys`, `#/o-projekcie`; nieznany adres
+Adresy: `#/adres` (działa też dawne `#/budynek`), `#/miejscowosc`, `#/biznes` (firma i instytucja), `#/gmina`, `#/zyciorys`, `#/o-projekcie`; nieznany adres
 otwiera początek strony. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
 
 **Zwiastuny** otwierają się na całym ekranie: `wideo/zwiastun_<rodzaj>_9x16.mp4` i `_16x9.mp4` (H.264, bez dźwięku,

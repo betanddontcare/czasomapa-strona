@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Czasomapa – jaką historię chcesz zobaczyć?</title>
-<meta name="description" content="Film 3D o historii Twojego budynku, miejscowości, firmy, instytucji albo gminy. Lata biegną, domy wyrastają, a wydarzenia mają źródła. Zamówienia ruszają 1 lutego 2027 r.">
+<meta name="description" content="Film 3D o historii Twojego adresu, miejscowości, firmy, instytucji albo gminy. Lata biegną, domy wyrastają, a wydarzenia mają źródła. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Czasomapa">
 <meta property="og:title" content="Czasomapa – start 1 lutego 2027">
-<meta property="og:description" content="Twój budynek, miejscowość, firma albo gmina: film 3D, w którym lata biegną, a domy wyrastają. Zamówienia ruszają 1 lutego 2027 r.">
+<meta property="og:description" content="Twój adres, miejscowość, firma albo gmina: film 3D, w którym lata biegną, a domy wyrastają. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:url" content="https://czasomapa.pl/">
 <meta property="og:image" content="https://czasomapa.pl/obrazy/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -186,7 +186,7 @@ body:not(.krok1) .start{display:none}
 @media (min-width:860px) and (max-height:700px){.okno{height:160px}}
 </style>
 <main class="panel" id="panel"></main>
-<noscript><p style="position:fixed;z-index:9;left:16px;right:16px;top:40%;margin:0">Czasomapa: filmy 3D o historii budynków, miejscowości, firm, instytucji i gmin. Zamówienia ruszają 1 lutego 2027 r. Mapa wymaga włączonego JavaScriptu.</p></noscript>
+<noscript><p style="position:fixed;z-index:9;left:16px;right:16px;top:40%;margin:0">Czasomapa: filmy 3D o historii adresów, miejscowości, firm, instytucji i gmin. Zamówienia ruszają 1 lutego 2027 r. Mapa wymaga włączonego JavaScriptu.</p></noscript>
 <style>
 dialog{color:var(--tekst);border:0;padding:0;background:none;max-width:none;max-height:none}
 dialog::backdrop{background:rgba(5,8,12,.95)}
@@ -236,11 +236,11 @@ const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 const T={
 pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:'Czasomapa',start:'Czasomapa – strona główna',stopka:'',strona:'Czasomapa – jaką historię chcesz zobaczyć?',menu:'O\u00a0projekcie',h1:'Jaką historię chcesz zobaczyć?',
  pl:'Polska',de:'Niemcy',ile:n=>n.toLocaleString('pl-PL')+' miejscowości',krajDe:'zaczynamy od\u00a0Nadrenii Północnej-Westfalii',ktory:'Polska czy Niemcy?',zwiastun:'Obejrzyj zwiastun',zwKrotko:'Zwiastun',
- f:{budynek:'Twój budynek',miejscowosc:'Twoja miejscowość',firma:'Twoja firma / Twoja instytucja',gmina:'Twoja gmina',zyciorys:'Historia życia'},
- fi:{budynek:'Twój<br>budynek',miejscowosc:'Twoja<br>miejscowość',firma:'Twoja firma<br>Twoja instytucja',gmina:'Twoja<br>gmina'},
- k:{budynek:'Co było w\u00a0tym miejscu, zanim stanął, i\u00a0co działo się dookoła.',miejscowosc:'Od pierwszej wzmianki do\u00a0dziś.',firma:'Od pierwszej siedziby do\u00a0dziś.',gmina:'Wszystkie miejscowości w\u00a0jednym filmie.'},
+ f:{budynek:'Twój adres',miejscowosc:'Twoja miejscowość',firma:'Twoja firma / Twoja instytucja',gmina:'Twoja gmina',zyciorys:'Historia życia'},
+ fi:{budynek:'Twój<br>adres',miejscowosc:'Twoja<br>miejscowość',firma:'Twoja firma<br>Twoja instytucja',gmina:'Twoja<br>gmina'},
+ k:{budynek:'Co działo się w\u00a0tym miejscu, zanim stanął Twój dom.',miejscowosc:'Od pierwszej wzmianki do\u00a0dziś.',firma:'Od pierwszej siedziby do\u00a0dziś.',gmina:'Wszystkie miejscowości w\u00a0jednym filmie.'},
  o:{miejscowosc:'Od pierwszej wzmianki do\u00a0dziś. Domy, drogi i\u00a0lasy zmieniają się na\u00a0makiecie 3D, a\u00a0wydarzenia dzieją się tam, gdzie naprawdę były.',
-  budynek:'Jedno miejsce przez cały film: co było tu wcześniej, kiedy stanął budynek i\u00a0co działo się dookoła.',firma:'Od pierwszej siedziby do\u00a0dziś. Dla zakładów, szkół, straży, parafii i\u00a0muzeów: na jubileusz, stronę internetową albo wystawę.',
+  budynek:'Jedno miejsce przez cały film: co było tu wcześniej, kiedy stanął dom i\u00a0co działo się dookoła. Także dla nowego domu, bloku i\u00a0pustej działki.',firma:'Od pierwszej siedziby do\u00a0dziś. Dla zakładów, szkół, straży, parafii i\u00a0muzeów: na jubileusz, stronę internetową albo wystawę.',
   gmina:'Wszystkie miejscowości gminy w\u00a0jednym filmie. Kamera przelatuje od\u00a0wsi do\u00a0wsi, a\u00a0liczniki pokazują całą gminę.',
   zyciorys:'Droga jednej osoby na\u00a0prawdziwych mapach: dom, szkoła, praca, podróże. Wystarczy kilka stron wspomnień.'},
  p:{miejscowosc:'Miejscowość lub dzielnica',budynek:'Miejscowość',firma:'Miejscowość, w\u00a0której ma siedzibę',gmina:'Gmina',zyciorys:'Miejsce urodzenia'},adres:'Ulica i\u00a0numer',adresP:'na przykład Zielona 7, a\u00a0bez ulic: 28',nazwa:'Nazwa firmy lub instytucji',osoba:'Imię i\u00a0nazwisko',
@@ -359,7 +359,7 @@ const zwiastunFilmu=()=>({zyciorys:'zyciorys',firma:'biznes',miejscowosc:'miejsc
 const pokaz=(p,krotko)=>p?`<button class="drugi" id="zwiastun" data-zw="${p}">${GRAJ}${krotko?t().zwKrotko:t().zwiastun}</button>`:'';
 const licznik=()=>S.lang!=='pl'||poStarcie?`<p class="wkrotce">${poStarcie?t().dziala:t().kiedy}</p>`:`<p class="wkrotce">${t().kiedy}</p><div class="licznik" role="timer" aria-live="off"><div><b id="l-0"></b><span id="e-0"></span></div>${t().j.map((e,i)=>`<div><b id="l-${i+1}"></b><span>${e}</span></div>`).join('')}</div>`;
 const powiad=()=>`<button class="glowny" id="b-nl">${t().powiadom}</button>`;
-function adres(){return S.krok<2||!S.film?'#/':S.film==='firma'?'#/biznes':'#/'+S.film}     // „#/biznes” i „#/zyciorys” – te same adresy co w portalu usługi
+function adres(){return S.krok<2||!S.film?'#/':'#/'+(({firma:'biznes',budynek:'adres'})[S.film]||S.film)}     // „#/biznes” i „#/zyciorys” – te same adresy co w portalu usługi
 const migawka=()=>({...S,obok:null});
 function ustaw(z,hist='push'){
  const krok=S.krok;S={...S,...z};if(hist==='push')S.gl=(S.gl||0)+1;
@@ -468,11 +468,11 @@ const KRZYZ='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 function pokazProjekt(){const[n,x]=t().projekt;$('projekt').innerHTML=`<div class="glowka"><div><h2 id="p-tytul">${n}</h2></div><button class="wstecz" data-zamknij aria-label="${t().zamknij}">${KRZYZ}</button></div>${x}`;otworz($('projekt'));$('projekt').scrollTop=0}
 $('projekt').addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))zamknij($('projekt'))});
 $('projekt').addEventListener('close',()=>{if(/^#\/o-projekcie/.test(location.hash))try{history.replaceState(migawka(),'',location.pathname+location.search+adres())}catch(e){}});
-function zAdresu(){                                           // „#/budynek”, „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
+function zAdresu(){                                           // „#/adres” (dawniej „#/budynek”), „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
  const h=location.hash;
  if(/^#\/newsletter\//.test(h)){newsletterZLinku();return}
  if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
- const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=a==='biznes'?'firma':a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
+ const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=({biznes:'firma',adres:'budynek'})[a]||a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
  for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);
  ustaw({...S0,lang:S.lang,...z},'replace')}
 addEventListener('popstate',e=>{if(e.state&&e.state.krok){for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);const l=S.lang;S={...S0,...e.state,lang:l};S.obok=obokMiejsca(S.miejsce);odswiez(true)}else zAdresu()});
