@@ -1,0 +1,397 @@
+nazwa;powiat;region
+Düsseldorf;Düsseldorf;16
+Duisburg;Duisburg;16
+Essen;Essen;16
+Krefeld;Krefeld;16
+Mönchengladbach;Mönchengladbach;16
+Mülheim an der Ruhr;Mülheim an der Ruhr;16
+Oberhausen;Oberhausen;16
+Remscheid;Remscheid;16
+Solingen;Solingen;16
+Wuppertal;Wuppertal;16
+Bedburg-Hau;Kreis Kleve;16
+Emmerich am Rhein;Kreis Kleve;16
+Geldern;Kreis Kleve;16
+Goch;Kreis Kleve;16
+Issum;Kreis Kleve;16
+Kalkar;Kreis Kleve;16
+Kerken;Kreis Kleve;16
+Kevelaer;Kreis Kleve;16
+Kleve;Kreis Kleve;16
+Kranenburg;Kreis Kleve;16
+Rees;Kreis Kleve;16
+Rheurdt;Kreis Kleve;16
+Straelen;Kreis Kleve;16
+Uedem;Kreis Kleve;16
+Wachtendonk;Kreis Kleve;16
+Weeze;Kreis Kleve;16
+Erkrath;Kreis Mettmann;16
+Haan;Kreis Mettmann;16
+Heiligenhaus;Kreis Mettmann;16
+Hilden;Kreis Mettmann;16
+Langenfeld (Rhld.);Kreis Mettmann;16
+Mettmann;Kreis Mettmann;16
+Monheim am Rhein;Kreis Mettmann;16
+Ratingen;Kreis Mettmann;16
+Velbert;Kreis Mettmann;16
+Wülfrath;Kreis Mettmann;16
+Dormagen;Rhein-Kreis Neuss;16
+Grevenbroich;Rhein-Kreis Neuss;16
+Jüchen;Rhein-Kreis Neuss;16
+Kaarst;Rhein-Kreis Neuss;16
+Korschenbroich;Rhein-Kreis Neuss;16
+Meerbusch;Rhein-Kreis Neuss;16
+Neuss;Rhein-Kreis Neuss;16
+Rommerskirchen;Rhein-Kreis Neuss;16
+Brüggen;Kreis Viersen;16
+Grefrath;Kreis Viersen;16
+Kempen;Kreis Viersen;16
+Nettetal;Kreis Viersen;16
+Niederkrüchten;Kreis Viersen;16
+Schwalmtal;Kreis Viersen;16
+Tönisvorst;Kreis Viersen;16
+Viersen;Kreis Viersen;16
+Willich;Kreis Viersen;16
+Alpen;Kreis Wesel;16
+Dinslaken;Kreis Wesel;16
+Hamminkeln;Kreis Wesel;16
+Hünxe;Kreis Wesel;16
+Kamp-Lintfort;Kreis Wesel;16
+Moers;Kreis Wesel;16
+Neukirchen-Vluyn;Kreis Wesel;16
+Rheinberg;Kreis Wesel;16
+Schermbeck;Kreis Wesel;16
+Sonsbeck;Kreis Wesel;16
+Voerde (Niederrhein);Kreis Wesel;16
+Wesel;Kreis Wesel;16
+Xanten;Kreis Wesel;16
+Bonn;Bonn;16
+Köln;Köln;16
+Leverkusen;Leverkusen;16
+Aachen;Städteregion Aachen;16
+Alsdorf;Städteregion Aachen;16
+Baesweiler;Städteregion Aachen;16
+Eschweiler;Städteregion Aachen;16
+Herzogenrath;Städteregion Aachen;16
+Monschau;Städteregion Aachen;16
+Roetgen;Städteregion Aachen;16
+Simmerath;Städteregion Aachen;16
+Stolberg (Rhld.);Städteregion Aachen;16
+Würselen;Städteregion Aachen;16
+Aldenhoven;Kreis Düren;16
+Düren;Kreis Düren;16
+Heimbach;Kreis Düren;16
+Hürtgenwald;Kreis Düren;16
+Inden;Kreis Düren;16
+Jülich;Kreis Düren;16
+Kreuzau;Kreis Düren;16
+Langerwehe;Kreis Düren;16
+Linnich;Kreis Düren;16
+Merzenich;Kreis Düren;16
+Nideggen;Kreis Düren;16
+Niederzier;Kreis Düren;16
+Nörvenich;Kreis Düren;16
+Titz;Kreis Düren;16
+Vettweiß;Kreis Düren;16
+Bedburg;Rhein-Erft-Kreis;16
+Bergheim;Rhein-Erft-Kreis;16
+Brühl;Rhein-Erft-Kreis;16
+Elsdorf;Rhein-Erft-Kreis;16
+Erftstadt;Rhein-Erft-Kreis;16
+Frechen;Rhein-Erft-Kreis;16
+Hürth;Rhein-Erft-Kreis;16
+Kerpen;Rhein-Erft-Kreis;16
+Pulheim;Rhein-Erft-Kreis;16
+Wesseling;Rhein-Erft-Kreis;16
+Bad Münstereifel;Kreis Euskirchen;16
+Blankenheim;Kreis Euskirchen;16
+Dahlem;Kreis Euskirchen;16
+Euskirchen;Kreis Euskirchen;16
+Hellenthal;Kreis Euskirchen;16
+Kall;Kreis Euskirchen;16
+Mechernich;Kreis Euskirchen;16
+Nettersheim;Kreis Euskirchen;16
+Schleiden;Kreis Euskirchen;16
+Weilerswist;Kreis Euskirchen;16
+Zülpich;Kreis Euskirchen;16
+Erkelenz;Kreis Heinsberg;16
+Gangelt;Kreis Heinsberg;16
+Geilenkirchen;Kreis Heinsberg;16
+Heinsberg;Kreis Heinsberg;16
+Hückelhoven;Kreis Heinsberg;16
+Selfkant;Kreis Heinsberg;16
+Übach-Palenberg;Kreis Heinsberg;16
+Waldfeucht;Kreis Heinsberg;16
+Wassenberg;Kreis Heinsberg;16
+Wegberg;Kreis Heinsberg;16
+Bergneustadt;Oberbergischer Kreis;16
+Engelskirchen;Oberbergischer Kreis;16
+Gummersbach;Oberbergischer Kreis;16
+Hückeswagen;Oberbergischer Kreis;16
+Lindlar;Oberbergischer Kreis;16
+Marienheide;Oberbergischer Kreis;16
+Morsbach;Oberbergischer Kreis;16
+Nümbrecht;Oberbergischer Kreis;16
+Radevormwald;Oberbergischer Kreis;16
+Reichshof;Oberbergischer Kreis;16
+Waldbröl;Oberbergischer Kreis;16
+Wiehl;Oberbergischer Kreis;16
+Wipperfürth;Oberbergischer Kreis;16
+Bergisch Gladbach;Rheinisch-Bergischer Kreis;16
+Burscheid;Rheinisch-Bergischer Kreis;16
+Kürten;Rheinisch-Bergischer Kreis;16
+Leichlingen (Rhld.);Rheinisch-Bergischer Kreis;16
+Odenthal;Rheinisch-Bergischer Kreis;16
+Overath;Rheinisch-Bergischer Kreis;16
+Rösrath;Rheinisch-Bergischer Kreis;16
+Wermelskirchen;Rheinisch-Bergischer Kreis;16
+Alfter;Rhein-Sieg-Kreis;16
+Bad Honnef;Rhein-Sieg-Kreis;16
+Bornheim;Rhein-Sieg-Kreis;16
+Eitorf;Rhein-Sieg-Kreis;16
+Hennef (Sieg);Rhein-Sieg-Kreis;16
+Königswinter;Rhein-Sieg-Kreis;16
+Lohmar;Rhein-Sieg-Kreis;16
+Meckenheim;Rhein-Sieg-Kreis;16
+Much;Rhein-Sieg-Kreis;16
+Neunkirchen-Seelscheid;Rhein-Sieg-Kreis;16
+Niederkassel;Rhein-Sieg-Kreis;16
+Rheinbach;Rhein-Sieg-Kreis;16
+Ruppichteroth;Rhein-Sieg-Kreis;16
+Sankt Augustin;Rhein-Sieg-Kreis;16
+Siegburg;Rhein-Sieg-Kreis;16
+Swisttal;Rhein-Sieg-Kreis;16
+Troisdorf;Rhein-Sieg-Kreis;16
+Wachtberg;Rhein-Sieg-Kreis;16
+Windeck;Rhein-Sieg-Kreis;16
+Bottrop;Bottrop;16
+Gelsenkirchen;Gelsenkirchen;16
+Münster;Münster;16
+Ahaus;Kreis Borken;16
+Bocholt;Kreis Borken;16
+Borken;Kreis Borken;16
+Gescher;Kreis Borken;16
+Gronau (Westf.);Kreis Borken;16
+Heek;Kreis Borken;16
+Heiden;Kreis Borken;16
+Isselburg;Kreis Borken;16
+Legden;Kreis Borken;16
+Raesfeld;Kreis Borken;16
+Reken;Kreis Borken;16
+Rhede;Kreis Borken;16
+Schöppingen;Kreis Borken;16
+Stadtlohn;Kreis Borken;16
+Südlohn;Kreis Borken;16
+Velen;Kreis Borken;16
+Vreden;Kreis Borken;16
+Ascheberg;Kreis Coesfeld;16
+Billerbeck;Kreis Coesfeld;16
+Coesfeld;Kreis Coesfeld;16
+Dülmen;Kreis Coesfeld;16
+Havixbeck;Kreis Coesfeld;16
+Lüdinghausen;Kreis Coesfeld;16
+Nordkirchen;Kreis Coesfeld;16
+Nottuln;Kreis Coesfeld;16
+Olfen;Kreis Coesfeld;16
+Rosendahl;Kreis Coesfeld;16
+Senden;Kreis Coesfeld;16
+Castrop-Rauxel;Kreis Recklinghausen;16
+Datteln;Kreis Recklinghausen;16
+Dorsten;Kreis Recklinghausen;16
+Gladbeck;Kreis Recklinghausen;16
+Haltern am See;Kreis Recklinghausen;16
+Herten;Kreis Recklinghausen;16
+Marl;Kreis Recklinghausen;16
+Oer-Erkenschwick;Kreis Recklinghausen;16
+Recklinghausen;Kreis Recklinghausen;16
+Waltrop;Kreis Recklinghausen;16
+Altenberge;Kreis Steinfurt;16
+Emsdetten;Kreis Steinfurt;16
+Greven;Kreis Steinfurt;16
+Hörstel;Kreis Steinfurt;16
+Hopsten;Kreis Steinfurt;16
+Horstmar;Kreis Steinfurt;16
+Ibbenbüren;Kreis Steinfurt;16
+Ladbergen;Kreis Steinfurt;16
+Laer;Kreis Steinfurt;16
+Lengerich;Kreis Steinfurt;16
+Lienen;Kreis Steinfurt;16
+Lotte;Kreis Steinfurt;16
+Metelen;Kreis Steinfurt;16
+Mettingen;Kreis Steinfurt;16
+Neuenkirchen;Kreis Steinfurt;16
+Nordwalde;Kreis Steinfurt;16
+Ochtrup;Kreis Steinfurt;16
+Recke;Kreis Steinfurt;16
+Rheine;Kreis Steinfurt;16
+Saerbeck;Kreis Steinfurt;16
+Steinfurt;Kreis Steinfurt;16
+Tecklenburg;Kreis Steinfurt;16
+Westerkappeln;Kreis Steinfurt;16
+Wettringen;Kreis Steinfurt;16
+Ahlen;Kreis Warendorf;16
+Beckum;Kreis Warendorf;16
+Beelen;Kreis Warendorf;16
+Drensteinfurt;Kreis Warendorf;16
+Ennigerloh;Kreis Warendorf;16
+Everswinkel;Kreis Warendorf;16
+Oelde;Kreis Warendorf;16
+Ostbevern;Kreis Warendorf;16
+Sassenberg;Kreis Warendorf;16
+Sendenhorst;Kreis Warendorf;16
+Telgte;Kreis Warendorf;16
+Wadersloh;Kreis Warendorf;16
+Warendorf;Kreis Warendorf;16
+Bielefeld;Bielefeld;16
+Borgholzhausen;Kreis Gütersloh;16
+Gütersloh;Kreis Gütersloh;16
+Halle (Westf.);Kreis Gütersloh;16
+Harsewinkel;Kreis Gütersloh;16
+Herzebrock-Clarholz;Kreis Gütersloh;16
+Langenberg;Kreis Gütersloh;16
+Rheda-Wiedenbrück;Kreis Gütersloh;16
+Rietberg;Kreis Gütersloh;16
+Schloß Holte-Stukenbrock;Kreis Gütersloh;16
+Steinhagen;Kreis Gütersloh;16
+Verl;Kreis Gütersloh;16
+Versmold;Kreis Gütersloh;16
+Werther (Westf.);Kreis Gütersloh;16
+Bünde;Kreis Herford;16
+Enger;Kreis Herford;16
+Herford;Kreis Herford;16
+Hiddenhausen;Kreis Herford;16
+Kirchlengern;Kreis Herford;16
+Löhne;Kreis Herford;16
+Rödinghausen;Kreis Herford;16
+Spenge;Kreis Herford;16
+Vlotho;Kreis Herford;16
+Bad Driburg;Kreis Höxter;16
+Beverungen;Kreis Höxter;16
+Borgentreich;Kreis Höxter;16
+Brakel;Kreis Höxter;16
+Höxter;Kreis Höxter;16
+Marienmünster;Kreis Höxter;16
+Nieheim;Kreis Höxter;16
+Steinheim;Kreis Höxter;16
+Warburg;Kreis Höxter;16
+Willebadessen;Kreis Höxter;16
+Augustdorf;Kreis Lippe;16
+Bad Salzuflen;Kreis Lippe;16
+Barntrup;Kreis Lippe;16
+Blomberg;Kreis Lippe;16
+Detmold;Kreis Lippe;16
+Dörentrup;Kreis Lippe;16
+Extertal;Kreis Lippe;16
+Horn-Bad Meinberg;Kreis Lippe;16
+Kalletal;Kreis Lippe;16
+Lage;Kreis Lippe;16
+Lemgo;Kreis Lippe;16
+Leopoldshöhe;Kreis Lippe;16
+Lügde;Kreis Lippe;16
+Oerlinghausen;Kreis Lippe;16
+Schieder-Schwalenberg;Kreis Lippe;16
+Schlangen;Kreis Lippe;16
+Bad Oeynhausen;Kreis Minden-Lübbecke;16
+Espelkamp;Kreis Minden-Lübbecke;16
+Hille;Kreis Minden-Lübbecke;16
+Hüllhorst;Kreis Minden-Lübbecke;16
+Lübbecke;Kreis Minden-Lübbecke;16
+Minden;Kreis Minden-Lübbecke;16
+Petershagen;Kreis Minden-Lübbecke;16
+Porta Westfalica;Kreis Minden-Lübbecke;16
+Preußisch Oldendorf;Kreis Minden-Lübbecke;16
+Rahden;Kreis Minden-Lübbecke;16
+Stemwede;Kreis Minden-Lübbecke;16
+Altenbeken;Kreis Paderborn;16
+Bad Lippspringe;Kreis Paderborn;16
+Borchen;Kreis Paderborn;16
+Büren;Kreis Paderborn;16
+Delbrück;Kreis Paderborn;16
+Hövelhof;Kreis Paderborn;16
+Lichtenau;Kreis Paderborn;16
+Paderborn;Kreis Paderborn;16
+Salzkotten;Kreis Paderborn;16
+Bad Wünnenberg;Kreis Paderborn;16
+Bochum;Bochum;16
+Dortmund;Dortmund;16
+Hagen;Hagen;16
+Hamm;Hamm;16
+Herne;Herne;16
+Breckerfeld;Ennepe-Ruhr-Kreis;16
+Ennepetal;Ennepe-Ruhr-Kreis;16
+Gevelsberg;Ennepe-Ruhr-Kreis;16
+Hattingen;Ennepe-Ruhr-Kreis;16
+Herdecke;Ennepe-Ruhr-Kreis;16
+Schwelm;Ennepe-Ruhr-Kreis;16
+Sprockhövel;Ennepe-Ruhr-Kreis;16
+Wetter (Ruhr);Ennepe-Ruhr-Kreis;16
+Witten;Ennepe-Ruhr-Kreis;16
+Arnsberg;Hochsauerlandkreis;16
+Bestwig;Hochsauerlandkreis;16
+Brilon;Hochsauerlandkreis;16
+Eslohe (Sauerland);Hochsauerlandkreis;16
+Hallenberg;Hochsauerlandkreis;16
+Marsberg;Hochsauerlandkreis;16
+Medebach;Hochsauerlandkreis;16
+Meschede;Hochsauerlandkreis;16
+Olsberg;Hochsauerlandkreis;16
+Schmallenberg;Hochsauerlandkreis;16
+Sundern (Sauerland);Hochsauerlandkreis;16
+Winterberg;Hochsauerlandkreis;16
+Altena;Märkischer Kreis;16
+Balve;Märkischer Kreis;16
+Halver;Märkischer Kreis;16
+Hemer;Märkischer Kreis;16
+Herscheid;Märkischer Kreis;16
+Iserlohn;Märkischer Kreis;16
+Kierspe;Märkischer Kreis;16
+Lüdenscheid;Märkischer Kreis;16
+Meinerzhagen;Märkischer Kreis;16
+Menden (Sauerland);Märkischer Kreis;16
+Nachrodt-Wiblingwerde;Märkischer Kreis;16
+Neuenrade;Märkischer Kreis;16
+Plettenberg;Märkischer Kreis;16
+Schalksmühle;Märkischer Kreis;16
+Werdohl;Märkischer Kreis;16
+Attendorn;Kreis Olpe;16
+Drolshagen;Kreis Olpe;16
+Finnentrop;Kreis Olpe;16
+Kirchhundem;Kreis Olpe;16
+Lennestadt;Kreis Olpe;16
+Olpe;Kreis Olpe;16
+Wenden;Kreis Olpe;16
+Bad Berleburg;Kreis Siegen-Wittgenstein;16
+Burbach;Kreis Siegen-Wittgenstein;16
+Erndtebrück;Kreis Siegen-Wittgenstein;16
+Freudenberg;Kreis Siegen-Wittgenstein;16
+Hilchenbach;Kreis Siegen-Wittgenstein;16
+Kreuztal;Kreis Siegen-Wittgenstein;16
+Bad Laasphe;Kreis Siegen-Wittgenstein;16
+Netphen;Kreis Siegen-Wittgenstein;16
+Neunkirchen;Kreis Siegen-Wittgenstein;16
+Siegen;Kreis Siegen-Wittgenstein;16
+Wilnsdorf;Kreis Siegen-Wittgenstein;16
+Anröchte;Kreis Soest;16
+Bad Sassendorf;Kreis Soest;16
+Ense;Kreis Soest;16
+Erwitte;Kreis Soest;16
+Geseke;Kreis Soest;16
+Lippetal;Kreis Soest;16
+Lippstadt;Kreis Soest;16
+Möhnesee;Kreis Soest;16
+Rüthen;Kreis Soest;16
+Soest;Kreis Soest;16
+Warstein;Kreis Soest;16
+Welver;Kreis Soest;16
+Werl;Kreis Soest;16
+Wickede (Ruhr);Kreis Soest;16
+Bergkamen;Kreis Unna;16
+Bönen;Kreis Unna;16
+Fröndenberg/Ruhr;Kreis Unna;16
+Holzwickede;Kreis Unna;16
+Kamen;Kreis Unna;16
+Lünen;Kreis Unna;16
+Schwerte;Kreis Unna;16
+Selm;Kreis Unna;16
+Unna;Kreis Unna;16
+Werne;Kreis Unna;16

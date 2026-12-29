@@ -1,18 +1,18 @@
 # czasomapa.pl – strona startowa
 
-Strona Czasomapy do startu portalu 1 lutego 2027, 0:00 czasu polskiego. Od 27 XII 2026 w nowym układzie: mapa Polski
-z 63 010 miejscowościami, wyszukiwarka, cztery rodzaje filmu (miejscowość lub dzielnica, budynek lub firma, gmina,
-życiorys) i odliczanie. Zamówień jeszcze nie przyjmuje: ostatni krok pokazuje, kiedy ruszą.
+Strona Czasomapy do startu portalu 1 lutego 2027, 0:00 czasu polskiego. Od 29 XII 2026 zaczyna się od pytania
+„Jaką historię chcesz zobaczyć?” i czterech filarów z ruchomymi podglądami: Twój budynek, Twoja miejscowość,
+Twoja firma / Twoja instytucja, Twoja gmina. Zamówień jeszcze nie przyjmuje: ostatni krok pokazuje, kiedy ruszą.
 
 | krok | co widać |
 |---|---|
-| 1 | mapa, wyszukiwarka, lista województw, zwiastun |
-| 2 | „O czym ma być film?” – cztery kafelki z krótkimi klipami |
-| 3 | opis rodzaju filmu, miejsce, adres, nazwa firmy albo osoba |
-| 4 | mapa przybliżona do miejsca, termin startu zamówień |
+| 1 | pytanie, odliczanie, cztery filary, zwiastun i historia życia w stopce |
+| 2 | „Polska czy Niemcy?” – przyciskiem albo na mapie |
+| 3 | formularz zależny od filaru: miejscowość i adres, miejscowość, nazwa i siedziba firmy, gmina |
+| 4 | miejsce na mapie, wybór wydarzeń w skrócie, termin startu zamówień |
 
-Adresy sprzed zmiany działają: `#/biznes` i `#/zyciorys` otwierają swój rodzaj filmu, `#/o-projekcie` opis projektu,
-a nieznany adres mapę. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
+Adresy: `#/budynek`, `#/miejscowosc`, `#/biznes` (firma i instytucja), `#/gmina`, `#/zyciorys`, `#/o-projekcie`; nieznany adres
+otwiera początek strony. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
 
 **Zwiastuny** otwierają się na całym ekranie: `wideo/zwiastun_<rodzaj>_9x16.mp4` i `_16x9.mp4` (H.264, bez dźwięku,
 `+faststart`) z plakatami `plakat_…`. Lista jest w skrypcie w `ZW`, podpisy w `podpisy`. Muzyka („Fidlarowy Bieg”) gra
@@ -26,7 +26,8 @@ Statyczna strona bez ciasteczek i zewnętrznych zasobów, publikowana przez GitH
 `CNAME`). Plik `index.html` powstaje ze wspólnego źródła w prywatnym repozytorium usługi – większe zmiany trzeba robić tam.
 
 - `index.html` – strona (style i skrypt w środku),
-- `dane/` – kontury województw (Natural Earth), gminy i miejscowości (TERYT, GUS; Państwowy Rejestr Nazw Geograficznych, GUGiK),
+- `dane/` – kontury województw i landów (Natural Earth), gminy i miejscowości (TERYT, GUS; Państwowy Rejestr Nazw Geograficznych, GUGiK),
+  miejscowości w Niemczech (Nadrenia Północna-Westfalia: © BKG (2026) dl-de/by-2-0, dane zmienione, i OpenStreetMap, ODbL; reszta: GeoNames, CC BY 4.0),
 - `klipy/` – krótkie klipy rodzajów filmu,
 - `wideo/`, `muzyka/`, `obrazy/` – zwiastuny, utwór i obraz do udostępnień,
 - `czcionki/` – Cinzel, Montserrat, Barlow Condensed (SIL Open Font License, `czcionki/LICENCJA.txt`).

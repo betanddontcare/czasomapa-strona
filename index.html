@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Czasomapa – film o historii Twojej miejscowości</title>
-<meta name="description" content="Wskaż miejsce, a cofniemy czas. Film 3D o historii miejscowości, budynku, firmy, gminy albo jednej osoby, z wydarzeniami ze źródeł. Zamówienia ruszają 1 lutego 2027 r.">
+<title>Czasomapa – jaką historię chcesz zobaczyć?</title>
+<meta name="description" content="Film 3D o historii Twojego budynku, miejscowości, firmy, instytucji albo gminy. Lata biegną, domy wyrastają, a wydarzenia mają źródła. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Czasomapa">
 <meta property="og:title" content="Czasomapa – start 1 lutego 2027">
-<meta property="og:description" content="Wskaż miejsce, a cofniemy czas. Film 3D o historii Twojej miejscowości, budynku, gminy albo jednej osoby. Zamówienia ruszają 1 lutego 2027 r.">
+<meta property="og:description" content="Twój budynek, miejscowość, firma albo gmina: film 3D, w którym lata biegną, a domy wyrastają. Zamówienia ruszają 1 lutego 2027 r.">
 <meta property="og:url" content="https://czasomapa.pl/">
 <meta property="og:image" content="https://czasomapa.pl/obrazy/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -60,13 +60,47 @@ h2:focus{outline:none}
 .jezyki,.prawa{flex:none}
 @media (max-width:389px){.jezyki button{min-width:38px;font-size:13px}.prawa{gap:8px}.menu{font-size:13px;padding:0 2px}}
 @media (max-width:349px){.marka img{height:22px;width:auto}.marka .de{font-size:15px}.marka .de img{height:22px}.jezyki button{min-width:34px}.menu{font-size:12.5px;padding:0}}
-.wstep{margin-top:8px;max-width:520px}
-.wstep h1{font-size:clamp(25px,7.2vw,38px);line-height:1.08}
-.wstep p{margin:7px 0 0;color:var(--tekst2);font-size:15.500px;line-height:1.4}
-.zegar{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:8px;color:var(--zloto-j)}
-.zegar b{font:600 31px/1.1 var(--waski);font-variant-numeric:tabular-nums lining-nums;color:var(--tekst);white-space:nowrap}
-.zegar span{font-weight:600;font-size:14px}
+/* start: jedno pytanie i cztery filary – pionowe jak film na telefonie; mapa przyciemniona w tle */
+.scena{transition:opacity .5s}
+.krok1 .scena{opacity:.2;pointer-events:none}
+.krok1 .panel{display:none}
+.start{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:10px;padding:calc(62px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))}
+body:not(.krok1) .start{display:none}
+.pytanie h1{font-size:clamp(23px,6.7vw,34px);line-height:1.1}
+.zegar{margin:5px 0 0;font-size:14px;line-height:1.3;color:var(--zloto-j)}
+.zegar b{font:600 21px/1 var(--waski);font-variant-numeric:tabular-nums lining-nums;color:var(--tekst);white-space:nowrap;margin-right:3px}
 .zegar button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--zloto);color:var(--ciemny);font-weight:600}
+.filary{flex:1;min-height:0;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:10px}
+.filar{position:relative;min-height:0;padding:0;border:1px solid var(--linia);border-radius:16px;overflow:hidden;background:#0d131b;text-align:left;isolation:isolate}
+.filar video,.okno video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.filar::after,.okno::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,17,.5),transparent 26%,transparent 44%,rgba(8,12,17,.93))}
+.rok{position:absolute;z-index:1;left:12px;top:9px;display:grid;gap:3px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.rok b{font:600 clamp(24px,7vw,31px)/1 var(--waski);font-variant-numeric:tabular-nums lining-nums}
+.rok i{font-style:normal;font-weight:600;font-size:13px;line-height:1.2;color:var(--zloto-j)}
+.nazwa{position:absolute;z-index:1;left:12px;right:8px;bottom:11px;display:grid;gap:5px}
+.nazwa b{font:700 clamp(17px,4.9vw,22px)/1.13 var(--tyt)}
+.filar[data-film=firma] .nazwa b{font-size:clamp(14px,4vw,19px);line-height:1.22}
+.nazwa i{font-style:normal;font-size:12.500px;line-height:1.35;color:#D9D4CA}
+.filar:hover,.filar:focus-visible{border-color:var(--zloto)}
+.dol{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;font-size:13px;color:var(--tekst3)}
+.dol button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-weight:600;font-size:14px;color:var(--tekst)}
+.dol button:hover{color:var(--zloto-j)}
+.dol svg{width:16px;height:16px;color:var(--zloto)}
+.dol .drobne{flex-basis:100%;margin:0!important}
+@media (max-width:859px) and (max-height:640px){.nazwa i{display:none}.start{gap:7px}.filary{gap:8px}}
+@media (max-width:859px) and (orientation:landscape){.filary{grid-template:1fr/repeat(4,1fr)}.nazwa i{display:none}.pytanie{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.pytanie h1{font-size:22px}.start{padding-top:56px}}
+@media (min-width:860px){
+.start{gap:26px;padding:104px clamp(32px,5vw,88px) 20px;max-width:1500px;margin:0 auto}
+.pytanie{text-align:center}.pytanie h1{font-size:clamp(36px,3.6vw,56px)}
+.zegar{margin-top:12px;font-size:16px}.zegar b{font-size:27px;margin-right:5px}
+.filary{grid-template:minmax(0,620px)/repeat(4,minmax(0,350px));justify-content:center;align-content:center;gap:20px}
+.filar{border-radius:20px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.filar:hover,.filar:focus-visible{transform:translateY(-8px)}
+.filar .rok{left:20px;top:17px}.filar .rok b{font-size:44px}.filar .rok i{font-size:17px}
+.nazwa{left:20px;right:16px;bottom:20px;gap:9px}.nazwa b,.filar[data-film=firma] .nazwa b{font-size:clamp(20px,1.75vw,26px)}.nazwa i{font-size:15px;line-height:1.4}
+.dol{justify-content:center;gap:0 28px}.dol .drobne{flex-basis:auto}
+}
+@media (min-width:860px) and (max-height:760px){.start{padding-top:84px;gap:16px}.pytanie h1{font-size:34px}.nazwa i{font-size:13.500px}}
 </style>
 </head>
 <body class="krok1">
@@ -78,8 +112,12 @@ h2:focus{outline:none}
     <a class="marka" id="marka" href="#/"></a>
     <div class="prawa"><a class="menu" id="menu" href="#/o-projekcie"></a><div class="jezyki" id="jezyki" role="group" aria-label="Język / Sprache" hidden><button id="j-pl" lang="pl" aria-label="Polski">PL</button><button id="j-de" lang="de" aria-label="Deutsch">DE</button></div></div>
   </div>
-  <div class="wstep" id="wstep"><h1 id="h1"></h1><p id="pod"></p><div class="zegar" id="zegar" role="timer" aria-live="off"><b id="z-ile"></b><span id="z-co"></span></div></div>
 </header>
+<section class="start" id="start" aria-labelledby="h1">
+  <div class="pytanie"><h1 id="h1"></h1><p class="zegar" id="zegar" role="timer" aria-live="off"><b id="z-ile"></b> <span id="z-co"></span></p></div>
+  <div class="filary" id="filary"></div>
+  <div class="dol" id="dol"></div>
+</section>
 <style>
 .panel{position:fixed;inset:auto 0 0;z-index:4;max-height:86vh;max-height:86svh;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,19,27,.96);border-top:1px solid var(--linia);border-radius:18px 18px 0 0}
 .panel h2{font-size:24px;line-height:1.12}
@@ -106,13 +144,8 @@ h2:focus{outline:none}
 .podp li:last-child button{border-bottom:0}
 .podp button:hover,.podp button:focus-visible{background:#1a2330}
 .podp b{font-weight:600}.podp span{flex:none;max-width:56%;text-align:right;font-size:13.500px;color:var(--tekst3)}
-.filmy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.film{position:relative;height:120px;height:clamp(104px,17svh,168px);padding:0;border:1px solid var(--linia);border-radius:12px;overflow:hidden;background:#0d131b;text-align:left}
-.film video,.okno video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.film::after,.okno::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(8,12,17,.92))}
-.film b{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;font-weight:600;font-size:16px;line-height:1.2}
-.film:hover{border-color:var(--zloto)}
 .okno{position:relative;height:180px;height:clamp(140px,25svh,250px);margin:-16px -16px 14px;overflow:hidden;border-radius:18px 18px 0 0}
+.okno .rok{left:auto;right:16px;top:14px;justify-items:end}
 .okno .wstecz{position:absolute;z-index:2;left:14px;top:14px;background:rgba(10,15,20,.78)}
 .okno h2{position:absolute;z-index:1;left:16px;right:16px;bottom:10px}
 .odmiana{display:flex;margin-top:12px;border:1px solid var(--linia);border-radius:12px;overflow:hidden}
@@ -134,20 +167,16 @@ h2:focus{outline:none}
 .licznik b{font:600 32px/1 var(--waski);font-variant-numeric:tabular-nums lining-nums}
 .licznik span{font-size:12px;color:var(--tekst3)}
 /* pisanie na telefonie: pole na górze ekranu, podpowiedzi nad klawiaturą */
-@media (max-width:859px){.pisze .panel{inset:0 0 auto;padding-top:calc(12px + env(safe-area-inset-top));border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--linia)}.pisze .gora,.pisze.krok1 .lista,.pisze.krok1 .kraje,.pisze.krok1 .drugi,.pisze.krok1 .drobne{display:none}.pisze .okno{height:76px;margin-top:calc(-12px - env(safe-area-inset-top))}.pisze .okno h2{left:70px}.pisze.krok3 .opisf,.pisze.krok3 .wkrotce,.pisze.krok3 .drugi{display:none}}
-@media (max-height:660px){.wstep h1{font-size:23px}.wstep p{font-size:14.500px}.zegar b{font-size:26px}.film{height:92px}}
-@media (max-height:600px) and (max-width:859px){.wstep p{display:none}}
+@media (max-width:859px){.pisze .panel{inset:0 0 auto;padding-top:calc(12px + env(safe-area-inset-top));border-radius:0 0 18px 18px;border-top:0;border-bottom:1px solid var(--linia)}.pisze .gora,.pisze .opisf{display:none}.pisze .okno{height:64px;margin-top:-12px}.pisze .okno h2{left:72px;bottom:17px;font-size:20px}.pisze .okno .wstecz{top:10px}.pisze .okno .rok{display:none}.krok2 .okno{height:auto;margin:0;overflow:visible;border-radius:0}.krok2 .okno video,.krok2 .okno .rok,.krok2 .okno::after{display:none}.krok2 .okno .wstecz,.krok2 .okno h2{position:static}.krok2 .okno{display:flex;align-items:center;gap:12px}}
 @media (min-width:860px){
 .gora{padding:22px 32px 0}.marka img{height:28px}.marka .de{font-size:22px}.marka .de img{height:32px}
-.wstep{margin-top:26px;max-width:400px}.wstep h1{font-size:42px}.wstep p{font-size:17px}.zegar{margin-top:14px}.zegar b{font-size:42px}.zegar span{font-size:15px}
 .panel{inset:auto auto 32px 32px;width:400px;max-height:calc(100svh - 120px);border:1px solid var(--linia);border-radius:18px;padding:18px}
-.okno{margin:-18px -18px 14px;height:220px}.film{height:140px}
-.krok1 .panel{bottom:auto;top:var(--pod,340px)}
+.okno{margin:-18px -18px 14px;height:250px}
 }
-@media (min-width:860px) and (max-height:700px){.wstep{margin-top:10px}.wstep h1{font-size:32px}.zegar b{font-size:34px}.film{height:112px}.okno{height:160px}}
+@media (min-width:860px) and (max-height:700px){.okno{height:160px}}
 </style>
 <main class="panel" id="panel"></main>
-<noscript><p style="position:fixed;z-index:9;left:16px;right:16px;top:40%;margin:0">Czasomapa: filmy 3D o historii miejscowości, budynków, gmin i ludzi. Zamówienia ruszają 1 lutego 2027 r. Mapa wymaga włączonego JavaScriptu.</p></noscript>
+<noscript><p style="position:fixed;z-index:9;left:16px;right:16px;top:40%;margin:0">Czasomapa: filmy 3D o historii budynków, miejscowości, firm, instytucji i gmin. Zamówienia ruszają 1 lutego 2027 r. Mapa wymaga włączonego JavaScriptu.</p></noscript>
 <style>
 dialog{color:var(--tekst);border:0;padding:0;background:none;max-width:none;max-height:none}
 dialog::backdrop{background:rgba(5,8,12,.95)}
@@ -191,20 +220,23 @@ dialog::backdrop{background:rgba(5,8,12,.95)}
 <dialog class="arkusz" id="newsletter" aria-labelledby="nl-tytul"></dialog>
 <script>
 {
-// strona startowa Czasomapy (od 27 XII 2026): mapa → rodzaj filmu → miejsce; budowana z jednego źródła dla czasomapa.pl i wersji niemieckiej
+// strona startowa Czasomapy: pytanie i cztery filary → mapa, Polska albo Niemcy → formularz → miejsce (układ właściciela z 29 XII 2026); z jednego źródła dla czasomapa.pl i wersji niemieckiej
 const JEZYKI=['pl'],INNY={de:'https://ortszeitreise.de/'},DANE='dane/',START=Date.UTC(2027,0,31,23,0,0);      // 1 II 2027, 0:00 czasu polskiego (UTC+1)
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),dwie=n=>String(n).padStart(2,'0'),spokoj=matchMedia('(prefers-reduced-motion:reduce)');
 const T={
-pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:'Czasomapa',start:'Czasomapa – strona główna',stopka:'',strona:'Czasomapa – film o\u00a0historii Twojej miejscowości',menu:'O\u00a0projekcie',h1:'Wskaż miejsce, a\u00a0cofniemy czas',pod:'Film 3D o\u00a0miejscowości, budynku, gminie albo jednej osobie.',
- pl:'Polska',de:'Niemcy',ile:n=>n.toLocaleString('pl-PL')+' miejscowości',wkrotce:'wkrótce',szukaj:'Miejscowość, dzielnica albo gmina',lista:'Wybierz województwo z\u00a0listy',zwiastun:'Obejrzyj zwiastun',zwKrotko:'Zwiastun',
- pyt:'O\u00a0czym ma być film?',f:{miejscowosc:'Miejscowość lub\u00a0dzielnica',budynek:'Budynek lub\u00a0firma',gmina:'Gmina',zyciorys:'Życiorys'},
+pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:'Czasomapa',start:'Czasomapa – strona główna',stopka:'',strona:'Czasomapa – jaką historię chcesz zobaczyć?',menu:'O\u00a0projekcie',h1:'Jaką historię chcesz zobaczyć?',
+ pl:'Polska',de:'Niemcy',ile:n=>n.toLocaleString('pl-PL')+' miejscowości',krajDe:'zaczynamy od\u00a0Nadrenii Północnej-Westfalii',ktory:'Polska czy Niemcy?',zwiastun:'Obejrzyj zwiastun',zwKrotko:'Zwiastun',
+ f:{budynek:'Twój budynek',miejscowosc:'Twoja miejscowość',firma:'Twoja firma / Twoja instytucja',gmina:'Twoja gmina',zyciorys:'Historia życia'},
+ fi:{budynek:'Twój<br>budynek',miejscowosc:'Twoja<br>miejscowość',firma:'Twoja firma<br>Twoja instytucja',gmina:'Twoja<br>gmina'},
+ k:{budynek:'Co było w\u00a0tym miejscu, zanim stanął, i\u00a0co działo się dookoła.',miejscowosc:'Od pierwszej wzmianki do\u00a0dziś.',firma:'Od pierwszej siedziby do\u00a0dziś.',gmina:'Wszystkie miejscowości w\u00a0jednym filmie.'},
  o:{miejscowosc:'Od pierwszej wzmianki do\u00a0dziś. Domy, drogi i\u00a0lasy zmieniają się na\u00a0makiecie 3D, a\u00a0wydarzenia dzieją się tam, gdzie naprawdę były.',
   budynek:'Jedno miejsce przez cały film: co było tu wcześniej, kiedy stanął budynek i\u00a0co działo się dookoła.',firma:'Od pierwszej siedziby do\u00a0dziś. Dla zakładów, szkół, straży, parafii i\u00a0muzeów: na jubileusz, stronę internetową albo wystawę.',
   gmina:'Wszystkie miejscowości gminy w\u00a0jednym filmie. Kamera przelatuje od\u00a0wsi do\u00a0wsi, a\u00a0liczniki pokazują całą gminę.',
   zyciorys:'Droga jednej osoby na\u00a0prawdziwych mapach: dom, szkoła, praca, podróże. Wystarczy kilka stron wspomnień.'},
- budynek:'Budynek',firma:'Firma lub instytucja',p:{miejscowosc:'Miejscowość lub dzielnica',budynek:'Miejscowość',gmina:'Gmina',zyciorys:'Miejsce urodzenia'},adres:'Ulica i\u00a0numer',adresP:'na przykład Zielona 7',nazwa:'Nazwa firmy lub instytucji',osoba:'Imię i\u00a0nazwisko',
- dalej:'Pokaż na\u00a0mapie',zmien:'Zmień wybór',gm:'gmina ',pw:'powiat ',dz:'dzielnica, ',wstecz:'Wróć',brak:'Nie ma takiej nazwy w\u00a0tym regionie.',bud:'Tę część mapy dopiero budujemy.',film:'Film: ',
- kiedy:'Zamówienia ruszają 1\u00a0lutego 2027',pozniej:'Zamówienia na ten film uruchomimy wkrótce.',startuje:'do startu 1\u00a0lutego 2027',dziala:'Czasomapa już działa',odswiez:'Odśwież stronę',
+ p:{miejscowosc:'Miejscowość lub dzielnica',budynek:'Miejscowość',firma:'Miejscowość, w\u00a0której ma siedzibę',gmina:'Gmina',zyciorys:'Miejsce urodzenia'},adres:'Ulica i\u00a0numer',adresP:'na przykład Zielona 7, a\u00a0bez ulic: 28',nazwa:'Nazwa firmy lub instytucji',osoba:'Imię i\u00a0nazwisko',
+ dalej:'Pokaż na\u00a0mapie',zmien:'Zmień wybór',gm:'gmina ',pw:'powiat ',dz:'dzielnica, ',wstecz:'Wróć',brak:'Nie ma takiej nazwy na\u00a0liście.',uzyj:'użyj tej nazwy',film:'Film: ',
+ wybor:'Dostaniesz propozycję wydarzeń i\u00a0ich pełną listę. Sam wybierzesz, co ma być w\u00a0filmie.',
+ kiedy:'Zamówienia ruszają 1\u00a0lutego 2027',landPozniej:'Niemcy dołączają land po landzie. Zaczynamy od\u00a0Nadrenii Północnej-Westfalii.',startuje:'do startu 1\u00a0lutego 2027',dziala:'Czasomapa już działa',odswiez:'Odśwież stronę',
  dni:n=>n===1?'dzień':'dni',j:['godz.','min','sek.'],mapy:'Mapy: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>',
  muzWl:'Włącz muzykę',muzWyl:'Wyłącz muzykę',dzwWl:'Włącz dźwięk',dzwWyl:'Wyłącz dźwięk',stop:'Zatrzymaj film',graj:'Odtwórz film',pelny:'Film na pełnym ekranie',zamknij:'Zamknij',powiadom:'Powiadom mnie o\u00a0starcie',
  podpisy:{miejscowosc:'W\u00a0zwiastunie: Braniewo, Lanckorona, Mysiadło, Frombork, Łagów, Tykocin, Rowy, Chochołów, Krzeszów, Chałupy, Płock i\u00a0Toruń',biznes:'W\u00a0zwiastunie: Petrochemia Płock i\u00a0Uniwersytet Mikołaja Kopernika – filmy pokazowe z\u00a0publicznych źródeł, bez udziału ORLEN i\u00a0UMK',zyciorys:'W\u00a0zwiastunie: próbny film-życiorys o\u00a0fikcyjnej postaci – Halina Brzozowska, ur.\u00a01934'},
@@ -214,42 +246,48 @@ pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:
 <p class="podpisany"><strong>dr inż. Igor Betkier</strong><br>adiunkt na Wydziale Inżynierii Lądowej i\u00a0Geodezji WAT, stypendysta ministra dla wybitnych młodych naukowców</p>
 <h3>Czym jest Czasomapa</h3><p><strong>Czasomapa</strong> zamienia historię miejsca w\u00a0krótki film. Makieta 3D rośnie od\u00a0dawnej osady do\u00a0dzisiejszej zabudowy, a\u00a0na ekranie pojawiają się wydarzenia, liczby mieszkańców i\u00a0nazwy państw z\u00a0kolejnych epok.</p>
 <h3>Jak powstaje film</h3><ol><li><strong>Makieta</strong>: budynki, drogi, lasy i\u00a0wody z\u00a0OpenStreetMap. Kiedy pojawiły się w\u00a0okolicy, odtwarzamy z\u00a0dawnych map i\u00a0ze źródeł.</li><li><strong>Dawne mapy</strong>: stan sprzed wojny według map Wojskowego Instytutu Geograficznego (WIG), dopasowanych do\u00a0dzisiejszych dróg.</li><li><strong>Wydarzenia</strong>: wyszukuje je i\u00a0streszcza narzędzie sztucznej inteligencji: w\u00a0słownikach historycznych, archiwach, na stronach gmin i\u00a0parafii i\u00a0w\u00a0spisach ludności.</li><li><strong>Źródła</strong>: każda liczba i\u00a0data w\u00a0filmie ma źródło na planszy końcowej. Czego źródła nie podają, oznaczamy jako rekonstrukcję.</li></ol>
-<h3>Dane i\u00a0licencje</h3><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z\u00a0bibliotek cyfrowych RCIN i\u00a0Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i\u00a0Państwowy Rejestr Nazw Geograficznych (GUGiK).</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul><p class="drobne">©\u00a02026 Czasomapa</p>`]},
+<h3>Dane i\u00a0licencje</h3><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z\u00a0bibliotek cyfrowych RCIN i\u00a0Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i\u00a0Państwowy Rejestr Nazw Geograficznych (GUGiK). Nadrenia Północna-Westfalia: ©\u00a0BKG\u00a0(2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> (dane zmienione), <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_gn250.pdf">źródła danych</a>, i\u00a0OpenStreetMap (ODbL). Reszta Niemiec: GeoNames, CC\u00a0BY\u00a04.0.</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul><p class="drobne">©\u00a02026 Czasomapa</p>`]},
 };
-const FILMY=['miejscowosc','budynek','gmina','zyciorys'],waski=matchMedia('(max-width:859px)');
-const S0={lang:JEZYKI[0],kraj:'pl',region:null,film:null,odm:'budynek',miejsce:null,q:'',extra:'',krok:1,gl:0};
+const FILARY=['budynek','miejscowosc','firma','gmina'],waski=matchMedia('(max-width:859px)');
+// pętle: rok (i adres) nad obrazem pokazuje strona z chwili filmu, z tych samych danych co render (klipy/*.json). lata [[sekunda, rok], …] – rok biegnie;
+// adresy [[sekunda, rok, adres po polsku, po niemiecku], …] – co 2 s inne miejsce i epoka
+const KLIPY={"budynek":{"adresy":[[0,1290,"Rybacka 4","Fischergasse 4"],[2,1420,"Kościelna 1","Kirchplatz 1"],[4,1565,"Rynek 12","Am Markt 12"],[6,1650,"Mostowa 6","Brückenstraße 6"],[8,1731,"Młyńska 2","Mühlenweg 2"],[10,1794,"Sadowa 8","Obstgarten 8"],[12,1840,"Wiejska 6","Dorfstraße 6"],[14,1875,"Kolejowa 3","Bahnhofstraße 3"],[16,1905,"Ratuszowa 9","Rathausplatz 9"],[18,1929,"Szkolna 5","Schulstraße 5"],[20,1945,"Zielona 7","Grüner Weg 7"],[22,1958,"Nowa 8","Neue Straße 8"],[24,1978,"Osiedlowa 14","Siedlungsstraße 14"],[26,2004,"Słoneczna 21","Sonnenweg 21"],[28,2026,"Lipowa 5","Lindenstraße 5"]],"plakat":20.5},"dzialka":{"lata":[[0,1700],[1.5,1870],[2.6,1937],[3.3,1939.5],[4.1,1944.9],[4.8,1945.8],[6.6,1992],[7.6,2026.4],[8.6,2026.9]],"plakat":5.0},"firma":{"lata":[[0,1880],[7.4,2026],[8.6,2026]],"plakat":7.9},"gmina":{"lata":[[0,1730],[1.5,1830],[3.2,1900],[5.0,1950],[6.6,1980],[8.6,2026.4],[10.0,2026.9]],"plakat":9.2},"miejscowosc":{"lata":[[0,1350],[1.4,1600],[2.6,1780],[3.8,1880],[4.8,1938],[6.2,1985],[7.6,2026.4],[8.6,2026.9]],"plakat":7.8}};
+const S0={lang:JEZYKI[0],kraj:null,region:null,film:null,miejsce:null,q:'',extra:'',krok:1,gl:0};
 let S={...S0};
-let M=null,G=null,N=null,X=null,Y=null,R=null,GI=null,K=null,PR=null,ND=null,DX=null,DY=null;
+let M=null,ND=null;
+const Z={};                                                   // kraj → miejscowości {N,PR,X,Y,R,GI,K} i gminy {G}
 const lad=$('lad'),pkt=$('pkt'),cl=lad.getContext('2d'),cp=pkt.getContext('2d');
 let V=null,cel=null,ruch=0,D=1,W=0,H=0,obraz=null,buf=null,start=performance.now(),nad=-1,poStarcie=false,NL=null;
 const t=()=>T[S.lang],fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ß/g,'ss');
 
 // ---------------------------------------------------------------- dane
 async function wiersze(p,od=1){const o=await fetch(DANE+p);if(!o.ok)throw Error(p);return(await o.text()).split('\n').slice(od)}
+async function kraj(k,pm,pg){
+ const[g,m]=await Promise.all([wiersze(pg),wiersze(pm)]),l=m.length,z={N:Array(l),PR:Array(l),X:new Float32Array(l),Y:new Float32Array(l),R:new Uint8Array(l),GI:new Int16Array(l),K:new Uint8Array(l),G:g.map(w=>w.split(';'))};
+ for(let i=0;i<l;i++){const a=m[i].split(';');z.R[i]=+a[0];z.N[i]=a[1];z.X[i]=+a[2];z.Y[i]=+a[3];z.GI[i]=+a[4];z.K[i]=+a[5];z.PR[i]=fold(a[1])}
+ Z[k]=z;if(S.miejsce&&S.krok===4)S.obok=obokMiejsca(S.miejsce);if(S.krok===2||S.krok===3&&!S.q)panel();if(S.q)podpowiedzi();rys()}
 async function dane(){
  M=await(await fetch(DANE+'mapa.json')).json();
  for(const r of M.regiony)r.p=new Path2D(r.d);
  rozmiar();panel();skocz();rys();
- if(M.regiony.some(r=>r.kraj==='de'))wiersze('niemcy.txt').then(n=>{const x=new Float32Array(n.length),y=new Float32Array(n.length);n.forEach((w,i)=>{const a=w.split(';');x[i]=+a[0];y[i]=+a[1]});DX=x;DY=y;rys()}).catch(()=>{});
- const[g,m]=await Promise.all([wiersze('gminy.txt'),wiersze('miejscowosci.txt')]),l=m.length;
- G=g.map(w=>w.split(';'));
- const n=Array(l);PR=Array(l);X=new Float32Array(l);Y=new Float32Array(l);R=new Uint8Array(l);GI=new Uint16Array(l);K=new Uint8Array(l);
- for(let i=0;i<l;i++){const a=m[i].split(';');R[i]=+a[0];n[i]=a[1];X[i]=+a[2];Y[i]=+a[3];GI[i]=+a[4];K[i]=+a[5];PR[i]=fold(a[1])}
- N=n;start=performance.now();petla();if(S.miejsce&&S.krok===4)S.obok=obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i);if(S.q)podpowiedzi();nazwyNiem()}
+ await kraj('pl','miejscowosci.txt','gminy.txt');start=performance.now();if(S.krok>1)petla();nazwyNiem();
+ await kraj('de','miejsca_de.txt','gminy_de.txt')}
 function nazwyNiem(){if(S.lang==='de'&&!ND&&JEZYKI.includes('de')){ND=[];wiersze('nazwy_de.txt',0).then(n=>{ND=n.map(w=>w?w.split('|').map(q=>[q,fold(q)]):null);if(S.q&&S.krok!==4)podpowiedzi()}).catch(()=>{})}}
 
 // ---------------------------------------------------------------- mapa
 function rozmiar(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of[lad,pkt]){c.width=Math.round(W*D);c.height=Math.round(H*D)}obraz=cp.createImageData(pkt.width,pkt.height);buf=new Uint32Array(obraz.data.buffer)}
+const wKraju=k=>M.regiony.filter(r=>r.kraj===k).map(r=>r.b);
 const suma=l=>[Math.min(...l.map(b=>b[0])),Math.min(...l.map(b=>b[1])),Math.max(...l.map(b=>b[2])),Math.max(...l.map(b=>b[3]))];
 function wolne(){ // część ekranu, której nie zasłania nagłówek ani panel
+ if(S.krok===1)return{x:0,y:0,w:W,h:H};
  const p=$('panel').getBoundingClientRect(),g=$('gora').getBoundingClientRect();
  if(W>=860)return{x:p.right+24,y:24,w:W-p.right-48,h:H-48};
  return{x:12,y:g.bottom+8,w:W-24,h:Math.max(90,p.top-g.bottom-16)}}
 function ramka(){
- if(S.miejsce&&S.krok===4){const[x,y]=S.miejsce.xy,r=S.film==='gmina'?170:120;return[x-r,y-r,x+r,y+r]}
- if(S.region!=null)return M.regiony[S.region].b;
- if(W>=860)return suma(M.regiony.map(r=>r.b));
- return suma(M.regiony.filter(r=>r.kraj===S.kraj).map(r=>r.b))}
+ if(S.krok===4&&S.miejsce&&S.miejsce.xy){const[x,y]=S.miejsce.xy,r=S.film==='gmina'?170:120;return[x-r,y-r,x+r,y+r]}
+ if(S.krok===3&&S.miejsce&&S.miejsce.xy){const b=M.regiony[S.miejsce.r].b,[x,y]=S.miejsce.xy,r=Math.max(b[2]-b[0],b[3]-b[1])*.32;return[x-r,y-r,x+r,y+r]}
+ if(S.region!=null&&S.krok>2)return M.regiony[S.region].b;
+ return S.kraj&&S.krok>2?suma(wKraju(S.kraj)):suma(M.regiony.map(r=>r.b))}
 function widok(){const o=wolne(),b=ramka(),k=Math.min(o.w/(b[2]-b[0]),o.h/(b[3]-b[1]))*.95;return{k,x:(b[0]+b[2])/2-(o.x+o.w/2-W/2)/k,y:(b[1]+b[3])/2-(o.y+o.h/2-H/2)/k}}
 function skocz(){V=widok();cel=null}
 function lec(){if(!M||document.body.classList.contains('pisze'))return;const z={...V},c=widok();if(spokoj.matches){V=c;rys();return}cel={z,c,t0:performance.now(),d:850};petla()}
@@ -258,37 +296,41 @@ function petla(){if(ruch)return;ruch=requestAnimationFrame(q=>{
  if(cel){let u=Math.min(1,Math.max(0,(q-cel.t0)/cel.d));const e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,k=Math.exp(Math.log(cel.z.k)+(Math.log(cel.c.k)-Math.log(cel.z.k))*e);
   const f=Math.abs(cel.c.k-cel.z.k)<1e-6?e:(1/cel.z.k-1/k)/(1/cel.z.k-1/cel.c.k);
   V={k,x:cel.z.x+(cel.c.x-cel.z.x)*f,y:cel.z.y+(cel.c.y-cel.z.y)*f};if(u<1)dalej=true;else{V=cel.c;cel=null}}
- if(X&&q-start<1500&&!spokoj.matches)dalej=true;
+ if(Z.pl&&q-start<1500&&!spokoj.matches)dalej=true;
  rys(q);if(dalej)petla()})}
 const kol=(r,g,b,a)=>(a<<24|b<<16|g<<8|r)>>>0;
+const nadKraj=()=>S.krok===2&&nad>=0?M.regiony[nad].kraj:null;
 function rys(q=performance.now()){
- if(!V)return;const w=pkt.width,h=pkt.height,k=V.k*D,ox=w/2-V.x*k,oy=h/2-V.y*k;
+ if(!V||S.krok===1&&Z.de&&rys.tlo)return;const w=pkt.width,h=pkt.height,k=V.k*D,ox=w/2-V.x*k,oy=h/2-V.y*k,nk=nadKraj();
  cl.setTransform(1,0,0,1,0,0);cl.clearRect(0,0,w,h);cl.setTransform(k,0,0,k,ox,oy);cl.lineJoin='round';
- M.regiony.forEach((r,i)=>{cl.fillStyle=i===S.region?'#1c2532':i===nad?'#192230':r.kraj==='pl'?'#121a25':'#0f161f';cl.fill(r.p,'evenodd');cl.lineWidth=1.1*D/k;cl.strokeStyle=r.kraj==='pl'?'#344155':'#273244';cl.stroke(r.p)});
- for(const i of[nad,S.region])if(i!=null&&i>=0){cl.lineWidth=(i===S.region?2:1.5)*D/k;cl.strokeStyle='#D6B579';cl.stroke(M.regiony[i].p)}
+ const wlacz=r=>S.krok<3||r.kraj===S.kraj;
+ M.regiony.forEach((r,i)=>{const n=nk?r.kraj===nk:i===nad;cl.fillStyle=i===S.region?'#1c2532':n?'#1b2533':wlacz(r)?'#121a25':'#0e141c';cl.fill(r.p,'evenodd');cl.lineWidth=1.1*D/k;cl.strokeStyle=nk===r.kraj?'#8f7d58':wlacz(r)?'#344155':'#1e2836';cl.stroke(r.p)});
+ for(const i of[S.krok===3?nad:-1,S.region])if(i!=null&&i>=0){cl.lineWidth=(i===S.region?2:1.5)*D/k;cl.strokeStyle='#D6B579';cl.stroke(M.regiony[i].p)}
  buf.fill(0);
- if(DX){const c=kol(118,142,178,150);for(let i=0;i<DX.length;i++){const x=DX[i]*k+ox|0,y=DY[i]*k+oy|0;if(x<1||y<1||x>=w-1||y>=h-1)continue;const j=y*w+x;buf[j]=c;if(D>1)buf[j+1]=c}}
- if(X){const wy=spokoj.matches?2:(q-start)/1100,lewo=6500,sz=9500,wyb=S.region,s=V.k>.5?3:V.k>.1?2:V.k>.055?1:0;
-  const jasny=[kol(214,181,121,205),kol(226,198,142,225),kol(255,232,180,255)],ciemny=[kol(150,130,95,75),kol(150,130,95,85),kol(190,165,120,110)],mg=kol(214,181,121,95);
+ const wy=spokoj.matches?2:(q-start)/1100,s=V.k>.5?3:V.k>.1?2:V.k>.055?1:0;
+ const jasny=[kol(214,181,121,205),kol(226,198,142,225),kol(255,232,180,255)],ciemny=[kol(150,130,95,55),kol(150,130,95,65),kol(190,165,120,90)],mg=kol(214,181,121,95);
+ for(const kr of['pl','de']){const z=Z[kr];if(!z)continue;const{X,Y,R,K}=z,wk=S.krok<3||kr===S.kraj;
   for(let i=0;i<X.length;i++){
-   if(wy<1.35&&(X[i]-lewo)/sz>wy)continue;
+   if(wy<1.35&&X[i]/16000>wy)continue;
    const x=X[i]*k+ox|0,y=Y[i]*k+oy|0;if(x<6||y<6||x>=w-6||y>=h-6)continue;
-   const j=y*w+x,wl=wyb==null||R[i]===wyb,c=(wl?jasny:ciemny)[K[i]];
+   const j=y*w+x,wl=wk&&(S.region==null||R[i]===S.region),c=(wl?jasny:ciemny)[K[i]];
    buf[j]=c;
    if(!wl){if(s)buf[j+1]=c;continue}
-   if(K[i]===2||s){const e=(K[i]===2?1:0)+(s>1?s-1:0);for(let a=-e;a<=e+(s?1:0);a++)for(let b=-e;b<=e+(s?1:0);b++)if(a*a+b*b<=e*e+2)buf[j+a*w+b]=c}
+   if(K[i]===2&&(kr==='pl'||s)||s){const e=(K[i]===2?1:0)+(s>1?s-1:0);for(let a=-e;a<=e+(s?1:0);a++)for(let b=-e;b<=e+(s?1:0);b++)if(a*a+b*b<=e*e+2)buf[j+a*w+b]=c}
    else if(D>1&&!buf[j+1])buf[j+1]=mg}}
- cp.putImageData(obraz,0,0);napisy(k,ox,oy);
- const p=$('pinezka');if(S.miejsce&&S.krok>1){p.hidden=false;p.style.transform=`translate(${(S.miejsce.xy[0]*k+ox)/D}px,${(S.miejsce.xy[1]*k+oy)/D}px)`}else p.hidden=true}
+ cp.putImageData(obraz,0,0);if(S.krok>1)napisy(k,ox,oy);rys.tlo=S.krok===1;
+ const p=$('pinezka');if(S.miejsce&&S.miejsce.xy&&S.krok>2){p.hidden=false;p.style.transform=`translate(${(S.miejsce.xy[0]*k+ox)/D}px,${(S.miejsce.xy[1]*k+oy)/D}px)`}else p.hidden=true}
 function napisy(k,ox,oy){
  const zaj=[],pisz=(s,x,y,r,kolor,waga)=>{cp.font=`${waga} ${r*D}px Montserrat,sans-serif`;const sz=cp.measureText(s).width/2+5*D,wy=r*.75*D,b=[x-sz,y-wy,x+sz,y+wy];
   if(b[0]<4||b[2]>pkt.width-4||zaj.some(z=>b[0]<z[2]&&b[2]>z[0]&&b[1]<z[3]&&b[3]>z[1]))return;zaj.push(b);cp.textAlign='center';cp.textBaseline='middle';cp.lineWidth=3.5*D;cp.strokeStyle='rgba(10,15,20,.88)';cp.strokeText(s,x,y);cp.fillStyle=kolor;cp.fillText(s,x,y)};
  cp.lineJoin='round';const nz=r=>r[S.lang]||r.pl;
- if(S.miejsce&&S.krok>1){const[mx,my]=S.miejsce.xy,px=mx*k+ox,py=my*k+oy;zaj.push([px-19*D,py-44*D,px+19*D,py+2*D]);pisz(S.miejsce.n,px,py+17*D,16,'#FFF6E0',600);if(S.krok===4){for(const i of S.obok||[])pisz(N[i],X[i]*k+ox,Y[i]*k+oy-12*D,13,'#C9C3B8',400);return}}
+ if(S.krok===2){const nk=nadKraj();for(const kr of['pl','de']){const b=suma(wKraju(kr));pisz(t()[kr],(b[0]+b[2])/2*k+ox,(b[1]+b[3])/2*k+oy,W>=860?26:17,nk===kr?'#FFF6E0':'#EFE7D6',600)}return}
+ if(S.miejsce&&S.miejsce.xy){const[mx,my]=S.miejsce.xy,px=mx*k+ox,py=my*k+oy;zaj.push([px-19*D,py-44*D,px+19*D,py+2*D]);pisz(S.miejsce.n,px,py+17*D,16,'#FFF6E0',600);
+  if(S.krok===4){const z=Z[S.kraj];for(const i of S.obok||[])pisz(z.N[i],z.X[i]*k+ox,z.Y[i]*k+oy-12*D,13,'#C9C3B8',400);return}}
  if(S.region!=null){for(const[n,x,y]of M.regiony[S.region].miasta||[])pisz(n,x*k+ox,y*k+oy-13*D,14,'#FFF6E0',600);return}
  if(nad>=0){const r=M.regiony[nad];pisz(nz(r),r.c[0]*k+ox,r.c[1]*k+oy,15,'#FFF6E0',600)}
- else{const px=W>=860?13:11,pole=r=>(r.b[2]-r.b[0])*(r.b[3]-r.b[1]);cp.font=`600 ${px*D}px Montserrat,sans-serif`;
-  for(const r of[...M.regiony].filter(r=>r.kraj===S.kraj||W>=860).sort((a,b)=>pole(b)-pole(a))){const s=nz(r);cp.font=`600 ${px*D}px Montserrat,sans-serif`;if((r.b[2]-r.b[0])*k>cp.measureText(s).width*.72)pisz(s,r.c[0]*k+ox,r.c[1]*k+oy,px,r.kraj==='pl'?'#E9E3D6':'#93A0B4',600)}}}
+ const px=W>=860?13:11,pole=r=>(r.b[2]-r.b[0])*(r.b[3]-r.b[1]);
+ for(const r of M.regiony.filter(r=>r.kraj===S.kraj).sort((a,b)=>pole(b)-pole(a))){const s=nz(r);cp.font=`600 ${px*D}px Montserrat,sans-serif`;if((r.b[2]-r.b[0])*k>cp.measureText(s).width*.72)pisz(s,r.c[0]*k+ox,r.c[1]*k+oy,px,'#E9E3D6',600)}}
 function trafiony(e){if(!V)return-1;const k=V.k*D,x=(e.clientX*D-(pkt.width/2-V.x*k))/k,y=(e.clientY*D-(pkt.height/2-V.y*k))/k;cl.setTransform(1,0,0,1,0,0);return M.regiony.findIndex(r=>cl.isPointInPath(r.p,x,y,'evenodd'))}
 
 // ---------------------------------------------------------------- panel
@@ -296,65 +338,78 @@ const ik=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const STRZ='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const GRAJ='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.860l10.200-6.500a1 1 0 0 0 0-1.720L9.500 4.640A1 1 0 0 0 8 5.500z"/></svg>',PAUZA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 const klip=f=>`<video src="klipy/${f}.mp4" poster="klipy/${f}.jpg" muted playsinline loop ${spokoj.matches?'':'autoplay'} preload="auto" tabindex="-1" aria-hidden="true"></video>`;
-const zwiastunFilmu=()=>S.film==='zyciorys'?'zyciorys':S.film==='budynek'?(S.odm==='firma'?'biznes':null):S.film==='gmina'?null:'miejscowosc';
+const chwila=(f,s)=>{const k=KLIPY[f];if(!k)return null;if(k.adresy){let a=k.adresy[0];for(const q of k.adresy)if(s>=q[0]-.02)a=q;return[a[1],a[S.lang==='de'?3:2]]}
+ const l=k.lata;for(let i=1;i<l.length;i++)if(s<l[i][0]){const[a,x]=l[i-1],[b,y]=l[i];return[Math.floor(x+(y-x)*(s-a)/(b-a)),'']}return[Math.floor(l[l.length-1][1]),'']};
+const metka=f=>{const q=chwila(f,KLIPY[f]?.plakat||0);return q?`<span class="rok" aria-hidden="true"><b>${q[0]}</b><i>${q[1]}</i></span>`:''};
+const zwiastunFilmu=()=>({zyciorys:'zyciorys',firma:'biznes',miejscowosc:'miejscowosc'})[S.film]||null;
 const pokaz=(p,krotko)=>p?`<button class="drugi" id="zwiastun" data-zw="${p}">${GRAJ}${krotko?t().zwKrotko:t().zwiastun}</button>`:'';
 const licznik=()=>S.lang!=='pl'||poStarcie?`<p class="wkrotce">${poStarcie?t().dziala:t().kiedy}</p>`:`<p class="wkrotce">${t().kiedy}</p><div class="licznik" role="timer" aria-live="off"><div><b id="l-0"></b><span id="e-0"></span></div>${t().j.map((e,i)=>`<div><b id="l-${i+1}"></b><span>${e}</span></div>`).join('')}</div>`;
 const powiad=()=>NL?`<button class="drugi" id="b-nl">${t().powiadom}</button>`:'';
-function adres(){return S.krok>=3&&S.film==='zyciorys'?'#/zyciorys':S.krok>=3&&S.film==='budynek'&&S.odm==='firma'?'#/biznes':'#/'}     // te same adresy co w portalu usługi
+function adres(){return S.krok<2||!S.film?'#/':S.film==='firma'?'#/biznes':'#/'+S.film}     // „#/biznes” i „#/zyciorys” – te same adresy co w portalu usługi
 const migawka=()=>({...S,obok:null});
 function ustaw(z,hist='push'){
  const krok=S.krok;S={...S,...z};if(hist==='push')S.gl=(S.gl||0)+1;
  if(hist)try{history[hist+'State'](migawka(),'',location.pathname+location.search+adres())}catch(e){}
  odswiez(krok!==S.krok)}
-function odswiez(nowyKrok){document.body.classList.remove('pisze');naglowek();panel();if(nowyKrok){const h=$('panel').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}lec()}
+function odswiez(nowyKrok){nad=-1;document.body.classList.remove('pisze');naglowek();panel();if(S.krok===1){rys.tlo=false;if(M){skocz();rys()}return}if(nowyKrok){const h=$('panel').querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}lec()}
 function naglowek(){
- const q=t();document.documentElement.lang=S.lang;$('marka').innerHTML=q.marka;$('marka').setAttribute('aria-label',q.start);$('menu').textContent=q.menu;$('h1').textContent=q.h1;$('pod').textContent=q.pod;$('wstep').hidden=S.krok!==1;document.body.className='krok'+S.krok;
- document.title=S.krok>=3?q.f[S.film].replace(/\u00a0/g,' ')+' – '+q.firma_:q.strona;
- $('zegar').hidden=S.lang!=='pl';$('jezyki').hidden=JEZYKI.length<2&&!INNY;for(const l of['pl','de'])$('j-'+l).setAttribute('aria-pressed',S.lang===l);tik(true);
- $('panel').style.setProperty('--pod',Math.round($('gora').getBoundingClientRect().bottom+22)+'px')}
+ const q=t();document.documentElement.lang=S.lang;$('marka').innerHTML=q.marka;$('marka').setAttribute('aria-label',q.start);$('menu').textContent=q.menu;$('h1').textContent=q.h1;document.body.className='krok'+S.krok;
+ document.title=S.krok>1?q.f[S.film].replace(/\u00a0/g,' ')+' – '+q.firma_:q.strona;
+ $('zegar').hidden=S.lang!=='pl';$('jezyki').hidden=JEZYKI.length<2&&!INNY;for(const l of['pl','de'])$('j-'+l).setAttribute('aria-pressed',S.lang===l);tik(true)}
+// cztery filary: pętla wideo, rok, który biegnie razem z nią, i nazwa
+function filary(){
+ const q=t(),f=$('filary');if(f.dataset.lang!==S.lang){f.dataset.lang=S.lang;f.innerHTML=FILARY.map(k=>`<button class="filar" data-film="${k}" data-klip="${k}" aria-label="${q.f[k]}. ${q.k[k]}">${klip(k)}${metka(k)}<span class="nazwa"><b>${q.fi[k]}</b><i>${q.k[k]}</i></span></button>`).join('')}
+ $('dol').innerHTML=`<button type="button" data-zw="miejscowosc">${GRAJ}${q.zwiastun}</button><button type="button" data-film="zyciorys">${q.f.zyciorys}</button>${NL?`<button type="button" data-nl>${q.powiadom}</button>`:''}<span class="drobne"><span>${q.mapy}</span>${q.stopka}</span>`;
+ const gra=S.krok===1;for(const v of f.querySelectorAll('video'))if(gra&&!spokoj.matches){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}
+let zegarLat=0;
+function lataNaKlipach(){zegarLat=0;let sa=false;for(const b of document.querySelectorAll('[data-klip]')){const v=b.querySelector('video'),r=b.querySelector('.rok');if(!r||!v||v.offsetParent===null)continue;sa=true;if(v.paused||v.readyState<2)continue;
+  const[y,a]=chwila(b.dataset.klip,v.currentTime);if(r.firstChild.textContent!==String(y))r.firstChild.textContent=y;if(r.lastChild.textContent!==a)r.lastChild.textContent=a}
+ if(sa&&!spokoj.matches)zegarLat=requestAnimationFrame(lataNaKlipach)}
 function panel(){
- const q=t(),p=$('panel');if(!M){p.innerHTML='';return}
- const nz=r=>r[S.lang]||r.pl,r=S.region!=null?M.regiony[S.region]:null,wst=`<button class="wstecz" id="wstecz" aria-label="${q.wstecz}">${STRZ}</button>`,kraje=[...new Set(M.regiony.map(a=>a.kraj))].filter(k=>S.lang==='de'||k==='pl');
- if(S.krok===1){const ile=M.regiony.reduce((a,b)=>a+(b.ile||0),0),opcje=k=>M.regiony.map((a,i)=>[a,i]).filter(a=>a[0].kraj===k).sort((a,b)=>nz(a[0]).localeCompare(nz(b[0]),S.lang)).map(a=>`<option value="${a[1]}">${nz(a[0])}</option>`).join('');
-  p.innerHTML=`${kraje.length>1?`<div class="kraje">${kraje.map(k=>`<button class="kraj" data-kraj="${k}" aria-pressed="${S.kraj===k}"><b>${q[k]}</b><span>${k==='pl'?q.ile(ile):q.wkrotce}</span></button>`).join('')}</div>`:''}
-  <div class="pole"><input id="szukaj" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${q.szukaj}" aria-label="${q.szukaj}" value="${E(S.q)}"><ul class="podp" id="podp" hidden></ul></div>
-  <select class="lista" id="lista" aria-label="${q.lista}"><option value="">${q.lista}</option>${kraje.length>1?kraje.map(k=>`<optgroup label="${q[k]}">${opcje(k)}</optgroup>`).join(''):opcje('pl')}</select>
-  ${pokaz('miejscowosc')}${powiad()}<p class="drobne">${kraje.length>1?'':`<span>${q.ile(ile)}</span>`}<span>${q.mapy}</span>${q.stopka}</p>`}
- else if(S.krok===2&&r&&r.kraj==='de')p.innerHTML=`<div class="glowka">${wst}<div><h2>${nz(r)}</h2></div></div><p>${q.bud}</p>${pokaz('miejscowosc')}`;
- else if(S.krok===2)p.innerHTML=`<div class="glowka">${wst}<div><h2>${S.miejsce?E(S.miejsce.n):nz(r)}</h2><p>${S.miejsce&&G?gdzie(S.miejsce):q.ile(r.ile)}</p></div></div><p class="pyt">${q.pyt}</p><div class="filmy">${FILMY.map(f=>`<button class="film" data-film="${f}">${klip(f)}<b>${q.f[f]}</b></button>`).join('')}</div>`;
- else if(S.krok===3){const b=S.film==='budynek',o=b&&S.odm==='firma'?'firma':S.film;
-  p.innerHTML=`<div class="okno">${klip(S.film)}${wst}<h2>${q.f[S.film]}</h2></div>
-  ${b?`<div class="odmiana" role="group">${['budynek','firma'].map(k=>`<button data-odm="${k}" aria-pressed="${S.odm===k}">${q[k]}</button>`).join('')}</div>`:''}<p class="opisf">${q.o[o]}</p>
-  <div class="pole"><label for="szukaj">${q.p[S.film]}</label><input id="szukaj" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" value="${E(S.q)}"><ul class="podp" id="podp" hidden></ul></div>
-  ${b?`<div class="pole"><label for="extra">${S.odm==='firma'?q.nazwa:q.adres}</label><input id="extra" autocomplete="off" placeholder="${S.odm==='firma'?'':q.adresP}" value="${E(S.extra)}"></div>`:S.film==='zyciorys'?`<div class="pole"><label for="extra">${q.osoba}</label><input id="extra" autocomplete="off" value="${E(S.extra)}"></div>`:''}
-  <button class="glowny" id="dalej" ${S.miejsce?'':'disabled'}>${q.dalej}</button>${pokaz(zwiastunFilmu())}`}
- else if(S.krok===4){const m=S.miejsce,ty=S.film==='budynek'?q[S.odm]:q.f[S.film];
-  p.innerHTML=`<div class="glowka">${wst}<div><h2>${E(S.extra?S.extra:m.n)}</h2><p>${S.extra?E(m.n)+', ':''}${G?gdzie(m,S.film==='gmina'):''}</p></div></div>
-  <p>${q.film}<b>${ty}</b></p>${S.film==='miejscowosc'?licznik():`<p class="wkrotce">${q.pozniej}</p>`}${powiad()}${zwiastunFilmu()?`<div class="rzad">${pokaz(zwiastunFilmu(),1)}<button class="drugi" id="zmien">${q.zmien}</button></div>`:`<button class="drugi" id="zmien">${q.zmien}</button>`}`}
+ const q=t(),p=$('panel');filary();if(!zegarLat)zegarLat=requestAnimationFrame(lataNaKlipach);if(!M||S.krok===1){p.innerHTML='';return}
+ const wst=`<button class="wstecz" id="wstecz" aria-label="${q.wstecz}">${STRZ}</button>`,wOknie=S.film==='budynek'&&KLIPY.dzialka?'dzialka':S.film,okno=`<div class="okno" data-klip="${wOknie}">${klip(wOknie)}${metka(wOknie)}${wst}<h2>${q.f[S.film]}</h2></div>`;
+ if(S.krok===2){const o=k=>k==='de'?q.krajDe:q.krajPl||(Z.pl?q.ile(Z.pl.N.length):'');
+  p.innerHTML=`${okno}<p class="pyt">${q.ktory}</p><div class="kraje">${(S.lang==='de'?['de','pl']:['pl','de']).map(k=>`<button class="kraj" data-kraj="${k}"><b>${q[k]}</b><span>${o(k)}</span></button>`).join('')}</div>`}
+ else if(S.krok===3){const f=S.film,miejsce=`<div class="pole"><label for="szukaj">${q.p[f]}</label><input id="szukaj" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" value="${E(S.q)}"><ul class="podp" id="podp" hidden></ul></div>`,
+   dodatek=f==='budynek'||f==='firma'||f==='zyciorys'?`<div class="pole"><label for="extra">${f==='budynek'?q.adres:f==='firma'?q.nazwa:q.osoba}</label><input id="extra" autocomplete="off" placeholder="${f==='budynek'?q.adresP:''}" value="${E(S.extra)}"></div>`:'';
+  p.innerHTML=`${okno}<p class="opisf">${q.o[f]}</p>${f==='firma'?dodatek+miejsce:miejsce+dodatek}
+  <button class="glowny" id="dalej" ${gotowe()?'':'disabled'}>${q.dalej}</button>${pokaz(zwiastunFilmu())}`}
+ else{const m=S.miejsce,z=Z[S.kraj],inny=S.kraj==='de'&&M.regiony[m.r]?.id!=='DE-NW';
+  p.innerHTML=`<div class="glowka">${wst}<div><h2>${E(S.extra?S.extra:m.n)}</h2><p>${S.extra?E(m.n)+', ':''}${z&&m.xy?gdzie(m,S.film==='gmina'):q[S.kraj]}</p></div></div>
+  <p>${q.film}<b>${q.f[S.film]}</b></p>${S.film==='zyciorys'?'':`<p>${q.wybor}</p>`}${inny?`<p class="wkrotce">${q.landPozniej}</p>`:licznik()}${powiad()}${zwiastunFilmu()?`<div class="rzad">${pokaz(zwiastunFilmu(),1)}<button class="drugi" id="zmien">${q.zmien}</button></div>`:`<button class="drugi" id="zmien">${q.zmien}</button>`}`}
  p.scrollTop=0;tik(true)}
-function gdzie(m,gmina){const g=G[m.g];return(m.pl?t().heute+E(m.pl)+', ':'')+(gmina?'':t().gm+E(g[0])+', ')+t().pw+E(pwt(g[1]))}
+const gotowe=()=>!!S.miejsce&&(S.film==='miejscowosc'||S.film==='gmina'||S.extra.trim().length>0);
+function gdzie(m,gmina){const z=Z[S.kraj],g=z.G[m.g];if(!g)return E(M.regiony[m.r][S.lang]||M.regiony[m.r].pl);
+ const p=S.kraj==='de'?kreis(g[1]):t().pw+pwt(g[1]);return(m.pl?t().heute+E(m.pl)+', ':'')+(gmina||g[0]===m.n?'':t().gm+E(g[0])+', ')+E(S.kraj==='de'&&g[1]===g[0]?M.regiony[m.r][S.lang]||M.regiony[m.r].pl:p)}
+const kreis=n=>/kreis/i.test(n)?n:(S.lang==='de'?t().kr:t().pw)+n;           // nazwa niemieckiego powiatu zwykle ma już „Kreis” w sobie
 const pwt=n=>S.lang==='de'?n.charAt(0).toUpperCase()+n.slice(1):n;
 
 // ---------------------------------------------------------------- szukanie w rejestrze miejscowości
 function szukaj(w){
- const f=fold(w.trim()),out=[];if(!N||f.length<2)return out;const reg=S.region;
- if(S.film==='gmina'){G.forEach((g,i)=>{if((reg==null||+g[2]===reg)&&fold(g[0]).startsWith(f))out.push({gmina:i,w:fold(g[0])===f?0:1,n:g[0],o:t().pw+pwt(g[1])})});return out.sort((a,b)=>a.w-b.w||a.n.localeCompare(b.n,'pl')).slice(0,5)}
- const nd=S.lang==='de'&&ND&&ND.length?ND:null;
+ const f=fold(w.trim()),out=[],z=Z[S.kraj],de=S.kraj==='de';if(!z||f.length<2)return out;const reg=S.region,{N,PR,R,K,GI,G}=z,nr=i=>M.regiony[i][S.lang]||M.regiony[i].pl;
+ const pow=g=>de&&g[1]===g[0]?nr(+g[2]):de?kreis(g[1]):t().pw+pwt(g[1]);
+ if(S.film==='gmina'){G.forEach((g,i)=>{if((reg==null||+g[2]===reg)&&fold(g[0]).startsWith(f))out.push({gmina:i,w:fold(g[0])===f?0:1,n:g[0],o:pow(g)})});
+  if(de)for(let i=0;i<N.length;i++)if(GI[i]<0&&(reg==null||R[i]===reg)&&PR[i].startsWith(f))out.push({i,w:PR[i]===f?0:1,n:N[i],o:nr(R[i])});
+  return out.sort((a,b)=>a.w-b.w||a.n.localeCompare(b.n,S.lang)).slice(0,5)}
+ const nd=!de&&S.lang==='de'&&ND&&ND.length?ND:null;
  for(let i=0;i<N.length;i++)if(reg==null||R[i]===reg){if(PR[i].startsWith(f))out.push([i,PR[i]===f?0:1,null]);else if(nd&&nd[i]){const a=nd[i].find(z=>z[1].startsWith(f));if(a)out.push([i,a[1]===f?0:1,a[0]])}}
- out.sort((a,b)=>a[1]-b[1]||K[b[0]]%2-K[a[0]]%2&&0||(K[b[0]]===2)-(K[a[0]]===2)||(a[2]||N[a[0]]).localeCompare(b[2]||N[b[0]],S.lang));
- return out.slice(0,5).map(([i,,a])=>({i,n:a||N[i],pl:a?N[i]:null,o:(a?t().heute+N[i]+', ':'')+(K[i]===1?t().dz:a?'':t().gm)+(a?'':G[GI[i]][0]+', ')+t().pw+pwt(G[GI[i]][1])}))}
-function podpowiedzi(){const u=$('podp'),p=$('szukaj');if(!u||!p)return;const l=szukaj(p.value);
- u.hidden=!(p.value.trim().length>1&&N);u.innerHTML=l.length?l.map((a,j)=>`<li><button data-w="${j}"><b>${E(a.n)}</b><span>${E(a.o)}</span></button></li>`).join(''):`<li><button disabled><span style="max-width:none">${t().brak}</span></button></li>`;
+ out.sort((a,b)=>a[1]-b[1]||(K[b[0]]===2)-(K[a[0]]===2)||(a[2]||N[a[0]]).localeCompare(b[2]||N[b[0]],S.lang));
+ return out.slice(0,5).map(([i,,a])=>{const g=G[GI[i]];return{i,n:a||N[i],pl:a?N[i]:null,o:!g?nr(R[i]):(a?t().heute+N[i]+', ':'')+(K[i]===1?t().dz:a||g[0]===N[i]?'':t().gm)+(a||g[0]===N[i]&&K[i]!==1?'':g[0]+', ')+pow(g)}})}
+function podpowiedzi(){const u=$('podp'),p=$('szukaj');if(!u||!p)return;const l=szukaj(p.value),w=p.value.trim(),z=Z[S.kraj];
+ // Niemcy: poza pierwszym landem lista zna tylko większe miejscowości, więc wpisana nazwa też przechodzi dalej
+ if(S.kraj==='de'&&z&&w.length>2&&!l.some(a=>fold(a.n)===fold(w)))l.splice(4,1,{wpis:w,n:w,o:t().uzyj});
+ u.hidden=!(w.length>1&&z);u.innerHTML=l.length?l.map((a,j)=>`<li><button data-w="${j}"><b>${E(a.n)}</b><span>${E(a.o)}</span></button></li>`).join(''):`<li><button disabled><span style="max-width:none">${t().brak}</span></button></li>`;
  u.onpointerdown=e=>e.preventDefault();                       // pole zostaje aktywne, więc układ nie skacze przed dotknięciem
  u.onclick=e=>{const b=e.target.closest('button[data-w]');if(b)wybierz(l[+b.dataset.w])}}
-function obokMiejsca(x,y,bez){const d=[];for(let i=0;i<X.length;i++){const a=(X[i]-x)**2+(Y[i]-y)**2;if(a<150**2&&i!==bez&&a>12**2)d.push([a-(K[i]===2?9000:0),i])}return d.sort((a,b)=>a[0]-b[0]).slice(0,12).map(a=>a[1])}
+function obokMiejsca(m){const z=Z[S.kraj];if(!z||!m||!m.xy)return[];const{X,Y,K}=z,[x,y]=m.xy,d=[];for(let i=0;i<X.length;i++){const a=(X[i]-x)**2+(Y[i]-y)**2;if(a<150**2&&i!==m.i&&a>12**2)d.push([a-(K[i]===2?9000:0),i])}return d.sort((a,b)=>a[0]-b[0]).slice(0,12).map(a=>a[1])}
 function wybierz(a){
- let m;if(a.gmina!=null){let x=0,y=0,n=0,s=-1;for(let i=0;i<X.length;i++)if(GI[i]===a.gmina){x+=X[i];y+=Y[i];n++;if(N[i]===a.n&&s<0)s=i}m={n:a.n,xy:s>=0?[X[s],Y[s]]:[x/n,y/n],g:a.gmina,r:+G[a.gmina][2],i:s}}
+ const{X,Y,R,GI,N,G}=Z[S.kraj];let m;
+ if(a.wpis)m={n:a.wpis,xy:null,g:-1,r:S.region??-1,i:-1};
+ else if(a.gmina!=null){let x=0,y=0,n=0,s=-1;for(let i=0;i<X.length;i++)if(GI[i]===a.gmina){x+=X[i];y+=Y[i];n++;if(N[i]===a.n&&s<0)s=i}m={n:a.n,xy:s>=0?[X[s],Y[s]]:[x/n,y/n],g:a.gmina,r:+G[a.gmina][2],i:s}}
  else m={n:a.n,pl:a.pl,xy:[X[a.i],Y[a.i]],g:GI[a.i],r:R[a.i],i:a.i};
- const obok=obokMiejsca(m.xy[0],m.xy[1],m.i);
- if(S.krok===1)ustaw({miejsce:m,obok,region:m.r,kraj:'pl',q:m.n,krok:2});
- else if(S.film==='miejscowosc'||S.film==='gmina')ustaw({miejsce:m,obok,region:m.r,q:m.n,krok:4,extra:''});
- else{ustaw({miejsce:m,obok,region:m.r,q:m.n},'replace');const x=$('extra');if(x&&!x.value)x.focus()}}
+ const dalej=S.film==='miejscowosc'||S.film==='gmina'||S.film==='firma'&&S.extra.trim();
+ ustaw({miejsce:m,obok:obokMiejsca(m),region:m.r>=0?m.r:S.region,q:m.n,...(dalej?{krok:4}:{})},dalej?'push':'replace');
+ if(!dalej){const x=$('extra');if(x&&!x.value)x.focus({preventScroll:true})}}
 
 // ---------------------------------------------------------------- odliczanie
 let zegar=0;
@@ -398,36 +453,38 @@ const KRZYZ='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
 function pokazProjekt(){const[n,x]=t().projekt;$('projekt').innerHTML=`<div class="glowka"><div><h2 id="p-tytul">${n}</h2></div><button class="wstecz" data-zamknij aria-label="${t().zamknij}">${KRZYZ}</button></div>${x}`;otworz($('projekt'));$('projekt').scrollTop=0}
 $('projekt').addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))zamknij($('projekt'))});
 $('projekt').addEventListener('close',()=>{if(/^#\/o-projekcie/.test(location.hash))try{history.replaceState(migawka(),'',location.pathname+location.search+adres())}catch(e){}});
-function zAdresu(){                                           // „#/biznes” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres pokazuje mapę
+function zAdresu(){                                           // „#/budynek”, „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
  const h=location.hash;
  if(/^#\/newsletter\//.test(h)){newsletterZLinku();return}
  if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
- const z=/^#\/biznes/.test(h)?{film:'budynek',odm:'firma',krok:3}:/^#\/zyciorys/.test(h)?{film:'zyciorys',krok:3}:{};
+ const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=a==='biznes'?'firma':a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
  for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);
  ustaw({...S0,lang:S.lang,...z},'replace')}
-addEventListener('popstate',e=>{if(e.state&&e.state.krok){for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);const l=S.lang;S={...S0,...e.state,lang:l};if(X&&S.miejsce)S.obok=obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i);odswiez(true)}else zAdresu()});
-function cofnij(){if(S.gl>0){history.back();return}ustaw(S.krok===4?{krok:3}:S.krok===3&&(S.region!=null||S.miejsce)?{krok:2,film:null}:{...S0,lang:S.lang},'replace')}
+addEventListener('popstate',e=>{if(e.state&&e.state.krok){for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);const l=S.lang;S={...S0,...e.state,lang:l};S.obok=obokMiejsca(S.miejsce);odswiez(true)}else zAdresu()});
+function cofnij(){if(S.gl>0){history.back();return}ustaw(S.krok===4?{krok:3}:S.krok===3?{krok:2,kraj:null,region:null,miejsce:null,q:''}:{...S0,lang:S.lang},'replace')}
 
 // ---------------------------------------------------------------- zdarzenia
+const start_=$('start');
+start_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.film)ustaw({...S0,lang:S.lang,gl:S.gl,film:d.film,krok:2});else if(d.zw)pokazZwiastun(d.zw);else if('nl'in d)pokazNewsletter()});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.kraj)ustaw({kraj:d.kraj,region:null},'replace');
- else if(d.film)ustaw(S.miejsce&&d.film==='miejscowosc'?{film:d.film,krok:4,obok:obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i)}:d.film==='gmina'&&S.miejsce?{film:d.film,krok:3,miejsce:null,q:G[S.miejsce.g][0]}:{film:d.film,krok:3});
- else if(d.odm)ustaw({odm:d.odm,extra:''},'replace');
+ if(d.kraj)ustaw({kraj:d.kraj,region:null,krok:3});
  else if(b.id==='zwiastun')pokazZwiastun(d.zw);
  else if(b.id==='b-nl')pokazNewsletter();
  else if(b.id==='wstecz')cofnij();
- else if(b.id==='dalej')ustaw({krok:4,extra:$('extra')?.value.trim()||'',obok:obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i)});
+ else if(b.id==='dalej')ustaw({krok:4,extra:$('extra')?.value.trim()||'',obok:obokMiejsca(S.miejsce)});
  else if(b.id==='zmien')ustaw({...S0,lang:S.lang})});
-$('panel').addEventListener('input',e=>{if(e.target.id==='szukaj'){S.q=e.target.value;if(S.krok===3){S.miejsce=null;$('dalej').disabled=true}podpowiedzi()}else if(e.target.id==='extra')S.extra=e.target.value});
-$('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='szukaj'){const b=$('podp')?.querySelector('button[data-w]');if(b&&!$('podp').hidden)b.click()}else if(e.key==='Enter'&&e.target.id==='extra'&&!$('dalej').disabled)$('dalej').click()});
-$('panel').addEventListener('focusin',e=>{if(e.target.id==='szukaj'){if(waski.matches)document.body.classList.add('pisze');if(S.q)podpowiedzi()}});
+$('panel').addEventListener('input',e=>{if(e.target.id==='szukaj'){S.q=e.target.value;S.miejsce=null;podpowiedzi()}else if(e.target.id==='extra')S.extra=e.target.value;$('dalej').disabled=!gotowe()});
+$('panel').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='szukaj'){const b=$('podp')?.querySelector('button[data-w]');if(b&&!$('podp').hidden)b.click()}else if(e.target.id==='extra'){if(!$('dalej').disabled)$('dalej').click();else if(!S.miejsce)$('szukaj').focus()}});
+$('panel').addEventListener('focusin',e=>{if(e.target.id==='szukaj'){if(waski.matches)document.body.classList.add('pisze');if(S.q&&!S.miejsce)podpowiedzi()}});
 $('panel').addEventListener('focusout',e=>{if(e.target.id==='szukaj')setTimeout(()=>{if(document.activeElement?.id!=='szukaj'&&document.body.classList.contains('pisze')){document.body.classList.remove('pisze');lec()}},180)});
-$('panel').addEventListener('change',e=>{if(e.target.id==='lista'&&e.target.value!==''){const i=+e.target.value;ustaw({region:i,kraj:M.regiony[i].kraj,krok:2,miejsce:null,q:''})}});
 $('j-pl').addEventListener('click',()=>jezyk('pl'));$('j-de').addEventListener('click',()=>jezyk('de'));
-function jezyk(l){if(!JEZYKI.includes(l)){if(INNY&&INNY[l])location.href=INNY[l];return}if(l===S.lang)return;const r=S.region!=null&&M?M.regiony[S.region]:null;ustaw({lang:l,...(l==='pl'&&(S.kraj==='de'||r&&r.kraj==='de')?{...S0,lang:l}:{})},'replace');nazwyNiem()}
-pkt.addEventListener('click',e=>{if(document.body.classList.contains('pisze')){document.activeElement?.blur();return}if(!M||S.krok>2)return;const i=trafiony(e);if(i<0){if(S.krok===2)ustaw({...S0,lang:S.lang});return}
- const r=M.regiony[i];if(S.lang==='pl'&&r.kraj==='de')return;nad=-1;ustaw({region:i,kraj:r.kraj,krok:2,film:null,miejsce:S.miejsce&&S.miejsce.r===i?S.miejsce:null,q:''})});
-pkt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!M||cel)return;const i=S.krok===1?trafiony(e):-1;if(i!==nad){nad=i;rys()}});
+function jezyk(l){if(!JEZYKI.includes(l)){if(INNY&&INNY[l])location.href=INNY[l];return}if(l===S.lang)return;ustaw({lang:l},'replace');nazwyNiem()}
+// mapa: najpierw kraj, potem region, w którym szukamy (dotknięcie poza krajem zdejmuje region)
+pkt.addEventListener('click',e=>{if(document.body.classList.contains('pisze')){document.activeElement?.blur();return}if(!M||S.krok<2||S.krok>3)return;const i=trafiony(e),r=M.regiony[i];nad=-1;
+ if(S.krok===2){if(r)ustaw({kraj:r.kraj,region:null,krok:3});return}
+ if(S.miejsce)return;ustaw({region:r&&r.kraj===S.kraj&&i!==S.region?i:null},'replace')});
+pkt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!M||cel)return;let i=S.krok===2||S.krok===3&&!S.miejsce?trafiony(e):-1;if(S.krok===3&&i>=0&&M.regiony[i].kraj!==S.kraj)i=-1;if(i!==nad){nad=i;pkt.style.cursor=i>=0?'pointer':'default';rys()}});
 pkt.addEventListener('pointerleave',()=>{if(nad>=0){nad=-1;rys()}});
 let szer=0;addEventListener('resize',()=>{if(!M)return;if(document.body.classList.contains('pisze')&&innerWidth===szer)return;szer=innerWidth;naglowek();rozmiar();skocz();rys()});
 
@@ -444,13 +501,13 @@ function pokazNewsletter(){
  <div class="zgoda"><input type="checkbox" id="nl-zgoda"><label for="nl-zgoda">${E(NL.zgoda)} Zasady: <a href="/podglad#/prywatnosc">polityka prywatności</a>.</label></div><input class="pulapka" type="text" id="nl-strona" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="blad" id="nl-blad" role="alert" hidden></p><button type="submit" class="glowny">Zapisz mnie</button></form>`);
  $('nl-form').addEventListener('submit',async e=>{e.preventDefault();const b=$('nl-blad'),p=$('nl-email'),z=$('nl-zgoda'),zle=(x,el)=>{b.textContent=x;b.hidden=false;el&&el.focus()};b.hidden=true;const a=p.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a))return zle('Podaj poprawny adres e-mail.',p);if(!z.checked)return zle('Zaznacz zgodę na newsletter.',z);
-  try{await api('/api/newsletter',{email:a,zgoda:true,zrodlo:S.film==='zyciorys'?'zyciorys':S.film==='budynek'&&S.odm==='firma'?'biznes':'miejscowosc',strona:$('nl-strona').value||null});arkuszNl('<p class="komunikat" role="status">Dziękujemy! Wyślemy na ten adres e-mail z\u00a0linkiem – zapis potwierdzisz jednym kliknięciem. Bez potwierdzenia nie dodamy adresu do listy.</p>')}catch(x){zle(x.message)}})}
+  try{await api('/api/newsletter',{email:a,zgoda:true,zrodlo:S.film==='zyciorys'?'zyciorys':S.film==='firma'?'biznes':'miejscowosc',strona:$('nl-strona').value||null});arkuszNl('<p class="komunikat" role="status">Dziękujemy! Wyślemy na ten adres e-mail z\u00a0linkiem – zapis potwierdzisz jednym kliknięciem. Bez potwierdzenia nie dodamy adresu do listy.</p>')}catch(x){zle(x.message)}})}
 
 // ---------------------------------------------------------------- start
-naglowek();zAdresu();
-dane().catch(()=>{$('panel').innerHTML=`<p>${S.lang==='pl'?'Nie udało się wczytać mapy. Odśwież stronę.':'Die Karte konnte nicht geladen werden. Bitte laden Sie die Seite neu.'}</p>`});
+naglowek();filary();zAdresu();
+dane().catch(()=>{if(!M)$('panel').innerHTML=`<p>${S.lang==='pl'?'Nie udało się wczytać mapy. Odśwież stronę.':'Die Karte konnte nicht geladen werden. Bitte laden Sie die Seite neu.'}</p>`});
 document.fonts?.ready.then(()=>M&&rys());
-if(JEZYKI[0]==='pl')api('/api/konfiguracja').then(k=>{const n=k&&k.newsletter;if(n&&n.wlaczony&&n.zgoda){NL=n;if(S.krok===1||S.krok===4)panel()}}).catch(()=>{});
+if(JEZYKI[0]==='pl')api('/api/konfiguracja').then(k=>{const n=k&&k.newsletter;if(n&&n.wlaczony&&n.zgoda){NL=n;filary();if(S.krok===4)panel()}}).catch(()=>{});
 }
 
 </script>
