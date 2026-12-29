@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Listy z mapy – newsletter Czasomapy</title>
+    <link>https://czasomapa.pl/</link>
+    <atom:link href="https://czasomapa.pl/newsletter.xml" rel="self" type="application/rss+xml"/>
+    <description>Krótkie historie miejsc z dawnych map i dokumentów oraz wiadomości o filmach Czasomapy.</description>
+    <language>pl</language>
+    <item>
+      <guid isPermaLink="false">czasomapa-001</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 +0100</pubDate>
+      <title>Skąd się wzięło sześć dodatkowych kilometrów do Helu?</title>
+      <description>W 1922 roku wsiadasz w Pucku do pociągu na Hel. W kolejowej tabeli odległości widnieją 44 km. Tymczasem za bilet płacisz jak za 50 km, i to według podwójnej taryfy.
+
+Zagadkę rozwiązuje jeden akapit pod tabelą. Minister Kolei Żelaznych nakazał zaokrąglać odległości w górę do pełnych dziesiątek kilometrów i podwajać zwykłą stawkę. Ta sama zasada dotyczyła nawet psa, jeśli jechał z Tobą.
+
+A teraz wysiądź wcześniej. Z Pucka do Wielkiej Wsi było 13 km, do Chałup 19 km. Obie odległości kolej zaokrąglała do 20 km. W tej samej klasie można więc było pojechać sześć kilometrów dalej za tę samą cenę.
+
+Chałupy znajdziesz też w zwiastunie Czasomapy. Oryginalną tabelę możesz sprawdzić w Dzienniku Ustaw z 1922 r. (nr 76, poz. 687, s. 1366, część B, pkt 1 i 5).</description>
+      <link>https://eli.gov.pl/api/acts/DU/1922/687/text/O/D19220687.pdf#page=2</link>
+    </item>
+  </channel>
+</rss>

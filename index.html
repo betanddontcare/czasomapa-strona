@@ -16,6 +16,7 @@
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://czasomapa.pl/">
+<link rel="alternate" type="application/rss+xml" title="Listy z mapy – Czasomapa" href="newsletter.xml">
 <meta name="theme-color" content="#0A0F14">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
@@ -180,6 +181,31 @@ dialog::backdrop{background:rgba(5,8,12,.95)}
 .pulapka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .blad{color:#F2A48C!important}
 .komunikat{padding:12px 14px;border:1px solid var(--zloto);border-radius:12px;color:var(--tekst)!important}
+.start-pl .drugi{padding:0 6px;font-size:clamp(14px,4vw,16px);gap:6px}
+.numer{margin-top:12px;line-height:1.6}
+.nr{font:600 16px/1.2 var(--waski);text-transform:uppercase;letter-spacing:.11em;color:var(--zloto)}
+.numer h3{margin:8px 0 14px;color:var(--tekst);font:600 clamp(21px,5vw,26px)/1.2 var(--sans)}
+.numer p+p{margin-top:14px}
+.zrodlo{display:inline-block;padding:10px 0;font-size:14px;text-underline-offset:3px}
+.rss{margin-top:10px;padding-top:14px;border-top:1px solid var(--linia);font-size:14px}
+.rss p{margin:0}.rss span{display:block;overflow-wrap:anywhere;user-select:all;margin-top:8px}
+.zapisy{margin:6px 0 20px}
+.zapisy summary{padding:13px;border:1px solid var(--zloto);border-radius:12px;cursor:pointer;color:var(--zloto-j);font-weight:600;text-align:center}
+.zapisy summary:hover{background:#262117}
+.zapisy form{margin-top:14px}
+/* Bilet w pierwszym numerze */
+.bilet{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;margin:18px 0;color:var(--ciemny);background:linear-gradient(110deg,#f3dfb2,#d6b579);border-radius:8px}
+.bilet>div{padding:14px 18px}
+.bilet label{display:block;font:600 16px/1.2 var(--waski);letter-spacing:.08em;text-transform:uppercase}
+.bilet select{width:100%;margin-top:6px;min-height:44px;background:transparent;color-scheme:light;border:1px solid #79633e;border-radius:6px;font-weight:600;padding:0 8px}
+.bilet select:focus-visible{outline-color:var(--ciemny)}
+.bilet output{border-left:2px dashed #917747;padding:14px 18px;font-size:14px;line-height:1.3}
+.bilet span{display:flex;justify-content:space-between;align-items:baseline}
+.bilet b{font:600 21px/1.3 var(--waski)}
+@media(max-width:465px){
+ .bilet{grid-template-columns:1fr}.bilet output{border:0;border-top:2px dashed #917747;display:flex;justify-content:space-between;padding:10px 14px}
+ .bilet>div{padding:12px 14px}.bilet span{display:grid;justify-items:center;font-size:13px}
+}
 </style>
 <dialog class="kino" id="kino" aria-label="Zwiastun">
   <div class="ramka"><video id="wideo" muted loop playsinline preload="none"></video></div>
@@ -206,7 +232,7 @@ pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:
  dalej:'Pokaż na\u00a0mapie',zmien:'Zmień wybór',gm:'gmina ',pw:'powiat ',dz:'dzielnica, ',wstecz:'Wróć',brak:'Nie ma takiej nazwy w\u00a0tym regionie.',bud:'Tę część mapy dopiero budujemy.',film:'Film: ',
  kiedy:'Zamówienia ruszają 1\u00a0lutego 2027',pozniej:'Zamówienia na ten film uruchomimy wkrótce.',startuje:'do startu 1\u00a0lutego 2027',dziala:'Czasomapa już działa',odswiez:'Odśwież stronę',
  dni:n=>n===1?'dzień':'dni',j:['godz.','min','sek.'],mapy:'Mapy: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>',
- muzWl:'Włącz muzykę',muzWyl:'Wyłącz muzykę',dzwWl:'Włącz dźwięk',dzwWyl:'Wyłącz dźwięk',stop:'Zatrzymaj film',graj:'Odtwórz film',pelny:'Film na pełnym ekranie',zamknij:'Zamknij',powiadom:'Powiadom mnie o\u00a0starcie',
+ muzWl:'Włącz muzykę',muzWyl:'Wyłącz muzykę',dzwWl:'Włącz dźwięk',dzwWyl:'Wyłącz dźwięk',stop:'Zatrzymaj film',graj:'Odtwórz film',pelny:'Film na pełnym ekranie',zamknij:'Zamknij',
  podpisy:{miejscowosc:'W\u00a0zwiastunie: Braniewo, Lanckorona, Mysiadło, Frombork, Łagów, Tykocin, Rowy, Chochołów, Krzeszów, Chałupy, Płock i\u00a0Toruń',biznes:'W\u00a0zwiastunie: Petrochemia Płock i\u00a0Uniwersytet Mikołaja Kopernika – filmy pokazowe z\u00a0publicznych źródeł, bez udziału ORLEN i\u00a0UMK',zyciorys:'W\u00a0zwiastunie: próbny film-życiorys o\u00a0fikcyjnej postaci – Halina Brzozowska, ur.\u00a01934'},
  projekt:['O\u00a0projekcie',`<div class="autor"><video src="klipy/autor.mp4" poster="klipy/autor.jpg" muted loop playsinline ${spokoj.matches?'':'autoplay'} preload="auto" width="480" height="634" aria-label="Igor Betkier, animowany portret"></video><p class="pytania">Ile lat ma droga, którą codziennie jeździsz? Co było w\u00a0miejscu Twojego domu, zanim ktoś go zbudował?</p></div>
 <p>Drogami zajmuję się od początku kariery, a\u00a0pierwsze zawodowe kroki stawiałem jako oficer w\u00a0Wojskowej Komendzie Transportu. Potem obroniłem rozprawę doktorską na Politechnice Warszawskiej, a\u00a0jej tematyka dotyczyła wytyczania tras dla ciężkich pojazdów, ale również takich, które nie mieszczą się na zwykłej drodze. Dziś w\u00a0Wojskowej Akademii Technicznej zajmuję się szeroko pojętym transportem, od rowerów miejskich po autonomiczne bezzałogowe statki powietrzne.</p>
@@ -214,14 +240,14 @@ pl:{marka:'<img src="logo.svg" alt="Czasomapa" width="191" height="26">',firma_:
 <p class="podpisany"><strong>dr inż. Igor Betkier</strong><br>adiunkt na Wydziale Inżynierii Lądowej i\u00a0Geodezji WAT, stypendysta ministra dla wybitnych młodych naukowców</p>
 <h3>Czym jest Czasomapa</h3><p><strong>Czasomapa</strong> zamienia historię miejsca w\u00a0krótki film. Makieta 3D rośnie od\u00a0dawnej osady do\u00a0dzisiejszej zabudowy, a\u00a0na ekranie pojawiają się wydarzenia, liczby mieszkańców i\u00a0nazwy państw z\u00a0kolejnych epok.</p>
 <h3>Jak powstaje film</h3><ol><li><strong>Makieta</strong>: budynki, drogi, lasy i\u00a0wody z\u00a0OpenStreetMap. Kiedy pojawiły się w\u00a0okolicy, odtwarzamy z\u00a0dawnych map i\u00a0ze źródeł.</li><li><strong>Dawne mapy</strong>: stan sprzed wojny według map Wojskowego Instytutu Geograficznego (WIG), dopasowanych do\u00a0dzisiejszych dróg.</li><li><strong>Wydarzenia</strong>: wyszukuje je i\u00a0streszcza narzędzie sztucznej inteligencji: w\u00a0słownikach historycznych, archiwach, na stronach gmin i\u00a0parafii i\u00a0w\u00a0spisach ludności.</li><li><strong>Źródła</strong>: każda liczba i\u00a0data w\u00a0filmie ma źródło na planszy końcowej. Czego źródła nie podają, oznaczamy jako rekonstrukcję.</li></ol>
-<h3>Dane i\u00a0licencje</h3><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z\u00a0bibliotek cyfrowych RCIN i\u00a0Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i\u00a0Państwowy Rejestr Nazw Geograficznych (GUGiK).</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul><p class="drobne">©\u00a02026 Czasomapa</p>`]},
+<h3>Dane i\u00a0licencje</h3><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©\u00a0autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z\u00a0bibliotek cyfrowych RCIN i\u00a0Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i\u00a0Państwowy Rejestr Nazw Geograficznych (GUGiK).</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul><button class="drugi" id="projekt-nl" aria-haspopup="dialog">Czytaj newsletter</button><p class="drobne">©\u00a02026 Czasomapa</p>`]},
 };
 const FILMY=['miejscowosc','budynek','gmina','zyciorys'],waski=matchMedia('(max-width:859px)');
 const S0={lang:JEZYKI[0],kraj:'pl',region:null,film:null,odm:'budynek',miejsce:null,q:'',extra:'',krok:1,gl:0};
 let S={...S0};
 let M=null,G=null,N=null,X=null,Y=null,R=null,GI=null,K=null,PR=null,ND=null,DX=null,DY=null;
 const lad=$('lad'),pkt=$('pkt'),cl=lad.getContext('2d'),cp=pkt.getContext('2d');
-let V=null,cel=null,ruch=0,D=1,W=0,H=0,obraz=null,buf=null,start=performance.now(),nad=-1,poStarcie=false,NL=null;
+let V=null,cel=null,ruch=0,D=1,W=0,H=0,obraz=null,buf=null,start=performance.now(),nad=-1,poStarcie=false;
 const t=()=>T[S.lang],fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ß/g,'ss');
 
 // ---------------------------------------------------------------- dane
@@ -299,7 +325,7 @@ const klip=f=>`<video src="klipy/${f}.mp4" poster="klipy/${f}.jpg" muted playsin
 const zwiastunFilmu=()=>S.film==='zyciorys'?'zyciorys':S.film==='budynek'?(S.odm==='firma'?'biznes':null):S.film==='gmina'?null:'miejscowosc';
 const pokaz=(p,krotko)=>p?`<button class="drugi" id="zwiastun" data-zw="${p}">${GRAJ}${krotko?t().zwKrotko:t().zwiastun}</button>`:'';
 const licznik=()=>S.lang!=='pl'||poStarcie?`<p class="wkrotce">${poStarcie?t().dziala:t().kiedy}</p>`:`<p class="wkrotce">${t().kiedy}</p><div class="licznik" role="timer" aria-live="off"><div><b id="l-0"></b><span id="e-0"></span></div>${t().j.map((e,i)=>`<div><b id="l-${i+1}"></b><span>${e}</span></div>`).join('')}</div>`;
-const powiad=()=>NL?`<button class="drugi" id="b-nl">${t().powiadom}</button>`:'';
+const powiad=()=>S.lang==='pl'?`<button class="drugi" id="b-nl" aria-haspopup="dialog">${ik('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>')}Newsletter</button>`:'';
 function adres(){return S.krok>=3&&S.film==='zyciorys'?'#/zyciorys':S.krok>=3&&S.film==='budynek'&&S.odm==='firma'?'#/biznes':'#/'}     // te same adresy co w portalu usługi
 const migawka=()=>({...S,obok:null});
 function ustaw(z,hist='push'){
@@ -319,7 +345,7 @@ function panel(){
   p.innerHTML=`${kraje.length>1?`<div class="kraje">${kraje.map(k=>`<button class="kraj" data-kraj="${k}" aria-pressed="${S.kraj===k}"><b>${q[k]}</b><span>${k==='pl'?q.ile(ile):q.wkrotce}</span></button>`).join('')}</div>`:''}
   <div class="pole"><input id="szukaj" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${q.szukaj}" aria-label="${q.szukaj}" value="${E(S.q)}"><ul class="podp" id="podp" hidden></ul></div>
   <select class="lista" id="lista" aria-label="${q.lista}"><option value="">${q.lista}</option>${kraje.length>1?kraje.map(k=>`<optgroup label="${q[k]}">${opcje(k)}</optgroup>`).join(''):opcje('pl')}</select>
-  ${pokaz('miejscowosc')}${powiad()}<p class="drobne">${kraje.length>1?'':`<span>${q.ile(ile)}</span>`}<span>${q.mapy}</span>${q.stopka}</p>`}
+  ${S.lang==='pl'?`<div class="rzad start-pl">${pokaz('miejscowosc',1)}${powiad()}</div>`:pokaz('miejscowosc')}<p class="drobne">${kraje.length>1?'':`<span>${q.ile(ile)}</span>`}<span>${q.mapy}</span>${q.stopka}</p>`}
  else if(S.krok===2&&r&&r.kraj==='de')p.innerHTML=`<div class="glowka">${wst}<div><h2>${nz(r)}</h2></div></div><p>${q.bud}</p>${pokaz('miejscowosc')}`;
  else if(S.krok===2)p.innerHTML=`<div class="glowka">${wst}<div><h2>${S.miejsce?E(S.miejsce.n):nz(r)}</h2><p>${S.miejsce&&G?gdzie(S.miejsce):q.ile(r.ile)}</p></div></div><p class="pyt">${q.pyt}</p><div class="filmy">${FILMY.map(f=>`<button class="film" data-film="${f}">${klip(f)}<b>${q.f[f]}</b></button>`).join('')}</div>`;
  else if(S.krok===3){const b=S.film==='budynek',o=b&&S.odm==='firma'?'firma':S.film;
@@ -400,8 +426,9 @@ $('projekt').addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))
 $('projekt').addEventListener('close',()=>{if(/^#\/o-projekcie/.test(location.hash))try{history.replaceState(migawka(),'',location.pathname+location.search+adres())}catch(e){}});
 function zAdresu(){                                           // „#/biznes” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres pokazuje mapę
  const h=location.hash;
- if(/^#\/newsletter\//.test(h)){newsletterZLinku();return}
- if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
+  if(S.lang==='pl'&&/^#\/newsletter\/?$/.test(h)){pokazNewsletter('miejscowosc');return}
+ if(S.lang==='pl'&&/^#\/newsletter\//.test(h)){newsletterZLinku();return}
+  if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
  const z=/^#\/biznes/.test(h)?{film:'budynek',odm:'firma',krok:3}:/^#\/zyciorys/.test(h)?{film:'zyciorys',krok:3}:{};
  for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);
  ustaw({...S0,lang:S.lang,...z},'replace')}
@@ -414,8 +441,8 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  else if(d.film)ustaw(S.miejsce&&d.film==='miejscowosc'?{film:d.film,krok:4,obok:obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i)}:d.film==='gmina'&&S.miejsce?{film:d.film,krok:3,miejsce:null,q:G[S.miejsce.g][0]}:{film:d.film,krok:3});
  else if(d.odm)ustaw({odm:d.odm,extra:''},'replace');
  else if(b.id==='zwiastun')pokazZwiastun(d.zw);
- else if(b.id==='b-nl')pokazNewsletter();
- else if(b.id==='wstecz')cofnij();
+  else if(b.id==='b-nl')pokazNewsletter(S.film==='zyciorys'?'zyciorys':S.film==='budynek'&&S.odm==='firma'?'biznes':'miejscowosc');
+  else if(b.id==='wstecz')cofnij();
  else if(b.id==='dalej')ustaw({krok:4,extra:$('extra')?.value.trim()||'',obok:obokMiejsca(S.miejsce.xy[0],S.miejsce.xy[1],S.miejsce.i)});
  else if(b.id==='zmien')ustaw({...S0,lang:S.lang})});
 $('panel').addEventListener('input',e=>{if(e.target.id==='szukaj'){S.q=e.target.value;if(S.krok===3){S.miejsce=null;$('dalej').disabled=true}podpowiedzi()}else if(e.target.id==='extra')S.extra=e.target.value});
@@ -431,26 +458,96 @@ pkt.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!M||cel)retur
 pkt.addEventListener('pointerleave',()=>{if(nad>=0){nad=-1;rys()}});
 let szer=0;addEventListener('resize',()=>{if(!M)return;if(document.body.classList.contains('pisze')&&innerWidth===szer)return;szer=innerWidth;naglowek();rozmiar();skocz();rys()});
 
-// ---------------------------------------------------------------- newsletter (tylko tam, gdzie odpowiada API usługi; na stronie statycznej zostaje ukryty)
-async function api(s,c){const r=await fetch(s,{method:c?'POST':'GET',cache:'no-store',headers:c?{'Content-Type':'application/json'}:{},body:c?JSON.stringify(c):undefined});let d=null;try{d=await r.json()}catch(e){}
- if(!r.ok){const q=d&&d.detail,x=q&&q.bledy?q.bledy.join('; '):typeof q==='string'?q:'';throw Error(r.status===429?'Za dużo prób – spróbuj za kilka minut.':x?x.charAt(0).toUpperCase()+x.slice(1)+'.':'Nie udało się – spróbuj później.')}return d}
-function arkuszNl(tresc){$('newsletter').innerHTML=`<div class="glowka"><div><h2 id="nl-tytul">Newsletter</h2></div><button class="wstecz" data-zamknij aria-label="Zamknij">${KRZYZ}</button></div>${tresc}`;otworz($('newsletter'))}
-$('newsletter').addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))zamknij($('newsletter'))});
-async function newsletterZLinku(){const m=location.hash.match(/^#\/newsletter\/(potwierdz|wypisz)\/([0-9a-f]{32})$/);if(!m)return;let x,ok=true;
- try{await api('/api/newsletter/'+m[1],{token:m[2]});x=m[1]==='potwierdz'?'Zapis potwierdzony – dziękujemy! Wypisać się możesz w każdej chwili linkiem z każdej wiadomości.':'Wypisaliśmy Twój adres – nie dostaniesz już newslettera.'}catch(e){x=e.message;ok=false}
- arkuszNl(`<p class="komunikat${ok?'':' blad'}" role="status">${E(x)}</p>`)}
-function pokazNewsletter(){
- arkuszNl(`<p>Raz na jakiś czas: nowe filmy, start kolejnych części Czasomapy i\u00a0oferta. Wypisać się możesz jednym kliknięciem.</p><form id="nl-form" novalidate><div class="pole" style="margin-top:12px"><label for="nl-email">Adres e-mail</label><input id="nl-email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="nl-blad"></div>
- <div class="zgoda"><input type="checkbox" id="nl-zgoda"><label for="nl-zgoda">${E(NL.zgoda)} Zasady: <a href="/podglad#/prywatnosc">polityka prywatności</a>.</label></div><input class="pulapka" type="text" id="nl-strona" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="blad" id="nl-blad" role="alert" hidden></p><button type="submit" class="glowny">Zapisz mnie</button></form>`);
- $('nl-form').addEventListener('submit',async e=>{e.preventDefault();const b=$('nl-blad'),p=$('nl-email'),z=$('nl-zgoda'),zle=(x,el)=>{b.textContent=x;b.hidden=false;el&&el.focus()};b.hidden=true;const a=p.value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a))return zle('Podaj poprawny adres e-mail.',p);if(!z.checked)return zle('Zaznacz zgodę na newsletter.',z);
-  try{await api('/api/newsletter',{email:a,zgoda:true,zrodlo:S.film==='zyciorys'?'zyciorys':S.film==='budynek'&&S.odm==='firma'?'biznes':'miejscowosc',strona:$('nl-strona').value||null});arkuszNl('<p class="komunikat" role="status">Dziękujemy! Wyślemy na ten adres e-mail z\u00a0linkiem – zapis potwierdzisz jednym kliknięciem. Bez potwierdzenia nie dodamy adresu do listy.</p>')}catch(x){zle(x.message)}})}
+// ---------------------------------------------------------------- newsletter (wydanie i RSS również na GitHub Pages)
+const numer={"nr": "001", "tytul": "Skąd się wzięło sześć dodatkowych kilometrów do Helu?", "akapity": ["W 1922 roku wsiadasz w Pucku do pociągu na Hel. W kolejowej tabeli odległości widnieją 44 km. Tymczasem za bilet płacisz jak za 50 km, i to według podwójnej taryfy.", "Zagadkę rozwiązuje jeden akapit pod tabelą. Minister Kolei Żelaznych nakazał zaokrąglać odległości w górę do pełnych dziesiątek kilometrów i podwajać zwykłą stawkę. Ta sama zasada dotyczyła nawet psa, jeśli jechał z Tobą.", "A teraz wysiądź wcześniej. Z Pucka do Wielkiej Wsi było 13 km, do Chałup 19 km. Obie odległości kolej zaokrąglała do 20 km. W tej samej klasie można więc było pojechać sześć kilometrów dalej za tę samą cenę.", "Chałupy znajdziesz też w zwiastunie Czasomapy. Oryginalną tabelę możesz sprawdzić w Dzienniku Ustaw z 1922 r. (nr 76, poz. 687, s. 1366, część B, pkt 1 i 5)."], "zrodlo": "https://eli.gov.pl/api/acts/DU/1922/687/text/O/D19220687.pdf#page=2"};
+const dialogNl=$('newsletter');
+$('projekt').addEventListener('click',e=>{if(e.target.closest('#projekt-nl'))pokazNewsletter('o-projekcie')});
+async function api(s,c){
+ const ster=new AbortController(),limit=setTimeout(()=>ster.abort(),12000);
+ let r,d;
+ try{
+  r=await fetch(s,{method:c?'POST':'GET',cache:'no-store',signal:ster.signal,redirect:'error',
+   headers:c?{'Content-Type':'application/json'}:{},body:c?JSON.stringify(c):undefined});
+  d=await r.json().catch(()=>null);
+ }catch(e){throw Error('Nie udało się połączyć. Spróbuj ponownie.')}
+ finally{clearTimeout(limit)}
+ if(r.status===429)throw Error('Za dużo prób. Spróbuj za kilka minut.');
+ if(!r.ok||!d||(c&&d.ok!==true)){
+  const q=d?.detail,x=Array.isArray(q?.bledy)?q.bledy.join(', '):typeof q==='string'?q:'';
+  throw Error(x?x.charAt(0).toUpperCase()+x.slice(1):'Nie udało się wykonać tej operacji. Spróbuj później.')}
+ return d}
+function arkuszNl(tresc){
+ dialogNl.innerHTML=`<div class="glowka"><div><h2 id="nl-tytul">Listy z mapy</h2></div><button class="wstecz" data-zamknij aria-label="Zamknij">${KRZYZ}</button></div>${tresc}`;
+ otworz(dialogNl);dialogNl.scrollTop=0}
+dialogNl.addEventListener('click',e=>{if(e.target.closest('[data-zamknij]'))zamknij(dialogNl)});
+dialogNl.addEventListener('close',()=>{
+ if(dialogNl.open)return;
+ dialogNl.innerHTML='';
+ if(/^#\/newsletter(?:\/|$)/.test(location.hash))history.replaceState(migawka(),'',location.pathname+location.search+adres())});
+async function newsletterZLinku(){
+ const m=location.hash.match(/^#\/newsletter\/(potwierdz|wypisz)\/([0-9a-f]{32})$/);
+ if(!m){arkuszNl('<p class="blad" role="alert">Link jest niepełny. Otwórz pełny adres z wiadomości.</p>');return}
+ arkuszNl('<p role="status">Sprawdzamy link…</p>');const wynik=dialogNl.querySelector('[role=status]');
+ try{await api('/api/newsletter/'+m[1],{token:m[2]});
+  wynik.textContent=m[1]==='potwierdz'?'Zapis potwierdzony. Dziękujemy! Link do wypisania znajdziesz w każdej wiadomości.':'Twój adres został usunięty z listy.';
+  wynik.className='komunikat'}
+ catch(e){wynik.className='blad';wynik.textContent=e.message}}
+// § 1, część B, pkt 1 i 5. Odległości z wiersza „Puck”, nie suma kolejnych odcinków.
+function bilet(){
+ const stacje={'Gnieździewo':5,Swarzewo:8,'Wielka Wieś':13,'Chałupy':19,'Kuźnica':25,Jastarnia:31,Hel:44};
+ return `<div class="bilet"><div><label for="stacja">Z Pucka do stacji</label>
+ <select id="stacja">${Object.entries(stacje).map(([n,k])=>`<option value="${k}" ${n==='Hel'?'selected':''}>${n}</option>`).join('')}</select></div>
+ <output for="stacja" id="odleglosc"></output></div>`}
+function pokazNewsletter(zrodlo){
+ arkuszNl(`<div id="nl-zapis"></div>
+ <article class="numer"><div class="nr">Newsletter Czasomapy · nr ${E(numer.nr)}</div>
+ <h3>${E(numer.tytul)}</h3><p>${E(numer.akapity[0])}</p>${numer.nr==='001'?bilet():''}
+ ${numer.akapity.slice(1).map(a=>`<p>${E(a)}</p>`).join('')}
+ <a class="zrodlo" href="${E(numer.zrodlo)}" target="_blank" rel="noopener noreferrer">Otwórz dokument źródłowy ↗</a></article>
+ <div class="rss"><p>Chcesz czytać kolejne numery? Dodaj <a href="newsletter.xml" target="_blank" rel="noopener">kanał RSS</a> do czytnika.</p>
+ <button class="drugi" id="kopiuj-rss">Kopiuj adres RSS</button><span id="wynik-rss" role="status"></span></div>`);
+ const stacja=$('stacja');
+ if(stacja){
+  const wynik=$('odleglosc'),policz=()=>{const km=+stacja.value;
+   wynik.innerHTML=`<span>W tabeli <b>${km} km</b></span><span>Do opłaty <b>${10*Math.ceil(km/10)} km</b></span><span>Taryfa <b>× 2</b></span>`};
+  stacja.addEventListener('change',policz);policz()}
+ $('kopiuj-rss').onclick=async()=>{
+  const adres=dialogNl.querySelector('.rss a').href,wynik=$('wynik-rss');
+  try{await navigator.clipboard.writeText(adres);wynik.textContent='Adres skopiowany.'}
+  catch(e){wynik.textContent='Skopiuj adres: '+adres}};
+ const miejsce=$('nl-zapis');
+ konfiguracjaNl.then(n=>{
+  if(!miejsce.isConnected||!dialogNl.open||!n)return;
+  formularzNl(miejsce,n,zrodlo)})}
+function formularzNl(miejsce,n,zrodlo){
+ miejsce.innerHTML=`<details class="zapisy" ${S.krok===4?'open':''}><summary>Chcę dostawać listy e-mailem</summary>
+ <p>Wyślemy Ci kolejne historie miejsc, informacje o nowych filmach i wiadomość o starcie zamówień.</p>
+ <form id="nl-form" novalidate><div class="pole"><label for="nl-email">Adres e-mail</label>
+ <input id="nl-email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="nl-blad" required></div>
+ <div class="zgoda"><input type="checkbox" id="nl-zgoda" aria-describedby="nl-blad" required><label for="nl-zgoda">${E(n.zgoda)} <a href="/podglad#/prywatnosc" target="_blank" rel="noopener">Polityka prywatności</a></label></div>
+ <input class="pulapka" type="text" name="strona" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <p class="blad" id="nl-blad" role="alert" hidden></p><button type="submit" class="glowny">Zapisz mnie</button></form></details>`;
+ $('nl-form').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.currentTarget,przycisk=f.querySelector('button');
+  if(przycisk.disabled)return;
+  const b=$('nl-blad'),p=$('nl-email'),z=$('nl-zgoda'),zle=(x,el)=>{b.textContent=x;b.hidden=false;el?.focus()};
+  b.hidden=true;const a=p.value.trim();
+  if(!p.validity.valid||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a))return zle('Podaj poprawny adres e-mail.',p);
+  if(!z.checked)return zle('Zaznacz zgodę na newsletter.',z);
+  przycisk.disabled=true;przycisk.textContent='Trwa zapis…';
+  try{
+   await api('/api/newsletter',{email:a,zgoda:true,zrodlo,strona:f.elements.strona.value||null});
+   miejsce.innerHTML='<p class="komunikat" role="status">Dziękujemy! Jeśli to nowy zapis, potwierdź go linkiem w wiadomości. Bez potwierdzenia nie dodamy adresu do listy.</p>'}
+  catch(x){zle(x.message);przycisk.disabled=false;przycisk.textContent='Spróbuj ponownie'}})}
+// Odpowiedź nie może przerwać wpisywania nazwy miejscowości ani odświeżyć otwartego wydania.
+const konfiguracjaNl=api('/api/konfiguracja').then(k=>{
+ const n=k.newsletter;
+ return n?.wlaczony===true&&typeof n.zgoda==='string'&&n.zgoda.trim()?n:null}).catch(()=>null);
 
 // ---------------------------------------------------------------- start
 naglowek();zAdresu();
 dane().catch(()=>{$('panel').innerHTML=`<p>${S.lang==='pl'?'Nie udało się wczytać mapy. Odśwież stronę.':'Die Karte konnte nicht geladen werden. Bitte laden Sie die Seite neu.'}</p>`});
 document.fonts?.ready.then(()=>M&&rys());
-if(JEZYKI[0]==='pl')api('/api/konfiguracja').then(k=>{const n=k&&k.newsletter;if(n&&n.wlaczony&&n.zgoda){NL=n;if(S.krok===1||S.krok===4)panel()}}).catch(()=>{});
 }
 
 </script>

@@ -18,9 +18,17 @@ a nieznany adres mapę. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
 `+faststart`) z plakatami `plakat_…`. Lista jest w skrypcie w `ZW`, podpisy w `podpisy`. Muzyka („Fidlarowy Bieg”) gra
 dopiero po kliknięciu, bo przeglądarki nie odtwarzają dźwięku bez gestu.
 
-**Newsletter.** Przycisk „Powiadom mnie o starcie” pokazuje się tylko tam, gdzie odpowiada API Czasomapy
-(`/api/konfiguracja` z włączonym newsletterem), czyli na serwerze usługi. Na GitHub Pages jest ukryty: strona statyczna
-nie zapisze adresu. Linki z e-maili (`#/newsletter/potwierdz|wypisz/<token>`) obsługuje ta strona.
+**Listy z mapy – newsletter Czasomapy.** Na stronie głównej, w podsumowaniu wyboru filmu i w „O projekcie”
+można otworzyć najnowszy numer. Działa też bezpośredni adres `#/newsletter`. W pierwszym numerze czytelnik
+wybiera stację na linii Puck–Hel i sprawdza, jak w 1922 r. kolej obliczała odległość do opłaty.
+
+- Na GitHub Pages działają lektura i subskrypcja [RSS](newsletter.xml). Czytnikowi wystarczy adres
+  `https://czasomapa.pl/newsletter.xml`. Strona nie zbiera tam adresów e-mail.
+- Na serwerze usługi dołącza formularz, gdy `/api/konfiguracja` zwróci włączony newsletter i treść zgody.
+  Adres trafia na listę po potwierdzeniu linkiem z wiadomości. Strona obsługuje też wypisanie przez
+  `#/newsletter/wypisz/<token>`.
+- Przy publikacji nowego numeru zaktualizuj razem `index.html` i `newsletter.xml` z tego samego wydania.
+  Tekst oraz odnośnik do źródła pochodzą ze wspólnego pliku RSS w repozytorium usługi.
 
 Statyczna strona bez ciasteczek i zewnętrznych zasobów, publikowana przez GitHub Pages z gałęzi `main` (domena w pliku
 `CNAME`). Plik `index.html` powstaje ze wspólnego źródła w prywatnym repozytorium usługi – większe zmiany trzeba robić tam.
