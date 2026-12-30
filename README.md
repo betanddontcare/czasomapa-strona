@@ -17,6 +17,7 @@ otwiera początek strony. Przycisk „Wstecz” przeglądarki cofa o jeden krok.
 **Zwiastuny** otwierają się na całym ekranie: `wideo/zwiastun_<rodzaj>_9x16.mp4` i `_16x9.mp4` (H.264, bez dźwięku,
 `+faststart`) z plakatami `plakat_…`. Lista jest w skrypcie w `ZW`, podpisy w `podpisy`. Muzyka („Fidlarowy Bieg”) gra
 dopiero po kliknięciu, bo przeglądarki nie odtwarzają dźwięku bez gestu.
+„Twój adres” (`zwiastun_adres_…`, od 30 XII 2026) i „Twoja miejscowość” mają własny dźwięk z lektorem (`dzwiek:true` w `ZW`); przycisk zwiastuna jest od drugiego kroku, przy wyborze kraju.
 
 **Newsletter.** Pole „Twój e-mail” pod filarami i przycisk w ostatnim kroku otwierają formularz ze zgodą. Gdy na tej samej domenie odpowiada API
 Czasomapy, zapis idzie do niego. Na GitHub Pages przeglądarka wrzuca zapis do prywatnego magazynu w Scaleway, a zadanie „Newsletter” w repozytorium
