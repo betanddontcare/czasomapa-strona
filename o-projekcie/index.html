@@ -20,7 +20,9 @@
 @font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(../czcionki/montserrat-400.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(../czcionki/montserrat-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../czcionki/barlow-condensed-600.woff2) format("woff2")}
-:root{color-scheme:dark;--tlo:#06090D;--pow:#111822;--linia:#263142;--tekst:#F2EEE6;--tekst2:#C9C3B8;--tekst3:#A7A196;--zloto:#D6B579;--zloto-j:#E8CC93;--ciemny:#14100A;--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--tyt:Cinzel,Georgia,serif;--waski:"Barlow Condensed","Arial Narrow",sans-serif;--bok:max(20px,env(safe-area-inset-left))}
+:root{color-scheme:dark;--tlo:#06090D;--pow:#111822;--linia:#263142;--tekst:#F2EEE6;--tekst2:#C9C3B8;--tekst3:#A7A196;--zloto:#D6B579;--zloto-j:#E8CC93;--ciemny:#14100A;--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--tyt:Cinzel,Georgia,serif;--waski:"Barlow Condensed","Arial Narrow",sans-serif;--bok:max(20px,env(safe-area-inset-left));--dol:0px}
+/* --dol: pasek przeglądarki na telefonie zasłania dół sceny, która ma wysokość całego ekranu */
+@supports(height:1dvh){:root{--dol:calc(100lvh - 100dvh)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tlo);color:var(--tekst);font:400 16px/1.6 var(--sans);overflow-x:clip}
@@ -31,29 +33,30 @@ a{color:var(--zloto-j);text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--zloto-j);outline-offset:3px;border-radius:4px}
 b,strong{font-weight:600}
-.pasek{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) var(--bok) 12px;pointer-events:none}
+.pasek{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) var(--bok) 12px;pointer-events:none;transition:transform .28s}
+.pasek.schowany{transform:translateY(-110%)}.pasek:focus-within{transform:none}
 .pasek a{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(10,15,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,181,121,.28);color:var(--tekst);text-decoration:none;font-weight:600;font-size:14px}
 .pasek a:hover{border-color:var(--zloto)}
 .pasek svg{width:16px;height:16px}
 /* ---- mapa świateł */
 #kosmos{position:relative;height:820vh;background:radial-gradient(120% 70vh at 50% 30vh,#101823 0,#06090D 70%)}
-#kosmos .scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#kosmos .scena{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 #kosmos canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl{touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
 #nici{pointer-events:none}
-.krok{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(26px + env(safe-area-inset-bottom));max-width:560px;will-change:opacity,transform}
+.krok{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(26px + var(--dol) + env(safe-area-inset-bottom));max-width:560px;pointer-events:none!important;will-change:opacity,transform}
 .krok p{margin-top:10px;color:var(--tekst2);font-size:16px}
 .krok h1{font-size:clamp(29px,8.2vw,58px)}
 .krok,.krok *{text-shadow:0 1px 14px rgba(6,9,13,.95),0 0 3px rgba(6,9,13,.8)}
 #k1{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
-#licznik{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(38px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+#licznik{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(38px + var(--dol) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
 #rok{display:block;font:600 clamp(76px,23vw,190px)/.8 var(--waski);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 #licznik small{display:block;color:var(--tekst2);font-size:13px;line-height:1.35;text-align:right}
 #licznik small b{display:block;font:600 clamp(25px,6.6vw,40px)/1 var(--waski);color:var(--zloto-j);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-#zdanie{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(150px + env(safe-area-inset-bottom));max-width:440px;padding:12px 16px;border-left:2px solid var(--zloto);background:linear-gradient(90deg,rgba(10,15,20,.90),rgba(10,15,20,.62));font-size:16px;line-height:1.42;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s;pointer-events:none}
+#zdanie{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(150px + var(--dol) + env(safe-area-inset-bottom));max-width:440px;padding:12px 16px;border-left:2px solid var(--zloto);background:linear-gradient(90deg,rgba(10,15,20,.90),rgba(10,15,20,.62));font-size:16px;line-height:1.42;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s;pointer-events:none}
 #zdanie.jest{opacity:1;transform:none}
 #zdanie b{display:block;color:var(--zloto-j);font:600 17px/1.3 var(--waski);letter-spacing:.04em}
-#chipy{display:flex;gap:8px;overflow-x:auto;margin:14px calc(-1*var(--bok)) 0;padding:2px var(--bok) 6px;scrollbar-width:none}
+#chipy{pointer-events:auto;display:flex;gap:8px;overflow-x:auto;margin:14px calc(-1*var(--bok)) 0;padding:2px var(--bok) 6px;scrollbar-width:none}
 #chipy::-webkit-scrollbar{display:none}
 #chipy button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(214,181,121,.4);background:rgba(10,15,20,.78);font-weight:600;font-size:14px;white-space:nowrap}
 #chipy button[aria-pressed=true]{background:var(--zloto);color:var(--ciemny);border-color:var(--zloto);text-shadow:none}
@@ -61,7 +64,7 @@ b,strong{font-weight:600}
 #nicTekst b{display:block;color:var(--zloto-j);font:600 20px/1.2 var(--waski);letter-spacing:.03em}
 #nicTekst small{display:block;margin-top:3px;color:var(--tekst3);font-size:12px}
 #dzien{display:block;margin-top:8px;font:600 clamp(34px,10vw,64px)/1 var(--waski);color:#FFB48F;font-variant-numeric:tabular-nums}
-.przewin{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);color:var(--tekst3);font-size:12px;pointer-events:none;white-space:nowrap}
+.przewin{position:absolute;left:50%;bottom:calc(10px + var(--dol) + env(safe-area-inset-bottom));transform:translateX(-50%);color:var(--tekst3);font-size:12px;pointer-events:none;white-space:nowrap}
 #pomin{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#pomin:focus{width:auto;height:auto;clip-path:none;right:20px;top:80px}
 #kosmos.obraz{background:#06090D url(obrazy/mapa.jpg) center 12vh/min(100%,900px) no-repeat;padding:76px var(--bok) 40px}
 #kosmos.obraz .scena{position:static;height:auto}#kosmos.obraz canvas,#kosmos.obraz #licznik,#kosmos.obraz #zdanie,#kosmos.obraz .przewin,#kosmos.obraz #k4,#kosmos.obraz #dzien{display:none}
@@ -100,7 +103,7 @@ section.s{position:relative;padding:clamp(72px,14vh,150px) var(--bok)}
 .karta img{display:block;width:100%;height:100%;object-fit:cover}
 /* raport */
 .raport{display:grid;gap:44px;margin-top:44px}
-.stos{position:relative;height:min(146vw,690px);perspective:1400px;overflow:visible}
+.stos{position:relative;height:min(172vw,690px);perspective:1400px;overflow:visible}
 .stos img{position:absolute;width:min(62vw,340px);height:auto;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.6);background:#fff}
 .stos img:nth-child(1){left:0;top:6%;transform:rotateY(16deg) rotate(-7deg)}
 .stos img:nth-child(2){right:0;top:0;transform:rotateY(-12deg) rotate(5deg)}
@@ -128,7 +131,7 @@ section.s{position:relative;padding:clamp(72px,14vh,150px) var(--bok)}
 .stopka{margin-top:34px;color:var(--tekst3);font-size:13px;line-height:1.6;max-width:86ch}
 /* autor, premiera, licencje */
 .autor{display:grid;gap:28px;margin-top:36px}
-.autor video{width:min(62vw,300px);border-radius:12px;display:block}
+.autor video{width:min(72vw,300px);height:auto;aspect-ratio:480/634;object-fit:cover;border-radius:12px;display:block;margin-inline:auto}
 .autor p+p{margin-top:16px}.autor .kto{margin-top:22px;color:var(--tekst2);font-size:15px}
 .orcid{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;color:var(--tekst);text-decoration:none;border-bottom:1px solid transparent;font-size:15px}
 .orcid:hover{border-color:var(--zloto)}
@@ -141,6 +144,18 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 details ul{margin:12px 0 0;padding-left:20px;color:var(--tekst2);font-size:14px}details li{margin-top:8px}
 footer{padding:0 var(--bok) calc(44px + env(safe-area-inset-bottom))}
 footer small{color:var(--tekst3)}
+/* telefon: tytuł i opis u góry, mapa w środku, a licznik, postaci i data na dole – nic na niczym nie leży (wolne miejsce liczy kosmos.js) */
+@media(max-width:859.98px){
+ .krok{top:calc(70px + env(safe-area-inset-top));bottom:auto}
+ .krok h1,.krok h2{font-size:clamp(24px,7.1vw,40px)}
+ .krok p{margin-top:8px;font-size:15px;line-height:1.5}
+ #k1{top:calc(70px + env(safe-area-inset-top))}
+ #k1 p{transition:opacity .5s}#kosmos.bieg #k1 p{opacity:0}
+ #zdanie{bottom:auto;top:var(--pod,170px);padding:9px 14px;font-size:15px}
+ #k4,#k5{bottom:calc(20px + var(--dol) + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+ #k4 #chipy{margin-top:auto}#nicTekst{height:122px;min-height:0;margin-top:8px;padding:9px 14px;overflow:hidden}#nicTekst small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #k5 #dzien{margin-top:auto}
+}
 @media(min-width:860px){
  :root{--bok:max(48px,calc((100vw - 1240px)/2))}
  .krok{bottom:auto;top:50%;max-width:460px;right:auto;margin-top:-140px}.krok p{font-size:18px}
@@ -151,7 +166,7 @@ footer small{color:var(--tekst3)}
  .liczby{grid-template-columns:repeat(4,minmax(0,1fr))}
  .raport{grid-template-columns:1.08fr .92fr;align-items:center}
  .pary{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
- .autor{grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}.autor video{width:300px}
+ .autor{grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}.autor video{width:300px;margin:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#kosmos{height:560vh}}
 </style>
@@ -232,7 +247,7 @@ footer small{color:var(--tekst3)}
 </div></section>
 
 <section class="s start"><div class="w">
- <h2>Premiera 1 lutego 2027</h2>
+ <h2>Premiera 1&nbsp;lutego 2027</h2>
  <div class="zegar" id="zegar" role="timer" aria-live="off"><div><b>–</b><span>dni</span></div><div><b>–</b><span>godz.</span></div><div><b>–</b><span>min</span></div><div><b>–</b><span>s</span></div></div>
  <a class="guzik" href="../#/newsletter">Powiadom mnie o&nbsp;starcie</a>
 </div></section>
@@ -244,7 +259,7 @@ footer small{color:var(--tekst3)}
 </main>
 <footer><div class="w"><small>©&nbsp;2027 Czasomapa · <a href="../">Strona główna</a></small></div></footer>
 
-<script src="kosmos.js" defer></script>
+<script src="kosmos.js?v=b11d4ff7" defer></script>
 <script>
 (function(){'use strict';
 const $=i=>document.getElementById(i),spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches,fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
@@ -256,6 +271,8 @@ document.querySelectorAll('[data-sw]').forEach(e=>ob.observe(e));
 // pętla z autorem gra tylko w kadrze
 const au=document.querySelector('.autor video');if(au&&!spokoj)new IntersectionObserver(e=>{e[0].isIntersecting?au.play().catch(()=>{}):au.pause()}).observe(au);
 addEventListener('scroll',()=>{$('przewin').style.opacity=scrollY>80?0:1},{passive:true});
+// przycisk powrotu chowa się przy przewijaniu w dół, żeby nie leżał na nagłówkach, i wraca przy ruchu w górę
+let ostY=scrollY;const pas=document.querySelector('.pasek');addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ostY)<6)return;pas.classList.toggle('schowany',y>ostY&&y>160);ostY=y},{passive:true});
 // odliczanie do 1 lutego 2027, 0:00 czasu polskiego
 const CEL=Date.UTC(2027,0,31,23),z=[...$('zegar').querySelectorAll('b')];(function tik(){const s=Math.max(0,Math.floor((CEL-Date.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{const t=i?String(v).padStart(2,'0'):String(v);if(z[i].textContent!==t)z[i].textContent=t});setTimeout(tik,1000-Date.now()%1000)})();
 // szkło czasu

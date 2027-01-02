@@ -42,6 +42,14 @@ const KL=[[0,0,84,0,1,0,0,0],[.13,0,82,0,1,0,0,0],[.27,1,17,-34,1.34,0,0,0],[.36
 function stan(p){let i=0;while(i<KL.length-2&&p>KL[i+1][0])i++;const a=KL[i],b=KL[i+1],t=gl_(a[0],b[0],p);return a.map((v,k)=>mix(v,b[k],t))}
 let postep=0,krok=-1;
 const KROKI=[...S.querySelectorAll('.krok')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
+// wolne miejsce na mapę w każdym kroku, w pikselach strony: na telefonie między opisem a tym, co stoi na dole, na komputerze na prawo od opisu
+let PASY=[],pas=null;
+function wolneMiejsce(){const sc=C.parentElement,dol=Math.min(sc.offsetHeight,innerHeight),pod=(k,q)=>k.offsetTop+(q?q.offsetTop+q.offsetHeight:k.offsetHeight);
+ const k1=$('k1'),h=k1.querySelector('h1');S.style.setProperty('--pod',(k1.offsetTop+h.offsetHeight+10)+'px');
+ if(innerWidth>=860){PASY=KROKI.map(k=>({a:k.a,b:k.b,g:30,d:dol-30,l:k.e.offsetLeft+k.e.offsetWidth+40,p:sc.offsetWidth-20}));return}
+ const nad={k1:$('licznik').offsetTop,k4:$('k4').offsetTop+$('chipy').offsetTop,k5:$('k5').offsetTop+$('dzien').offsetTop};
+ PASY=KROKI.map(k=>{const p=k.e.querySelector('p'),g=k.e.id==='k1'&&!koniecBiegu&&!spokoj?Math.max(pod(k.e),k1.offsetTop+h.offsetHeight+10+104):pod(k.e,p);return{a:k.a,b:k.b,g:g+12,d:(nad[k.e.id]||dol-16)-12,l:12,p:sc.offsetWidth-12}})}
+function pasTeraz(){let q=PASY[0];for(let i=0;i<PASY.length;i++){const k=PASY[i],n=PASY[i+1];if(postep<=k.b||!n)return k;if(postep<n.a){const t=gl_(k.b,n.a,postep);return{g:mix(k.g,n.g,t),d:mix(k.d,n.d,t),l:mix(k.l,n.l,t),p:mix(k.p,n.p,t)}}q=n}return q}
 function zmierz(){const r=S.getBoundingClientRect(),d=S.offsetHeight-innerHeight;postep=d>0?ogr(-r.top/d,0,1):0;
  for(const k of KROKI){const w=(k.a>0?gl_(k.a-.02,k.a+.015,postep):1)*(1-gl_(k.b-.015,k.b+.02,postep));k.e.style.opacity=w.toFixed(3);k.e.style.transform=`translateY(${((1-w)*(postep<k.a?26:-26)).toFixed(1)}px)`;k.e.style.visibility=w<.01?'hidden':'visible';k.e.style.pointerEvents=w>.6?'auto':'none'}}
 addEventListener('scroll',zmierz,{passive:true});
@@ -95,13 +103,20 @@ function klatka(t){
  const f=.62,as=W/H,poziom=1.20/(Math.tan(f/2)*as),pion=1.10/Math.tan(f/2),pionB=(as<1?1.16:1.34)/Math.tan(f/2);
  const d=mix(Math.max(poziom,pion),Math.max(poziom*1.03,pionB),podn)*odl/(podn>.01?mix(1,1.12,podn):1);
  const y=(obr+obrotReki)*Math.PI/180+(podn>.2&&!spokoj?.10*Math.sin(t/5200)*podn:0),p=poch*Math.PI/180,sr=[0,podn*WYS*.47,0];
- const przes=mix(.035,.15,podn)*(as<1?1:.3);                              // na telefonie mapa stoi nad podpisami
  const oko=[sr[0]+d*Math.cos(p)*Math.sin(y),sr[1]+d*Math.sin(p),sr[2]+d*Math.cos(p)*Math.cos(y)];
  const gora=Math.abs(p-Math.PI/2)<.02?[0,0,-1]:[0,1,0];
- const pe=perspektywa(f,as,.05,60);pe[9]=-przes*2*(as<1?1:.6);if(as>=1)pe[8]=-.34*(1-.15*podn);
- M=mnoz(pe,patrz(oko,sr,gora));
+ const pe=perspektywa(f,as,.05,60),tel=as<1;
+ M=mnoz(pe,patrz(oko,sr,gora));let skala=1;
+ if(PASY.length){                                                        // mapa dokładnie w wolnym miejscu: opis i liczby nigdy na niej nie leżą
+  const c=pasTeraz(),k=pas?1-Math.exp(-dt*7):1;pas=pas?{g:mix(pas.g,c.g,k),d:mix(pas.d,c.d,k),l:mix(pas.l,c.l,k),p:mix(pas.p,c.p,k)}:{g:c.g,d:c.d,l:c.l,p:c.p};
+  const B=[1e9,-1e9,1e9,-1e9],dod=(x,y,z,w)=>{const e=ekran(x,y,z);B[0]=Math.min(B[0],e[0]);B[1]=Math.max(B[1],e[0]);B[2]=Math.min(B[2],e[1]);B[3]=Math.max(B[3],e[1])};
+  const Z=[],ob=Math.hypot(SZ,GL)/2;for(const q of watki.zarys)dod((q[0]-.5)*SZ,0,(.5-q[1])*GL);const A=B.slice();
+  if(podn>.01){for(let i=0;i<20;i++){const g=i*Math.PI/10;dod(ob*Math.cos(g),0,ob*Math.sin(g));dod(ob*Math.cos(g),podn*WYS,ob*Math.sin(g))}for(let i=0;i<4;i++)B[i]=mix(A[i],B[i],gl_(0,.5,podn))}
+  const sw=Math.max(200,pas.p-pas.l)*dpr,sh=Math.max(120,pas.d-pas.g)*dpr;skala=Math.min(sw/(B[1]-B[0]),sh/(B[3]-B[2]));
+  const nx=x=>x/W*2-1,ny=v=>1-v/H*2,tx=nx((pas.l+pas.p)/2*dpr)-skala*nx((B[0]+B[1])/2),ty=ny((pas.g+pas.d)/2*dpr)-skala*ny((B[2]+B[3])/2);
+  for(let i=0;i<4;i++){M[4*i]=skala*M[4*i]+tx*M[4*i+3];M[4*i+1]=skala*M[4*i+1]+ty*M[4*i+3]}}
  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(prog);gl.uniformMatrix4fv(U.uM,false,M);
- const tempo=koniecBiegu?0:1,px=Math.min(W,H)*(as<1?.0235:.0165);if(koniecBiegu&&!poBiegu)poBiegu=t;
+ const tempo=koniecBiegu?0:1,px=Math.min(W,H)*(tel?.0235:.0165)*Math.max(.72,Math.min(1.25,skala));if(koniecBiegu&&!poBiegu){poBiegu=t;S.classList.remove('bieg');wolneMiejsce()}
  gl.uniform1f(U.uBl,poBiegu?mix(1,.30,gl_(0,2600,t-poBiegu)):1);
  gl.uniform1f(U.uRok,rok);gl.uniform1f(U.uPodn,podn);gl.uniform1f(U.uTau,mix(7,9,tempo));gl.uniform1f(U.uPx,px);gl.uniform1f(U.uMoc,mix(mix(1.35,.72,podn),.20,front));gl.uniform1f(U.uWojna,woj);gl.uniform1f(U.uNici,nici);gl.uniform1f(U.uTryb,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,bufor);gl.vertexAttribPointer(U.aP,4,gl.FLOAT,false,0,0);gl.drawArrays(gl.POINTS,0,ile);
@@ -125,13 +140,13 @@ function klatka(t){
   if(Math.abs(gy-e[1])>12*dpr){n2.strokeStyle='rgba(214,181,121,.65)';n2.lineWidth=dpr;n2.beginPath();n2.moveTo(e[0],e[1]+sg*10*dpr);n2.lineTo(gx,gy);n2.stroke()}}
  else if(zdanie){zdanie=null;zk.classList.remove('jest')}
 }
-function rozmiar(){dpr=Math.min(2,devicePixelRatio||1);const r=C.getBoundingClientRect();W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);for(const c of[C,N]){c.width=W;c.height=H}zmierz()}
+function rozmiar(){dpr=Math.min(2,devicePixelRatio||1);const r=C.getBoundingClientRect();W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);for(const c of[C,N])if(c.width!==W||c.height!==H){c.width=W;c.height=H}wolneMiejsce();zmierz()}
 
 // ---------------------------------------------------------------- start
 function kompiluj(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
 async function start_(){
  gl=C.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)throw new Error('brak WebGL');
- const[b,z,w]=await Promise.all([fetch('dane/punkty.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),fetch('dane/zdania.json').then(r=>r.json()),fetch('dane/watki.json').then(r=>r.json())]);
+ const[b,z,w]=await Promise.all([fetch('dane/punkty.bin?v=f357b6de').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),fetch('dane/zdania.json?v=777ef1f0').then(r=>r.json()),fetch('dane/watki.json?v=e86c11aa').then(r=>r.json())]);
  lataN=new Uint16Array(b,0,2028);ile=lataN.reduce((a,v)=>a+v,0);X=new Uint16Array(b,4056,ile);Y=new Uint16Array(b,4056+2*ile,ile);K=new Uint8Array(b,4056+4*ile,ile);
  const V=new Float32Array(ile*4);skum=new Uint32Array(2028);ilW=Object.fromEntries(WOJNY.map(q=>[q[2],0]));let i=0,s=0;
  for(let r=0;r<2028;r++){const n=lataN[r];for(let k=0;k<n;k++,i++){V[4*i]=X[i]/65535;V[4*i+1]=Y[i]/65535;V[4*i+2]=r+k/Math.max(1,n);V[4*i+3]=K[i];if((K[i]>>3)===1)for(const q of WOJNY)if(r>=q[0]&&r<=q[1])ilW[q[2]]++}s+=n;skum[r]=s}
@@ -147,7 +162,7 @@ async function start_(){
  rozmiar();addEventListener('resize',rozmiar);new IntersectionObserver(e=>{widac=e[0].isIntersecting}).observe(S);
  C.addEventListener('pointerdown',e=>{chwyt={x:e.clientX,o:obrotReki,t:e.timeStamp,p:0}});addEventListener('pointermove',e=>{if(!chwyt)return;const d=(e.clientX-chwyt.x)*.42;ped=(chwyt.o+d-obrotReki)*18;obrotReki=ogr(chwyt.o+d,-170,170)});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(chwyt){ped=ogr(ped,-120,120);chwyt=null}});
  $('pomin').onclick=()=>{koniecBiegu=true};
- gotowe=true;S.classList.add('zywy');requestAnimationFrame(klatka)}
+ gotowe=true;S.classList.add('zywy');if(!spokoj)S.classList.add('bieg');wolneMiejsce();if(document.fonts)document.fonts.ready.then(wolneMiejsce);if(window.ResizeObserver){const ro=new ResizeObserver(wolneMiejsce);for(const k of KROKI)ro.observe(k.e.querySelector('p'))}requestAnimationFrame(klatka)}
 const stare=()=>{S.classList.add('obraz');S.style.height='auto'};
 start_().catch(stare);C.addEventListener('webglcontextlost',e=>{e.preventDefault();stare()});
 window.__kosmos={ustaw:(p,r)=>{if(r)koniecBiegu=true;const d=S.offsetHeight-innerHeight;scrollTo(0,S.offsetTop+p*d)},czas:s=>{start=performance.now()-s*1000},nic:wybierzNic,stan:()=>({postep,rok,ile,ileF,gotowe})};
