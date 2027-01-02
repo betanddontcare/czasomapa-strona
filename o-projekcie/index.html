@@ -24,7 +24,7 @@
 /* --dol: pasek przeglądarki na telefonie zasłania dół sceny, która ma wysokość całego ekranu */
 @supports(height:1dvh){:root{--dol:calc(100lvh - 100dvh)}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--tlo);color:var(--tekst);font:400 16px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3{margin:0;font-family:var(--tyt);font-weight:700;text-wrap:balance;line-height:1.16}
 h2{font-size:clamp(27px,7.2vw,50px)}
@@ -75,7 +75,7 @@ section.s{position:relative;padding:clamp(72px,14vh,150px) var(--bok)}
 .lid{margin-top:16px;max-width:62ch;color:var(--tekst2);font-size:17px}
 .liczby{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px;margin-top:44px}
 .liczby div{border-top:1px solid var(--linia);padding-top:14px}
-.liczby b{display:block;font:600 clamp(38px,10.4vw,78px)/1 var(--waski);color:var(--zloto-j);font-variant-numeric:tabular-nums}
+.liczby b{display:block;font:600 clamp(32px,10.2vw,72px)/1 var(--waski);white-space:nowrap;color:var(--zloto-j);font-variant-numeric:tabular-nums}
 .liczby span{display:block;margin-top:8px;color:var(--tekst2);font-size:14px;line-height:1.45}
 /* szkło czasu */
 #szklo{position:relative;margin-top:34px;aspect-ratio:1;max-height:min(86svh,760px);width:100%;max-width:min(86svh,760px);margin-inline:auto;border-radius:10px;overflow:hidden;background:#131a22;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
@@ -163,7 +163,7 @@ footer small{color:var(--tekst3)}
  #k4{margin-top:-210px}#chipy{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
  #zdanie{bottom:auto;top:calc(50% + 84px);right:auto}
  #licznik{bottom:40px;justify-content:flex-start;gap:34px}#licznik small{text-align:left;padding-bottom:10px}
- .liczby{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .liczby{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px}.liczby b{font-size:clamp(38px,4.9vw,62px);white-space:nowrap}
  .raport{grid-template-columns:1.08fr .92fr;align-items:center}
  .pary{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
  .autor{grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}.autor video{width:300px;margin:0}
