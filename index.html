@@ -119,7 +119,7 @@ body:not(.krok1) .start{display:none}
 <header class="gora" id="gora">
   <div class="pasek">
     <a class="marka" id="marka" href="#/"></a>
-    <div class="prawa"><a class="menu" id="menu" href="#/o-projekcie"></a><div class="jezyki" id="jezyki" role="group" aria-label="Język / Sprache" hidden><button id="j-pl" lang="pl" aria-label="Polski">PL</button><button id="j-de" lang="de" aria-label="Deutsch">DE</button></div></div>
+    <div class="prawa"><a class="menu" id="menu" href="o-projekcie/"></a><div class="jezyki" id="jezyki" role="group" aria-label="Język / Sprache" hidden><button id="j-pl" lang="pl" aria-label="Polski">PL</button><button id="j-de" lang="de" aria-label="Deutsch">DE</button></div></div>
   </div>
 </header>
 <section class="start" id="start" aria-labelledby="h1">
@@ -471,7 +471,8 @@ $('projekt').addEventListener('close',()=>{if(/^#\/o-projekcie/.test(location.ha
 function zAdresu(){                                           // „#/adres” (dawniej „#/budynek”), „#/miejscowosc”, „#/biznes”, „#/gmina” i „#/zyciorys” otwierają rodzaj filmu, „#/o-projekcie” – opis; nieznany adres – cztery filary
  const h=location.hash;
  if(/^#\/newsletter\//.test(h)){newsletterZLinku();return}
- if(/^#\/o-projekcie/.test(h)){pokazProjekt();return}
+ if(/^#\/newsletter$/.test(h)){pokazNewsletter();return}
+ if(/^#\/o-projekcie/.test(h)){location.replace('o-projekcie/');return}
  const a=(h.match(/^#\/([a-z]+)/)||[])[1],f=({biznes:'firma',adres:'budynek'})[a]||a,z=FILARY.includes(f)||f==='zyciorys'?{film:f,krok:2}:{};
  for(const d of document.querySelectorAll('dialog'))if(d.open)zamknij(d);
  ustaw({...S0,lang:S.lang,...z},'replace')}

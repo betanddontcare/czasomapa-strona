@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O projekcie – Czasomapa</title>
+<meta name="description" content="69 824 wydarzenia z datą, miejscem i źródłem. Zobacz, z czego Czasomapa robi film o historii Twojego adresu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="O projekcie – Czasomapa">
+<meta property="og:description" content="Każde światło to jedno wydarzenie z historii Polski: ma datę, miejsce i źródło.">
+<meta property="og:url" content="https://czasomapa.pl/o-projekcie/">
+<meta property="og:image" content="https://czasomapa.pl/o-projekcie/obrazy/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#06090D">
+<link rel="canonical" href="https://czasomapa.pl/o-projekcie/">
+<link rel="icon" href="../ikona.svg" type="image/svg+xml">
+<link rel="preload" href="../czcionki/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(../czcionki/cinzel-700.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(../czcionki/montserrat-400.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(../czcionki/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../czcionki/barlow-condensed-600.woff2) format("woff2")}
+:root{color-scheme:dark;--tlo:#06090D;--pow:#111822;--linia:#263142;--tekst:#F2EEE6;--tekst2:#C9C3B8;--tekst3:#A7A196;--zloto:#D6B579;--zloto-j:#E8CC93;--ciemny:#14100A;--sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--tyt:Cinzel,Georgia,serif;--waski:"Barlow Condensed","Arial Narrow",sans-serif;--bok:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tlo);color:var(--tekst);font:400 16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--tyt);font-weight:700;text-wrap:balance;line-height:1.16}
+h2{font-size:clamp(27px,7.2vw,50px)}
+p{margin:0;text-wrap:pretty}
+a{color:var(--zloto-j);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--zloto-j);outline-offset:3px;border-radius:4px}
+b,strong{font-weight:600}
+.pasek{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) var(--bok) 12px;pointer-events:none}
+.pasek a{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(10,15,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(214,181,121,.28);color:var(--tekst);text-decoration:none;font-weight:600;font-size:14px}
+.pasek a:hover{border-color:var(--zloto)}
+.pasek svg{width:16px;height:16px}
+/* ---- mapa świateł */
+#kosmos{position:relative;height:820vh;background:radial-gradient(120% 70vh at 50% 30vh,#101823 0,#06090D 70%)}
+#kosmos .scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#kosmos canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#nici{pointer-events:none}
+.krok{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(26px + env(safe-area-inset-bottom));max-width:560px;will-change:opacity,transform}
+.krok p{margin-top:10px;color:var(--tekst2);font-size:16px}
+.krok h1{font-size:clamp(29px,8.2vw,58px)}
+.krok,.krok *{text-shadow:0 1px 14px rgba(6,9,13,.95),0 0 3px rgba(6,9,13,.8)}
+#k1{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+#licznik{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(38px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+#rok{display:block;font:600 clamp(76px,23vw,190px)/.8 var(--waski);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+#licznik small{display:block;color:var(--tekst2);font-size:13px;line-height:1.35;text-align:right}
+#licznik small b{display:block;font:600 clamp(25px,6.6vw,40px)/1 var(--waski);color:var(--zloto-j);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#zdanie{position:absolute;left:var(--bok);right:var(--bok);bottom:calc(150px + env(safe-area-inset-bottom));max-width:440px;padding:12px 16px;border-left:2px solid var(--zloto);background:linear-gradient(90deg,rgba(10,15,20,.90),rgba(10,15,20,.62));font-size:16px;line-height:1.42;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s;pointer-events:none}
+#zdanie.jest{opacity:1;transform:none}
+#zdanie b{display:block;color:var(--zloto-j);font:600 17px/1.3 var(--waski);letter-spacing:.04em}
+#chipy{display:flex;gap:8px;overflow-x:auto;margin:14px calc(-1*var(--bok)) 0;padding:2px var(--bok) 6px;scrollbar-width:none}
+#chipy::-webkit-scrollbar{display:none}
+#chipy button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(214,181,121,.4);background:rgba(10,15,20,.78);font-weight:600;font-size:14px;white-space:nowrap}
+#chipy button[aria-pressed=true]{background:var(--zloto);color:var(--ciemny);border-color:var(--zloto);text-shadow:none}
+#nicTekst{min-height:96px;margin-top:12px;padding:12px 16px;border-left:2px solid var(--zloto);background:rgba(10,15,20,.84);font-size:15px;line-height:1.42}
+#nicTekst b{display:block;color:var(--zloto-j);font:600 20px/1.2 var(--waski);letter-spacing:.03em}
+#nicTekst small{display:block;margin-top:3px;color:var(--tekst3);font-size:12px}
+#dzien{display:block;margin-top:8px;font:600 clamp(34px,10vw,64px)/1 var(--waski);color:#FFB48F;font-variant-numeric:tabular-nums}
+.przewin{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);color:var(--tekst3);font-size:12px;pointer-events:none;white-space:nowrap}
+#pomin{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#pomin:focus{width:auto;height:auto;clip-path:none;right:20px;top:80px}
+#kosmos.obraz{background:#06090D url(obrazy/mapa.jpg) center 12vh/min(100%,900px) no-repeat;padding:76px var(--bok) 40px}
+#kosmos.obraz .scena{position:static;height:auto}#kosmos.obraz canvas,#kosmos.obraz #licznik,#kosmos.obraz #zdanie,#kosmos.obraz .przewin,#kosmos.obraz #k4,#kosmos.obraz #dzien{display:none}
+#kosmos.obraz .krok{position:static;opacity:1!important;visibility:visible!important;transform:none!important;margin:26px 0;max-width:640px}#kosmos.obraz #k1{margin-bottom:min(96vw,620px)}
+/* ---- pozostałe sekcje */
+section.s{position:relative;padding:clamp(72px,14vh,150px) var(--bok)}
+.w{max-width:1120px;margin:0 auto}
+.lid{margin-top:16px;max-width:62ch;color:var(--tekst2);font-size:17px}
+.liczby{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px;margin-top:44px}
+.liczby div{border-top:1px solid var(--linia);padding-top:14px}
+.liczby b{display:block;font:600 clamp(38px,10.4vw,78px)/1 var(--waski);color:var(--zloto-j);font-variant-numeric:tabular-nums}
+.liczby span{display:block;margin-top:8px;color:var(--tekst2);font-size:14px;line-height:1.45}
+/* szkło czasu */
+#szklo{position:relative;margin-top:34px;aspect-ratio:1;max-height:min(86svh,760px);width:100%;max-width:min(86svh,760px);margin-inline:auto;border-radius:10px;overflow:hidden;background:#131a22;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
+#szklo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#szklo .tlo{filter:saturate(.86) brightness(.60)}
+#szklo .okno{position:absolute;inset:0;clip-path:circle(var(--r,24%) at var(--x,50%) var(--y,50%))}
+#szklo .okno img{transition:opacity .28s}
+#szklo .obwodka{position:absolute;left:var(--x,50%);top:var(--y,50%);width:calc(2*var(--r,24%));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 4px var(--zloto),0 0 0 6px rgba(20,16,10,.7),0 18px 50px 6px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.35);pointer-events:none}
+#szklo .obwodka span{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);padding:2px 14px 4px;border-radius:8px;background:rgba(14,18,26,.74);color:var(--zloto-j);font:600 clamp(25px,6vw,40px)/1.05 var(--waski);font-variant-numeric:tabular-nums}
+#szklo .dzis{position:absolute;right:12px;top:12px;padding:3px 10px;border-radius:6px;background:rgba(10,15,20,.72);font:600 16px/1.3 var(--waski);color:var(--tekst2)}
+.lata{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.lata button{min-width:62px;min-height:44px;border-radius:8px;border:1px solid var(--linia);background:var(--pow);font:600 19px/1 var(--waski);font-variant-numeric:tabular-nums}
+.lata button[aria-pressed=true]{background:var(--zloto);border-color:var(--zloto);color:var(--ciemny)}
+.zr{margin-top:14px;color:var(--tekst3);font-size:13px;text-align:center}
+/* od źródła do kadru */
+.karty{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(-1*var(--bok)) 0;padding:6px var(--bok) 20px;scrollbar-width:none}
+.karty::-webkit-scrollbar{display:none}
+.karta{flex:0 0 min(86vw,460px);scroll-snap-align:center;display:flex;flex-direction:column}
+.papier{position:relative;background:linear-gradient(168deg,#EFE4CB,#E2D2AE);color:#2A2013;padding:20px 20px 30px;border-radius:3px;font-size:14px;line-height:1.5;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:rotate(-.8deg)}
+.papier small{display:block;color:#6B5530;font-size:12px;letter-spacing:.02em}
+.papier em{display:block;margin-top:4px;font-style:normal;font-weight:600}
+.zdanko{position:relative;z-index:1;margin:-16px 14px 0;padding:14px 16px;background:#1A222D;border:1px solid rgba(214,181,121,.35);border-radius:10px;font-size:16px;line-height:1.42}
+.zdanko b{display:block;color:var(--zloto-j);font:600 19px/1.25 var(--waski);letter-spacing:.02em}
+.karta figure{margin:-14px 0 0;border-radius:10px;overflow:hidden;background:#131a22;aspect-ratio:16/9}
+.karta img{display:block;width:100%;height:100%;object-fit:cover}
+/* raport */
+.raport{display:grid;gap:44px;margin-top:44px}
+.stos{position:relative;height:min(146vw,690px);perspective:1400px;overflow:visible}
+.stos img{position:absolute;width:min(62vw,340px);height:auto;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.6);background:#fff}
+.stos img:nth-child(1){left:0;top:6%;transform:rotateY(16deg) rotate(-7deg)}
+.stos img:nth-child(2){right:0;top:0;transform:rotateY(-12deg) rotate(5deg)}
+.stos img:nth-child(3){left:12%;top:30%;transform:rotate(-1.5deg)}
+.kostki{display:grid;grid-template-columns:repeat(39,1fr);gap:2px;max-width:560px}
+.kostki i{aspect-ratio:1;border-radius:1px;background:#1B2430;transition:background .5s}
+.kostki.sw i[data-k="0"]{background:#D98E04}.kostki.sw i[data-k="1"]{background:#2F7DC4}.kostki.sw i[data-k="2"]{background:#1F8F5F}.kostki.sw i[data-k="3"]{background:#8D96A3}
+.leg{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--tekst2)}
+.leg li{display:flex;gap:10px;align-items:baseline}.leg i{flex:none;width:12px;height:12px;border-radius:2px;transform:translateY(1px)}
+.leg b{font:600 21px/1 var(--waski);color:var(--tekst);min-width:42px;font-variant-numeric:tabular-nums}
+.guzik{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:26px;padding:12px 24px;border-radius:10px;background:var(--zloto);color:var(--ciemny);font-weight:600;text-decoration:none;text-align:center;border:0}
+.guzik:hover{background:var(--zloto-j)}
+/* porównanie */
+.film{position:relative;margin-top:34px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.film video{display:block;width:100%;height:100%}
+.pary{display:grid;gap:30px;margin-top:44px}
+.para h3{font:600 17px/1.35 var(--sans)}
+.slup{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:12px}
+.slup div{position:relative;height:42px;border-radius:6px;background:#131A23;overflow:hidden}
+.slup u{position:absolute;inset:0 auto 0 0;width:0;background:#4A5564;transition:width 1.5s cubic-bezier(.2,.7,.2,1);text-decoration:none}
+.slup .my u{background:var(--zloto)}
+.sw .slup u{width:var(--s)}
+.slup span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;font-size:14px;text-shadow:0 1px 6px rgba(6,9,13,.9)}
+.slup span b{font:600 21px/1 var(--waski);white-space:nowrap}
+.stopka{margin-top:34px;color:var(--tekst3);font-size:13px;line-height:1.6;max-width:86ch}
+/* autor, premiera, licencje */
+.autor{display:grid;gap:28px;margin-top:36px}
+.autor video{width:min(62vw,300px);border-radius:12px;display:block}
+.autor p+p{margin-top:16px}.autor .kto{margin-top:22px;color:var(--tekst2);font-size:15px}
+.orcid{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;color:var(--tekst);text-decoration:none;border-bottom:1px solid transparent;font-size:15px}
+.orcid:hover{border-color:var(--zloto)}
+.start{text-align:center;background:radial-gradient(60% 80% at 50% 50%,#1a2230 0,#06090D 78%)}
+.zegar{display:flex;justify-content:center;gap:clamp(14px,5vw,44px);margin-top:32px}
+.zegar b{display:block;font:600 clamp(50px,15vw,112px)/.95 var(--waski);font-variant-numeric:tabular-nums}
+.zegar span{color:var(--tekst2);font-size:13px}
+details{border-top:1px solid var(--linia);padding:18px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details ul{margin:12px 0 0;padding-left:20px;color:var(--tekst2);font-size:14px}details li{margin-top:8px}
+footer{padding:0 var(--bok) calc(44px + env(safe-area-inset-bottom))}
+footer small{color:var(--tekst3)}
+@media(min-width:860px){
+ :root{--bok:max(48px,calc((100vw - 1240px)/2))}
+ .krok{bottom:auto;top:50%;max-width:460px;right:auto;margin-top:-140px}.krok p{font-size:18px}
+ #k1{top:50%;margin-top:-240px}
+ #k4{margin-top:-210px}#chipy{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+ #zdanie{bottom:auto;top:calc(50% + 84px);right:auto}
+ #licznik{bottom:40px;justify-content:flex-start;gap:34px}#licznik small{text-align:left;padding-bottom:10px}
+ .liczby{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .raport{grid-template-columns:1.08fr .92fr;align-items:center}
+ .pary{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+ .autor{grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}.autor video{width:300px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#kosmos{height:560vh}}
+</style>
+</head>
+<body>
+<header class="pasek"><a href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Czasomapa</a></header>
+
+<main>
+<section id="kosmos" aria-label="Mapa wydarzeń w przestrzeni i w czasie">
+ <div class="scena">
+  <canvas id="gl" aria-hidden="true"></canvas><canvas id="nici" aria-hidden="true"></canvas>
+  <div class="krok" id="k1" data-a="0" data-b=".115"><h1>Każde światło to jedno wydarzenie</h1><p>Ma datę, miejsce i&nbsp;źródło. W&nbsp;samej Polsce znamy ich dziś <span data-punktow>69&nbsp;824</span>.</p></div>
+  <div id="zdanie" role="status"></div>
+  <div id="licznik"><span id="rok">950</span><small><b id="ileSwiatel">0</b>wydarzeń do tego roku</small></div>
+  <div class="krok" id="k2" data-a=".235" data-b=".37"><h2>Trzeci wymiar to czas</h2><p>Im wyżej światło, tym bliżej dzisiaj. Na dole leżą pierwsze grody i&nbsp;lokacje miast, u&nbsp;góry ostatnie dekady. Mapę możesz obrócić.</p></div>
+  <div class="krok" id="k3" data-a=".415" data-b=".52"><h2>Wojny widać jako warstwy</h2><p>Potop, insurekcja i&nbsp;dwie wojny światowe przeszły przez cały kraj naraz. Dzięki temu film o&nbsp;Twoim adresie wie, kto i&nbsp;kiedy szedł obok.</p></div>
+  <div class="krok" id="k4" data-a=".565" data-b=".77"><h2>Osoby łączą światła w&nbsp;nici</h2><p>Wybierz postać, a&nbsp;połączymy po kolei miejsca, w&nbsp;których zostawiła ślad. <span id="nicIle"></span></p><div id="chipy" role="group" aria-label="Postaci"></div><div id="nicTekst" aria-live="off"></div></div>
+  <div class="krok" id="k5" data-a=".845" data-b="1.2"><h2>Front, dzień po dniu</h2><p><span id="frontIle">1349</span> miejsc, dla których znamy dzień. Jeśli front szedł przez Twoją miejscowość, film pokaże go właśnie wtedy.</p><span id="dzien" aria-hidden="true"></span></div>
+  <button id="pomin" type="button">Pomiń animację</button>
+  <span class="przewin" id="przewin">przewiń w&nbsp;dół</span>
+ </div>
+</section>
+
+<section class="s"><div class="w">
+ <h2>Graf wiedzy o&nbsp;miejscach</h2>
+ <p class="lid">Wydarzenia, osoby, budynki, linie kolejowe i&nbsp;dawne nazwy są w&nbsp;nim połączone. Przy każdym twierdzeniu zapisujemy, kto to napisał, a&nbsp;gdy źródła się różnią, widzimy spór.</p>
+ <div class="liczby" data-sw>
+  <div><b data-n="374937">374&nbsp;937</b><span>miejsc, osób, budynków i&nbsp;wydarzeń w&nbsp;grafie</span></div>
+  <div><b data-n="1075577">1&nbsp;075&nbsp;577</b><span>twierdzeń przypisanych do źródeł</span></div>
+  <div><b data-n="21254">21&nbsp;254</b><span>źródła od 6485 wydawców: archiwów, muzeów, gmin, uczelni</span></div>
+  <div><b data-n="5210">5&nbsp;210</b><span>osób z&nbsp;drogą przez kolejne miejscowości</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="s-szklo"><div class="w">
+ <h2>Z&nbsp;pola w&nbsp;osiedle</h2>
+ <p class="lid">Przesuń szkło palcem i&nbsp;wybierz rok. Takie zdjęcia widać w&nbsp;filmie, gdy rośnie Twoja okolica, a&nbsp;z&nbsp;nich odczytujemy, kiedy stawały kolejne domy.</p>
+ <div id="szklo" role="img" aria-label="Zdjęcie lotnicze z dzisiaj, a w okrągłym szkle to samo miejsce w wybranym roku"><img class="tlo" alt="" loading="lazy" decoding="async" src="obrazy/mys_2022.webp"><div class="okno"></div><span class="dzis">2022</span><div class="obwodka"><span></span></div></div>
+ <div class="lata" role="group" aria-label="Rok zdjęcia w szkle"></div>
+ <p class="zr">Mysiadło koło Warszawy. Zdjęcia lotnicze: Główny Urząd Geodezji i&nbsp;Kartografii.</p>
+</div></section>
+
+<section class="s"><div class="w">
+ <h2>Od źródła do kadru</h2>
+ <p class="lid">Najpierw jest dokument. Z&nbsp;niego powstaje zdanie z&nbsp;datą i&nbsp;miejscem, a&nbsp;dopiero potem scena. To, czego źródła nie mówią, podpisujemy jako rekonstrukcję.</p>
+ <div class="karty" tabindex="0" aria-label="Przykłady z filmu o adresie Gagarina 11 w Toruniu"><article class="karta"><div class="papier"><small>K. Placha Hetman</small><em>Lotnisko w&nbsp;Toruniu</em>polot.net</div><p class="zdanko"><b>18 I&nbsp;1920 · Toruń · 3,5&nbsp;km stąd</b>Do miasta wjeżdża pociąg pancerny „Wilk”, wojsko polskie obejmuje Toruń</p><figure><img src="obrazy/kadr_1920.webp" width="960" height="540" loading="lazy" decoding="async" alt="Zimowa makieta okolicy, w szkle lupy pociąg pancerny"></figure></article><article class="karta"><div class="papier"><small>Towarzystwo Miłośników Miasta Bydgoszczy</small><em>H. Skrzypiński, Nad Wisłą w&nbsp;styczniu 1945</em>„Kronika Bydgoska” 37 (2016), s. 331–352</div><p class="zdanko"><b>1 II 1945 · 920 m stąd</b>Szosą Bydgoską wycofują się niemieckie czołgi i&nbsp;samochody z&nbsp;600 rannymi</p><figure><img src="obrazy/kadr_1945.webp" width="960" height="540" loading="lazy" decoding="async" alt="Kolumna wojska na zaśnieżonych polach, w szkle lupy czołgi na szosie"></figure></article><article class="karta"><div class="papier"><small>Uniwersytet Mikołaja Kopernika</small><em>UMK w&nbsp;przestrzeni miasta 1945–2015</em>obiekty.umk.pl</div><p class="zdanko"><b>XII 1971</b>Nowy gmach rektoratu uniwersytetu jest już gotowy. Budowa ruszyła 15 III 1969&nbsp;r.</p><figure><img src="obrazy/kadr_1971.webp" width="960" height="540" loading="lazy" decoding="async" alt="Gmach rektoratu rosnący piętro po piętrze"></figure></article><article class="karta"><div class="papier"><small>Archiwum UMK w&nbsp;Toruniu</small><em>Kronika uczelni 1976–1985</em>archiwum.umk.pl</div><p class="zdanko"><b>13 XII 1981</b>UMK jako jedyny toruński zakład pracy protestuje przeciw stanowi wojennemu</p><figure><img src="obrazy/kadr_1981.webp" width="960" height="540" loading="lazy" decoding="async" alt="Kampus w śniegu, w szkle lupy protestujący ludzie"></figure></article></div>
+</div></section>
+
+<section class="s"><div class="w">
+ <div class="raport">
+  <div class="stos" aria-hidden="true"><img src="obrazy/raport_1.webp" width="760" height="1007" loading="lazy" decoding="async" alt=""><img src="obrazy/raport_2.webp" width="760" height="1432" loading="lazy" decoding="async" alt=""><img src="obrazy/raport_3.webp" width="760" height="1414" loading="lazy" decoding="async" alt=""></div>
+  <div>
+   <h2>Do każdego filmu raport źródeł</h2>
+   <p class="lid">Raport mówi, skąd film to wie. Wymienia źródło każdego wydarzenia i&nbsp;każdy budynek w&nbsp;okolicy ocenia osobno. Tak wygląda 585 budynków wokół adresu Gagarina 11:</p>
+   <div class="kostki" id="kostki" data-sw aria-hidden="true" style="margin-top:24px"></div>
+   <ul class="leg"><li><i style="background:#D98E04"></i><b>45</b>rok z&nbsp;rejestru, ewidencji albo opisu</li><li><i style="background:#2F7DC4"></i><b>199</b>rok ze zdjęć lotniczych</li><li><i style="background:#1F8F5F"></i><b>294</b>rok z&nbsp;dawnej mapy</li><li><i style="background:#8D96A3"></i><b>47</b>rok szacowany, podpisany jako rekonstrukcja</li></ul>
+   <a class="guzik" href="raport-gagarina-11.html">Otwórz cały raport</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="s-porownanie"><div class="w">
+ <h2>Ten sam adres, dwa filmy</h2>
+ <p class="lid">Zadanie było jedno: dwuminutowy film o&nbsp;historii adresu Gagarina 11 w&nbsp;Toruniu. Pierwszy zrobił czołowy model językowy Claude Opus 5.6 z&nbsp;jednego polecenia. Drugi zrobiła Czasomapa jako zwykłe zamówienie.</p>
+ <div class="film"><video controls playsinline preload="none" poster="obrazy/porownanie.jpg" src="../wideo/porownanie_gagarina_11.mp4" aria-label="Film porównawczy, 3 minuty, bez dźwięku"></video></div>
+ <div class="pary">
+  <div class="para" data-sw><h3>Czas od polecenia do gotowego filmu</h3><div class="slup"><div><u style="--s:100%"></u><span>Claude Opus 5.6<b>125 min</b></span></div><div class="my"><u style="--s:6.6%"></u><span>Czasomapa<b>8 min 18 s</b></span></div></div></div>
+  <div class="para" data-sw><h3>Koszt jednego filmu</h3><div class="slup"><div><u style="--s:100%"></u><span>Claude Opus 5.6<b>ok. 88 zł</b></span></div><div class="my"><u style="--s:1.2%"></u><span>Czasomapa<b>ok. 1 zł</b></span></div></div></div>
+  <div class="para" data-sw><h3>Budynki z&nbsp;rokiem opartym na dowodach</h3><div class="slup"><div><u style="--s:8%"></u><span>Claude Opus 5.6<b>100 z&nbsp;1237</b></span></div><div class="my"><u style="--s:92%"></u><span>Czasomapa<b>538 z&nbsp;585</b></span></div></div></div>
+  <div class="para" data-sw><h3>Podpisy oparte na Wikipedii</h3><div class="slup"><div><u style="--s:36.4%"></u><span>Claude Opus 5.6<b>8 z&nbsp;22</b></span></div><div class="my"><u style="--s:0%"></u><span>Czasomapa<b>0 z&nbsp;11</b></span></div></div></div>
+ </div>
+ <p class="stopka">Film modelu powstał 1 stycznia 2027&nbsp;r., film Czasomapy 2 stycznia 2027&nbsp;r. Czas, koszt i&nbsp;liczbę podpisów modelu podajemy z&nbsp;jego własnego raportu, a&nbsp;sposób nadawania lat budynkom z&nbsp;kodu jego filmu: 1137 z&nbsp;1237 budynków dostaje rok z&nbsp;losowania. Koszt obu filmów liczymy według cennika API z&nbsp;dnia pomiaru. Zamówienie w&nbsp;Czasomapie było zwykłe, w&nbsp;działającej usłudze; generator rozwijaliśmy także na tym adresie, również po obejrzeniu filmu modelu. Film modelu ma też mocną stronę: każda z&nbsp;jego 48 informacji podaje źródło. Sceny, dawne budynki i&nbsp;wygląd domów są w&nbsp;obu filmach rekonstrukcją.</p>
+</div></section>
+
+<section class="s"><div class="w">
+ <h2>Kto za tym stoi</h2>
+ <div class="autor"><video src="../klipy/autor.mp4" poster="../klipy/autor.jpg" muted loop playsinline preload="none" width="480" height="634" aria-label="Igor Betkier, animowany portret"></video><div><p class="lid" style="margin:0 0 20px">Ile lat ma droga, którą codziennie jeździsz? Co było w&nbsp;miejscu Twojego domu, zanim ktoś go zbudował?</p><p>Drogami zajmuję się od początku kariery, a&nbsp;pierwsze zawodowe kroki stawiałem jako oficer w&nbsp;Wojskowej Komendzie Transportu. Potem obroniłem rozprawę doktorską na Politechnice Warszawskiej, a&nbsp;jej tematyka dotyczyła wytyczania tras dla ciężkich pojazdów, ale również takich, które nie mieszczą się na zwykłej drodze. Dziś w&nbsp;Wojskowej Akademii Technicznej zajmuję się szeroko pojętym transportem, od rowerów miejskich po autonomiczne bezzałogowe statki powietrzne.</p><p>W&nbsp;ramach Czasomapy biorę przedwojenną mapę wojskową, dopasowuję ją do dzisiejszych dróg i&nbsp;cofam zegar, aż zostają las, rzeka i&nbsp;polana. Potem puszczam czas do przodu. W&nbsp;1361&nbsp;r. Kazimierz Wielki pozwala założyć miasto pod zamkiem w&nbsp;Lanckoronie. W&nbsp;1922&nbsp;r. do Chałup dociera kolej. Każda miejscowość ma taki rok, Twoja też.</p><p class="kto"><strong>dr inż. Igor Betkier</strong><br>adiunkt na Wydziale Inżynierii Lądowej i&nbsp;Geodezji WAT, stypendysta ministra dla wybitnych młodych naukowców</p><a class="orcid" href="https://orcid.org/0000-0002-5437-7669" rel="me noopener" target="_blank">ORCID: 0000-0002-5437-7669</a></div></div>
+</div></section>
+
+<section class="s start"><div class="w">
+ <h2>Premiera 1 lutego 2027</h2>
+ <div class="zegar" id="zegar" role="timer" aria-live="off"><div><b>–</b><span>dni</span></div><div><b>–</b><span>godz.</span></div><div><b>–</b><span>min</span></div><div><b>–</b><span>s</span></div></div>
+ <a class="guzik" href="../#/newsletter">Powiadom mnie o&nbsp;starcie</a>
+</div></section>
+
+<section class="s" style="padding-bottom:30px"><div class="w">
+ <details><summary>Dane i&nbsp;licencje</summary><ul><li>OpenStreetMap: <a href="https://www.openstreetmap.org/copyright">©&nbsp;autorzy OpenStreetMap</a>, licencja ODbL.</li><li>Mapy WIG: skany z&nbsp;bibliotek cyfrowych RCIN i&nbsp;Polona (Biblioteka Narodowa).</li><li>Miejscowości na mapie: rejestr TERYT (GUS) i&nbsp;Państwowy Rejestr Nazw Geograficznych (GUGiK). Nadrenia Północna-Westfalia: ©&nbsp;BKG&nbsp;(2026) <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a> (dane zmienione), <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_gn250.pdf">źródła danych</a>, i&nbsp;OpenStreetMap (ODbL). Reszta Niemiec: GeoNames, CC&nbsp;BY&nbsp;4.0.</li><li>Wydarzenia: źródła wymienione na planszy końcowej każdego filmu.</li></ul></details>
+ <details><summary>Skąd są liczby na tej stronie</summary><ul><li>Liczba wydarzeń, osób, źródeł i&nbsp;wydawców: stan bazy Czasomapy z&nbsp;2&nbsp;stycznia 2027&nbsp;r., tylko Polska na mapie świateł, Polska i&nbsp;Niemcy w&nbsp;grafie.</li><li>Położenie światła ma dokładność około kilometra. Wydarzenia z&nbsp;jednego miejsca rozsuwamy wokół niego, żeby było je widać.</li><li>Lata i&nbsp;dowody budynków: raport do filmu Gagarina 11, dostępny wyżej.</li></ul></details>
+</div></section>
+</main>
+<footer><div class="w"><small>©&nbsp;2027 Czasomapa · <a href="../">Strona główna</a></small></div></footer>
+
+<script src="kosmos.js" defer></script>
+<script>
+(function(){'use strict';
+const $=i=>document.getElementById(i),spokoj=matchMedia('(prefers-reduced-motion: reduce)').matches,fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+// kostki budynków
+const K=$('kostki');for(const[k,n]of[[0,45],[1,199],[2,294],[3,47]])for(let i=0;i<n;i++){const e=document.createElement('i');e.dataset.k=k;K.append(e)}[...K.children].forEach((e,i)=>e.style.transitionDelay=(i*2.2)+'ms');
+// pojawianie się: liczby rosną, słupki wysuwają się
+const ob=new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){ob.unobserve(x.target);x.target.classList.add('sw');if(!spokoj)x.target.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now(),f=t=>{const u=Math.min(1,(t-t0)/1500);e.textContent=fmt(n*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}},{threshold:.35});
+document.querySelectorAll('[data-sw]').forEach(e=>ob.observe(e));
+// pętla z autorem gra tylko w kadrze
+const au=document.querySelector('.autor video');if(au&&!spokoj)new IntersectionObserver(e=>{e[0].isIntersecting?au.play().catch(()=>{}):au.pause()}).observe(au);
+addEventListener('scroll',()=>{$('przewin').style.opacity=scrollY>80?0:1},{passive:true});
+// odliczanie do 1 lutego 2027, 0:00 czasu polskiego
+const CEL=Date.UTC(2027,0,31,23),z=[...$('zegar').querySelectorAll('b')];(function tik(){const s=Math.max(0,Math.floor((CEL-Date.now())/1000));[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{const t=i?String(v).padStart(2,'0'):String(v);if(z[i].textContent!==t)z[i].textContent=t});setTimeout(tik,1000-Date.now()%1000)})();
+// szkło czasu
+const ZD=[["2011", "obrazy/mys_2011.webp"], ["2019", "obrazy/mys_2019.webp"], ["2020", "obrazy/mys_2020.webp"], ["2021", "obrazy/mys_2021.webp"]],S=$('szklo'),O=S.querySelector('.okno'),et=S.querySelector('.obwodka span'),la=document.querySelector('.lata');let wybr=0,reka=false,im=[],zal=false;
+function zaladuj(){if(zal)return;zal=true;ZD.forEach((q,i)=>{const e=new Image();e.decoding='async';e.alt='';e.src=q[1];e.style.opacity=i===wybr?1:0;O.append(e);im.push(e)})}
+function rokSz(i){wybr=i;im.forEach((e,k)=>e.style.opacity=k===i?1:0);et.textContent=ZD[i][0];[...la.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+ZD.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=()=>{reka=true;zaladuj();rokSz(i)};la.append(b)});rokSz(0);
+const gdzie=(x,y)=>{S.style.setProperty('--x',x+'%');S.style.setProperty('--y',y+'%')};
+const rusz=e=>{reka=true;const r=S.getBoundingClientRect(),d=e.pointerType==='touch'?-13:0;gdzie(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100+d)))};
+S.addEventListener('pointerdown',e=>{S.setPointerCapture(e.pointerId);rusz(e)});S.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)rusz(e)});
+let wSz=false,t0=0;new IntersectionObserver(e=>{wSz=e[0].isIntersecting;if(wSz){zaladuj();if(!spokoj)requestAnimationFrame(plyn)}},{rootMargin:'300px'}).observe(S);
+function plyn(t){if(!wSz||reka)return;if(!t0)t0=t;const s=(t-t0)/1000;gdzie(50+23*Math.sin(s*.55),50+17*Math.sin(s*.83+1));const i=Math.floor(s/2.3)%ZD.length;if(i!==wybr)rokSz(i);requestAnimationFrame(plyn)}
+// kartki raportu unoszą się lekko przy przewijaniu
+const st=document.querySelector('.stos');if(st&&!spokoj){const P=[...st.children],B=P.map(e=>getComputedStyle(e).transform);const f=()=>{const r=st.getBoundingClientRect(),q=(r.top+r.height/2-innerHeight/2)/innerHeight;if(Math.abs(q)<1.2)P.forEach((e,i)=>{e.style.translate=`0 ${(q*[44,-34,18][i]).toFixed(1)}px`})};addEventListener('scroll',f,{passive:true});f()}
+})();
+</script>
+</body>
+</html>
