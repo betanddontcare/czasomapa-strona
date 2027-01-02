@@ -56,13 +56,13 @@ addEventListener('scroll',zmierz,{passive:true});
 
 // ---------------------------------------------------------------- czas otwarcia: rok biegnie szybciej tam, gdzie mniej wiadomo, i przystaje przy zdaniach
 let rok=950,start=null,koniecBiegu=false,poBiegu=0,bieg=[],zdanie=null;
-const TRWA=27;
-function ulozBieg(){                                                     // chwila → rok: 60% czasu po równo z wydarzeniami, 40% po równo z latami, z postojem przy zdaniach
- const T=[];let s=0;for(let r=950;r<=2026;r++){let w=.28/1077+.72*Math.pow(lataN[r]||0,.55);T.push([r,w])}
- const suma=T.reduce((q,t)=>q+t[1],0);s=0;const post=zdania.map(z=>z[0]),PO=1.28;const wolne=TRWA-post.length*PO;
- bieg=[[0,950]];for(const[r,w]of T){s+=w/suma*wolne;bieg.push([s,r+1]);if(post.includes(r)){s+=PO;bieg.push([s,r+1])}}}
+const BIEG=12;                                                           // tyle sekund biegną same lata, bez postojów przy zdaniach
+const naCzytanie=z=>1.4+z[2].length/13;                                 // tyle sekund zdanie stoi na ekranie: trzynaście liter na sekundę i chwila na znalezienie punktu
+function ulozBieg(){                                                     // chwila → rok: tam, gdzie wydarzeń jest dużo, lata płyną wolniej; przy zdaniu licznik staje na jego roku
+ const T=[];let s=0;for(let r=950;r<=2026;r++)T.push([r,.28/1077+.72*Math.pow(lataN[r]||0,.55)]);
+ const suma=T.reduce((q,t)=>q+t[1],0);bieg=[[0,950]];
+ for(const[r,w]of T){const d=w/suma*BIEG;for(const z of zdania)if(z[0]===r){z.od=s+d/2;z.do=z.od+naCzytanie(z);bieg.push([z.od,r+.5],[z.do,r+.5]);s=z.do-d/2}s+=d;bieg.push([s,r+1])}}
 function rokO(t){let a=0,b=bieg.length-1;if(t>=bieg[b][0])return 2027;while(b-a>1){const m=(a+b)>>1;if(bieg[m][0]<=t)a=m;else b=m}const p=bieg[a],q=bieg[b];return mix(p[1],q[1],ogr((t-p[0])/Math.max(1e-6,q[0]-p[0]),0,1))}
-function chwilaRoku(r){for(let i=1;i<bieg.length;i++)if(bieg[i][1]>=r+1)return bieg[i][0];return 0}
 
 // ---------------------------------------------------------------- nici
 let nic=0,nicOd=0,wybrana=false,frontOd=0;
@@ -133,7 +133,7 @@ function klatka(t){
  // licznik lat i zdanie otwarcia
  const r=Math.min(2026,Math.floor(rok)),licz=$('licznik');licz.style.opacity=(1-gl_(.10,.17,postep)).toFixed(3);
  $('rok').textContent=r;$('ileSwiatel').textContent=fmt(skum[r>=2026?2027:r]||0);
- let z=null;if(!koniecBiegu&&!spokoj&&postep<.1)for(const q of zdania)if(r>=q[0]&&cz<chwilaRoku(q[0])+.15)z=q;
+ let z=null;if(!koniecBiegu&&!spokoj&&postep<.1)for(const q of zdania)if(cz>=q.od-.1&&cz<q.do-.2)z=q;
  const zk=$('zdanie');if(z){const e=punkt(z[3],z[4],z[0],podn);if(zdanie!==z){zdanie=z;zk.innerHTML=`<b>${z[0]} · ${z[1]}</b>${z[2]}`;zk.classList.add('jest')}
   n2.strokeStyle='rgba(255,236,196,.9)';n2.lineWidth=1.4*dpr;n2.beginPath();n2.arc(e[0],e[1],10*dpr,0,7);n2.stroke();
   const zr=zk.getBoundingClientRect(),cr=C.getBoundingClientRect(),gx=ogr(e[0],(zr.left-cr.left+14)*dpr,(zr.right-cr.left-14)*dpr),gy=e[1]<(zr.top-cr.top)*dpr?(zr.top-cr.top)*dpr:(zr.bottom-cr.top)*dpr,sg=Math.sign(gy-e[1]);
@@ -146,7 +146,7 @@ function rozmiar(){dpr=Math.min(2,devicePixelRatio||1);const r=C.getBoundingClie
 function kompiluj(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
 async function start_(){
  gl=C.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'});if(!gl)throw new Error('brak WebGL');
- const[b,z,w]=await Promise.all([fetch('dane/punkty.bin?v=f357b6de').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),fetch('dane/zdania.json?v=777ef1f0').then(r=>r.json()),fetch('dane/watki.json?v=e86c11aa').then(r=>r.json())]);
+ const[b,z,w]=await Promise.all([fetch('dane/punkty.bin?v=f357b6de').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),fetch('dane/zdania.json?v=8c149feb').then(r=>r.json()),fetch('dane/watki.json?v=e86c11aa').then(r=>r.json())]);
  lataN=new Uint16Array(b,0,2028);ile=lataN.reduce((a,v)=>a+v,0);X=new Uint16Array(b,4056,ile);Y=new Uint16Array(b,4056+2*ile,ile);K=new Uint8Array(b,4056+4*ile,ile);
  const V=new Float32Array(ile*4);skum=new Uint32Array(2028);ilW=Object.fromEntries(WOJNY.map(q=>[q[2],0]));let i=0,s=0;
  for(let r=0;r<2028;r++){const n=lataN[r];for(let k=0;k<n;k++,i++){V[4*i]=X[i]/65535;V[4*i+1]=Y[i]/65535;V[4*i+2]=r+k/Math.max(1,n);V[4*i+3]=K[i];if((K[i]>>3)===1)for(const q of WOJNY)if(r>=q[0]&&r<=q[1])ilW[q[2]]++}s+=n;skum[r]=s}
